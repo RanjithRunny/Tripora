@@ -109,4 +109,94 @@ flowchart LR
 +------------------------------------------+
 ```
 
+## Phase 02 homepage component hierarchy
+
+```mermaid
+flowchart TD
+  App[App Shell] --> Header
+  App --> Home[Homepage]
+  App --> Footer
+  Home --> Hero[Cinematic Hero]
+  Hero --> Search[Destination Search]
+  Home --> Featured[Featured Destinations]
+  Home --> CountryExplorer[Country Explorer]
+  CountryExplorer --> Filters[Continent Filters]
+  CountryExplorer --> CountryCards[Country Cards]
+  Home --> CityGrid[Popular City Cards]
+  Home --> Culture[People and Culture]
+  Home --> Food[Local Flavours]
+  Home --> Budget[Budget Introduction]
+  Home --> Seasonal[Seasonal Destinations]
+```
+
+## Phase 02 homepage navigation
+
+```mermaid
+flowchart LR
+  Home[/] --> Destinations[/destinations]
+  Home --> Search[/search?q=]
+  Destinations --> Country[/destinations/:countrySlug]
+  Country --> City[/destinations/:countrySlug/:citySlug]
+  Home --> Food[/food]
+  Food --> Dish[/food/:dishSlug]
+  Home --> Budget[/budget-planner]
+  Home --> About[/about]
+  Unknown[Unknown route] --> NotFound[/404]
+```
+
+## Phase 02 desktop wireframe
+
+```text
++--------------------------------------------------------------------------------+
+| GlobeTales logo       Countries   Flavours   Budget planner   [Explore]       |
++--------------------------------------------------------------------------------+
+|                                                                                |
+| [Cinematic destination image]                                                  |
+| Every Destination Has a Story                                                  |
+| The world is waiting for you.                                                  |
+| [                 Destination search bar                                  ]   |
+|                                                                                |
++--------------------------------------------------------------------------------+
+| Featured destinations                                                           |
+| [Country][Country][Country]                                                     |
+| Explore all 11 | [All][Asia][Europe][North America][Oceania]                    |
+| [Country cards]                                                                  |
+| Popular tourist cities                                                          |
+| [City][City][City][City]                                                        |
+| People and culture + image                                                       |
+| Local flavours                                                                   |
+| Budget introduction | Season highlights                                         |
+| Footer                                                                           |
++--------------------------------------------------------------------------------+
+```
+
+## Phase 02 mobile wireframe
+
+```text
++------------------------------------------+
+| [Compass] GlobeTales                 [=] |
++------------------------------------------+
+| [Cinematic destination image]             |
+| Every Destination Has a Story             |
+| The world is waiting for you.             |
+| [ Destination search bar             ]    |
++------------------------------------------+
+| Featured destinations                     |
+| [Country card]                             |
+| [Country card]                             |
+|                                            |
+| Explore all 11                             |
+| [All][Asia][Europe]  →                     |
+| [Country card]                             |
+|                                            |
+| Popular cities                             |
+| [City card]                                |
+| Local flavours                             |
+| Budget and seasonal cards                  |
+| Footer                                     |
++------------------------------------------+
+```
+
+All Phase 02 destination cards and estimates use clearly labelled local mock data until backend and source verification are implemented.
+
 All reusable UI primitives use accessible semantics and visible keyboard focus states. Touch targets are at least 44px where interactive, layouts do not rely on horizontal scrolling and reduced-motion preferences disable nonessential motion.

@@ -20,6 +20,21 @@ The web package provides the GlobeTales brand system, reusable accessible UI com
 
 No production homepage or backend implementation is included in this phase.
 
+## Phase 02 frontend discovery
+
+The homepage and discovery experience are implemented with clearly labelled local mock data:
+
+- `/` — premium homepage
+- `/destinations` — 11-country catalogue with continent filters
+- `/destinations/:countrySlug` — mock country overview
+- `/destinations/:countrySlug/:citySlug` — mock city guide
+- `/food` and `/food/:dishSlug` — local flavour catalogue
+- `/budget-planner` — accommodation-and-food mock estimator
+- `/search` — country, continent and city search
+- `/about` — editorial approach
+
+The complete backend, verified travel content and production photography programme start in later approved phases.
+
 ## Requirements
 
 - Node.js 22+
