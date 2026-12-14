@@ -2,54 +2,40 @@
 
 ## Phase 00 — Foundation
 
-Status: Complete; awaiting review and explicit approval before Phase 01.
+Status: Complete.
 
-### Selected toolchain
+Phase 00 established the monorepo, documentation, Git workflow and quality gates. Validation passed for formatting, linting, type checking, tests and builds.
 
-- pnpm: 11.16.0
-- Node.js development target: 22+
-- TypeScript: 5.9.3
-- React: resolved by lockfile to 19.3.1
-- Vite: 7.3.8
-- Tailwind CSS: resolved by lockfile to 4.3.5
-- React Router: resolved by lockfile to 7.18.7
-- GraphQL: 16.11.0 range
-- GraphQL Yoga: 5.15.1 range
-- Prisma: resolved by lockfile to 6.19.3
-- Vitest: 3.2.7
-- Playwright: 1.66.0
-- ESLint: 9.39.5
-- Prettier: 3.10.2
+## Phase 01 — Design System and Responsive Frontend Foundation
 
-Exact dependency resolutions are committed in `pnpm-lock.yaml`.
+Status: Complete; Phase 02 is not started.
 
 ### Completed
 
-- Inspected the workspace and Git state.
-- Initialized Git and established main, develop and feature branch workflow.
-- Created the requested monorepo directories and package boundaries.
-- Created shared configuration, package scripts and permanent agent instructions.
-- Added architecture, operations and content documentation.
-- Added eight Mermaid diagrams and six architecture decision records.
-- Installed dependencies and committed a pnpm lockfile.
-- Added a valid web build entry and foundation source placeholders.
+- Created `feature/phase-01-design-system` from the Phase 00 foundation.
+- Initialized the React, TypeScript and Vite web application foundation.
+- Added Tailwind CSS, React Router, shadcn/ui-compatible aliases and Lucide React.
+- Added strict TypeScript path aliases and a global React error boundary.
+- Added GlobeTales brand tokens and original SVG globe/compass, wordmark and favicon assets.
+- Added reusable UI, layout, travel, feedback and loading components.
+- Added a development-only design-system showcase at `/design-system`.
+- Added desktop and mobile wireframes and responsive Mermaid diagrams.
+- Added and ran Playwright coverage for 320, 375, 390, 768, 1024, 1440 and 1920px widths.
+- Captured mobile and desktop screenshots in `docs/screenshots/phase-01`.
 
-### Validation
+### Actual validation
 
 - `pnpm format:check`: passed.
 - `pnpm lint`: passed for web, API, database and shared packages.
 - `pnpm typecheck`: passed for web, API, database and shared packages.
-- `pnpm test`: passed; shared has 1 passing foundation test and packages without tests pass with no-test status.
-- `pnpm build`: passed for web and API package builds.
+- `pnpm test`: passed; web Button test and shared foundation test passed.
+- `pnpm build`: passed; the web Vite production bundle built successfully.
+- `pnpm --filter @globetales/web test:e2e`: passed 4 Chromium checks, including no horizontal overflow at 320, 375, 390, 768, 1024, 1440 and 1920px.
 
-### Remaining
+### Limitations
 
-- Commit and push the feature branch.
-- Create a pull request if supported.
-- Obtain approval before implementing Phase 01.
-
-### Known limitations
-
-- No application features or travel datasets are implemented in this phase.
-- Weather providers and media licences require later verification.
-- Deployment targets and production credentials are not selected.
+- No complete homepage or destination routes were implemented.
+- No API or database implementation was added.
+- Showcase travel names, budgets and weather values are illustrative placeholders, not verified content.
+- The SVG destination, culture and food placeholders are original design placeholders and not production licensed photography.
+- Browser screenshots reflect the development-only showcase.

@@ -4,17 +4,21 @@
 
 GlobeTales is a production-oriented international tourism editorial platform covering countries, cities, culture, food, climate and practical trip information.
 
-> Phase 00 is complete when the monorepo foundation, architecture, data boundaries and quality gates are established. Application implementation starts only in a later approved phase.
-
 ## Monorepo
 
-- `apps/web` — React, Vite and Apollo Client frontend
+- `apps/web` — React, Vite, Tailwind and Apollo Client frontend
 - `apps/api` — GraphQL Yoga API
 - `packages/database` — Prisma and data access
 - `packages/shared` — shared TypeScript types and Zod schemas
 - `packages/config` — shared configuration
 - `data/*` — curated source-controlled travel seed data
 - `docs/*` — requirements, architecture and operations documentation
+
+## Phase 01 frontend foundation
+
+The web package provides the GlobeTales brand system, reusable accessible UI components, responsive layouts and a development-only component showcase at `/design-system`.
+
+No production homepage or backend implementation is included in this phase.
 
 ## Requirements
 
@@ -32,13 +36,9 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
+pnpm --filter @globetales/web dev
+pnpm --filter @globetales/web test:e2e
 ```
-
-## Coverage scope
-
-Phase 01 and later will add 11 countries and 110 city experiences. Each city will document attractions, dishes, photography, budgets, pros and cons, seasonal climate, weather information and practical guidance.
-
-See `docs/PROGRESS.md`, `docs/REQUIREMENTS.md` and `docs/ROADMAP.md` before implementation.
 
 ## Brand
 
@@ -49,3 +49,5 @@ See `docs/PROGRESS.md`, `docs/REQUIREMENTS.md` and `docs/ROADMAP.md` before impl
 - Secondary: `#A8C5B8`
 - Headings: Playfair Display
 - Body: Inter
+
+See `docs/PROGRESS.md`, `docs/REQUIREMENTS.md`, `docs/UI_DESIGN.md` and `docs/ROADMAP.md` before implementation.

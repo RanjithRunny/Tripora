@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="56" viewBox="0 0 220 56">
+  <circle cx="28" cy="28" r="20" fill="none" stroke="#164C40" stroke-width="3"/>
+  <path d="m28 15 4.5 13L28 41l-4.5-13L28 15Z" fill="#D9A35F" stroke="#164C40" stroke-width="1.5"/>
+  <text x="58" y="38" fill="#164C40" font-family="Georgia, serif" font-size="30" font-weight="700">GlobeTales</text>
+</svg>
