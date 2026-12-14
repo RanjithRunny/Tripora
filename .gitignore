@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.playwright/
+test-results/
+playwright-report/
+*.log
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.tsbuildinfo
+.DS_Store
+.vscode/

@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #164c40;
+  --color-accent: #d9a35f;
+  --color-background: #faf9f5;
+  --color-text: #20332e;
+  --color-secondary: #a8c5b8;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+:root {
+  --primary: #164c40;
+  --accent: #d9a35f;
+  --background: #faf9f5;
+  --text: #20332e;
+  --secondary: #a8c5b8;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 12px 32px rgb(32 51 46 / 8%);
+  --shadow-elevated: 0 20px 48px rgb(32 51 46 / 14%);
+  --duration-fast: 150ms;
+  --duration-standard: 250ms;
+  --duration-slow: 500ms;
+  --space-page: clamp(1rem, 4vw, 2.5rem);
+  --content-max: 1440px;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+button,
+input,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+::selection {
+  background: rgb(217 163 95 / 35%);
+}
+
+:focus-visible {
+  outline: 3px solid rgb(217 163 95 / 75%);
+  outline-offset: 3px;
+}
+
+.font-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+.shadow-elevated {
+  box-shadow: var(--shadow-elevated);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
