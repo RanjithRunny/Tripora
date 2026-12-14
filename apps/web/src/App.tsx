@@ -3,6 +3,12 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { DesignSystemPage } from '@/pages/DesignSystemPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { HomePage } from '@/pages/HomePage';
+import { DestinationsPage } from '@/pages/DestinationsPage';
+import { CountryPage } from '@/pages/CountryPage';
+import { CityPage } from '@/pages/CityPage';
+import { FoodPage } from '@/pages/FoodPage';
+import { SearchPage, BudgetPlannerPage, AboutPage } from '@/pages/UtilityPages';
 
 export default function App() {
   return (
@@ -11,7 +17,16 @@ export default function App() {
         <Header />
         <main className="flex-1">
           <Routes>
-            <Route path="/" element={<DesignSystemPage />} />
+            <Route path="/" element={<HomePage />} />
+            <Route path="/destinations" element={<DestinationsPage />} />
+            <Route path="/destinations/:countrySlug" element={<CountryPage />} />
+            <Route path="/destinations/:countrySlug/:citySlug" element={<CityPage />} />
+            <Route path="/food" element={<FoodPage />} />
+            <Route path="/food/:dishSlug" element={<FoodPage />} />
+            <Route path="/budget-planner" element={<BudgetPlannerPage />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/404" element={<NotFoundPage />} />
             <Route path="/design-system" element={<DesignSystemPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
