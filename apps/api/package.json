@@ -7,12 +7,15 @@
     "build": "tsc -b",
     "lint": "eslint src --max-warnings=0",
     "typecheck": "tsc -b --pretty false",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "start": "tsx src/index.ts"
   },
   "dependencies": {
     "graphql": "^16.11.0",
     "graphql-yoga": "^5.15.1",
-    "zod": "^4.1.5"
+    "zod": "^4.1.5",
+    "@globetales/database": "workspace:*",
+    "dataloader": "^2.2.3"
   },
   "devDependencies": {
     "@types/node": "^22.18.3",

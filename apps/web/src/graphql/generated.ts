@@ -1,0 +1,1096 @@
+import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/core';
+export type Maybe<T> = T | null;
+export type InputMaybe<T> = Maybe<T>;
+export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
+export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
+export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = {
+  [_ in K]?: never;
+};
+export type Incremental<T> =
+  T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+/** All built-in and custom scalars, mapped to their actual values */
+export type Scalars = {
+  ID: { input: string; output: string };
+  String: { input: string; output: string };
+  Boolean: { input: boolean; output: boolean };
+  Int: { input: number; output: number };
+  Float: { input: number; output: number };
+};
+
+export type Attraction = {
+  __typename?: 'Attraction';
+  description: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  rank: Scalars['Int']['output'];
+  source?: Maybe<Source>;
+  verificationStatus: VerificationStatus;
+};
+
+export type BestVisitMonth = {
+  __typename?: 'BestVisitMonth';
+  id: Scalars['ID']['output'];
+  month: Scalars['Int']['output'];
+  rank: Scalars['Int']['output'];
+  reason?: Maybe<Scalars['String']['output']>;
+  source?: Maybe<Source>;
+  verificationStatus: VerificationStatus;
+};
+
+export type City = {
+  __typename?: 'City';
+  attractions: Array<Attraction>;
+  bestVisitMonths: Array<BestVisitMonth>;
+  budgets: Array<DailyBudget>;
+  climates: Array<MonthlyClimate>;
+  country: Country;
+  dishes: Array<CityDish>;
+  id: Scalars['ID']['output'];
+  images: Array<MediaAsset>;
+  insights: Array<TravelInsight>;
+  latitude?: Maybe<Scalars['Float']['output']>;
+  longitude?: Maybe<Scalars['Float']['output']>;
+  name: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
+  source?: Maybe<Source>;
+  summary: Scalars['String']['output'];
+  timezone?: Maybe<Scalars['String']['output']>;
+  verificationStatus: VerificationStatus;
+};
+
+export type CityDish = {
+  __typename?: 'CityDish';
+  dish: Dish;
+  isFeatured: Scalars['Boolean']['output'];
+  rank: Scalars['Int']['output'];
+};
+
+export type Country = {
+  __typename?: 'Country';
+  cities: Array<City>;
+  continent: Scalars['String']['output'];
+  currencyCode: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  images: Array<MediaAsset>;
+  name: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
+  source?: Maybe<Source>;
+  tagline?: Maybe<Scalars['String']['output']>;
+  verificationStatus: VerificationStatus;
+};
+
+export type DailyBudget = {
+  __typename?: 'DailyBudget';
+  accommodationMaxMinor: Scalars['Int']['output'];
+  accommodationMinMinor: Scalars['Int']['output'];
+  currencyCode: Scalars['String']['output'];
+  effectiveFrom?: Maybe<Scalars['String']['output']>;
+  foodMaxMinor: Scalars['Int']['output'];
+  foodMinMinor: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  source?: Maybe<Source>;
+  verificationStatus: VerificationStatus;
+};
+
+export type Dish = {
+  __typename?: 'Dish';
+  description: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  images: Array<MediaAsset>;
+  name: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
+  source?: Maybe<Source>;
+  verificationStatus: VerificationStatus;
+};
+
+export type LicenceStatus = 'RIGHTS_CLEARED' | 'UNKNOWN' | 'UNLICENSED';
+
+export type MediaAsset = {
+  __typename?: 'MediaAsset';
+  altText: Scalars['String']['output'];
+  attribution: Scalars['String']['output'];
+  caption?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  licenceName?: Maybe<Scalars['String']['output']>;
+  licenceStatus: LicenceStatus;
+  licenceUrl?: Maybe<Scalars['String']['output']>;
+  photographer?: Maybe<Scalars['String']['output']>;
+  source?: Maybe<Source>;
+  thumbnailUrl?: Maybe<Scalars['String']['output']>;
+  url: Scalars['String']['output'];
+  verificationStatus: VerificationStatus;
+};
+
+export type MonthlyClimate = {
+  __typename?: 'MonthlyClimate';
+  averageHighCelsiusTenths?: Maybe<Scalars['Int']['output']>;
+  averageLowCelsiusTenths?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  month: Scalars['Int']['output'];
+  rainfallMillimetres?: Maybe<Scalars['Int']['output']>;
+  source?: Maybe<Source>;
+  verificationStatus: VerificationStatus;
+};
+
+export type Query = {
+  __typename?: 'Query';
+  cities: Array<City>;
+  city?: Maybe<City>;
+  cityBudget: Array<DailyBudget>;
+  cityClimate: Array<MonthlyClimate>;
+  countries: Array<Country>;
+  country?: Maybe<Country>;
+  dish?: Maybe<Dish>;
+  dishes: Array<Dish>;
+  search: Array<SearchResult>;
+};
+
+export type QueryCitiesArgs = {
+  countrySlug?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  query?: InputMaybe<Scalars['String']['input']>;
+  sort?: InputMaybe<Sort>;
+};
+
+export type QueryCityArgs = {
+  citySlug: Scalars['String']['input'];
+  countrySlug: Scalars['String']['input'];
+};
+
+export type QueryCityBudgetArgs = {
+  citySlug: Scalars['String']['input'];
+  countrySlug: Scalars['String']['input'];
+  currencyCode?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type QueryCityClimateArgs = {
+  citySlug: Scalars['String']['input'];
+  countrySlug: Scalars['String']['input'];
+};
+
+export type QueryCountriesArgs = {
+  continent?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  query?: InputMaybe<Scalars['String']['input']>;
+  sort?: InputMaybe<Sort>;
+};
+
+export type QueryCountryArgs = {
+  slug: Scalars['String']['input'];
+};
+
+export type QueryDishArgs = {
+  slug: Scalars['String']['input'];
+};
+
+export type QueryDishesArgs = {
+  citySlug?: InputMaybe<Scalars['String']['input']>;
+  countrySlug?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  query?: InputMaybe<Scalars['String']['input']>;
+  sort?: InputMaybe<Sort>;
+};
+
+export type QuerySearchArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  query: Scalars['String']['input'];
+  sort?: InputMaybe<Sort>;
+};
+
+export type SearchKind = 'CITY' | 'COUNTRY' | 'DISH';
+
+export type SearchResult = {
+  __typename?: 'SearchResult';
+  countrySlug?: Maybe<Scalars['String']['output']>;
+  kind: SearchKind;
+  name: Scalars['String']['output'];
+  slug: Scalars['String']['output'];
+  source?: Maybe<Source>;
+  verificationStatus: VerificationStatus;
+};
+
+export type Sort = 'ASC' | 'DESC';
+
+export type Source = {
+  __typename?: 'Source';
+  id: Scalars['ID']['output'];
+  title: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+  verificationStatus: VerificationStatus;
+};
+
+export type TravelInsight = {
+  __typename?: 'TravelInsight';
+  advantage: Scalars['Boolean']['output'];
+  body: Scalars['String']['output'];
+  category: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  rank: Scalars['Int']['output'];
+  source?: Maybe<Source>;
+  title: Scalars['String']['output'];
+  verificationStatus: VerificationStatus;
+};
+
+export type VerificationStatus = 'DEMONSTRATION' | 'ESTIMATED' | 'VERIFIED';
+
+export type CoverFragment = {
+  __typename?: 'MediaAsset';
+  id: string;
+  url: string;
+  licenceStatus: LicenceStatus;
+  attribution: string;
+};
+
+export type PlaceFragment = {
+  __typename?: 'Country';
+  id: string;
+  name: string;
+  slug: string;
+  continent: string;
+  verificationStatus: VerificationStatus;
+  images: Array<{
+    __typename?: 'MediaAsset';
+    id: string;
+    url: string;
+    licenceStatus: LicenceStatus;
+    attribution: string;
+  }>;
+};
+
+export type FoodFragment = {
+  __typename?: 'Dish';
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  verificationStatus: VerificationStatus;
+  images: Array<{
+    __typename?: 'MediaAsset';
+    id: string;
+    url: string;
+    licenceStatus: LicenceStatus;
+    attribution: string;
+  }>;
+};
+
+export type HomeQueryVariables = Exact<{ [key: string]: never }>;
+
+export type HomeQuery = {
+  __typename?: 'Query';
+  countries: Array<{
+    __typename?: 'Country';
+    id: string;
+    name: string;
+    slug: string;
+    continent: string;
+    verificationStatus: VerificationStatus;
+    images: Array<{
+      __typename?: 'MediaAsset';
+      id: string;
+      url: string;
+      licenceStatus: LicenceStatus;
+      attribution: string;
+    }>;
+  }>;
+  cities: Array<{
+    __typename?: 'City';
+    id: string;
+    slug: string;
+    name: string;
+    verificationStatus: VerificationStatus;
+    country: { __typename?: 'Country'; id: string; name: string; slug: string };
+    images: Array<{
+      __typename?: 'MediaAsset';
+      id: string;
+      url: string;
+      licenceStatus: LicenceStatus;
+      attribution: string;
+    }>;
+  }>;
+  dishes: Array<{
+    __typename?: 'Dish';
+    id: string;
+    slug: string;
+    name: string;
+    description: string;
+    verificationStatus: VerificationStatus;
+    images: Array<{
+      __typename?: 'MediaAsset';
+      id: string;
+      url: string;
+      licenceStatus: LicenceStatus;
+      attribution: string;
+    }>;
+  }>;
+};
+
+export type CatalogueQueryVariables = Exact<{
+  offset: Scalars['Int']['input'];
+}>;
+
+export type CatalogueQuery = {
+  __typename?: 'Query';
+  countries: Array<{
+    __typename?: 'Country';
+    id: string;
+    name: string;
+    slug: string;
+    continent: string;
+    verificationStatus: VerificationStatus;
+    images: Array<{
+      __typename?: 'MediaAsset';
+      id: string;
+      url: string;
+      licenceStatus: LicenceStatus;
+      attribution: string;
+    }>;
+  }>;
+};
+
+export type CountryDetailQueryVariables = Exact<{
+  slug: Scalars['String']['input'];
+}>;
+
+export type CountryDetailQuery = {
+  __typename?: 'Query';
+  country?: {
+    __typename?: 'Country';
+    tagline?: string | null;
+    currencyCode: string;
+    id: string;
+    name: string;
+    slug: string;
+    continent: string;
+    verificationStatus: VerificationStatus;
+    source?: { __typename?: 'Source'; id: string; title: string } | null;
+    cities: Array<{
+      __typename?: 'City';
+      id: string;
+      name: string;
+      slug: string;
+      verificationStatus: VerificationStatus;
+      images: Array<{
+        __typename?: 'MediaAsset';
+        id: string;
+        url: string;
+        licenceStatus: LicenceStatus;
+        attribution: string;
+      }>;
+    }>;
+    images: Array<{
+      __typename?: 'MediaAsset';
+      id: string;
+      url: string;
+      licenceStatus: LicenceStatus;
+      attribution: string;
+    }>;
+  } | null;
+};
+
+export type LookupQueryVariables = Exact<{
+  query: Scalars['String']['input'];
+}>;
+
+export type LookupQuery = {
+  __typename?: 'Query';
+  search: Array<{
+    __typename?: 'SearchResult';
+    kind: SearchKind;
+    name: string;
+    slug: string;
+    countrySlug?: string | null;
+    verificationStatus: VerificationStatus;
+  }>;
+};
+
+export type FoodsQueryVariables = Exact<{ [key: string]: never }>;
+
+export type FoodsQuery = {
+  __typename?: 'Query';
+  dishes: Array<{
+    __typename?: 'Dish';
+    id: string;
+    slug: string;
+    name: string;
+    description: string;
+    verificationStatus: VerificationStatus;
+    images: Array<{
+      __typename?: 'MediaAsset';
+      id: string;
+      url: string;
+      licenceStatus: LicenceStatus;
+      attribution: string;
+    }>;
+  }>;
+};
+
+export type DishDetailQueryVariables = Exact<{
+  slug: Scalars['String']['input'];
+}>;
+
+export type DishDetailQuery = {
+  __typename?: 'Query';
+  dish?: {
+    __typename?: 'Dish';
+    id: string;
+    slug: string;
+    name: string;
+    description: string;
+    verificationStatus: VerificationStatus;
+    images: Array<{
+      __typename?: 'MediaAsset';
+      id: string;
+      url: string;
+      licenceStatus: LicenceStatus;
+      attribution: string;
+    }>;
+  } | null;
+};
+
+export const CoverFragmentDoc = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Cover' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MediaAsset' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'licenceStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'attribution' } },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<CoverFragment, unknown>;
+export const PlaceFragmentDoc = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Place' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'Country' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'continent' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'images' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Cover' } }],
+            },
+          },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Cover' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MediaAsset' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'licenceStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'attribution' } },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<PlaceFragment, unknown>;
+export const FoodFragmentDoc = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Food' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'Dish' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'description' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'images' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Cover' } }],
+            },
+          },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Cover' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MediaAsset' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'licenceStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'attribution' } },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<FoodFragment, unknown>;
+export const HomeDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'Home' },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'countries' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'limit' },
+                value: { kind: 'IntValue', value: '50' },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Place' } }],
+            },
+          },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'cities' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'limit' },
+                value: { kind: 'IntValue', value: '8' },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'country' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                    ],
+                  },
+                },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'images' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'FragmentSpread', name: { kind: 'Name', value: 'Cover' } },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'dishes' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'limit' },
+                value: { kind: 'IntValue', value: '8' },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Food' } }],
+            },
+          },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Cover' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MediaAsset' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'licenceStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'attribution' } },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Place' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'Country' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'continent' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'images' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Cover' } }],
+            },
+          },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Food' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'Dish' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'description' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'images' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Cover' } }],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<HomeQuery, HomeQueryVariables>;
+export const CatalogueDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'Catalogue' },
+      variableDefinitions: [
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'offset' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'Int' } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'countries' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'limit' },
+                value: { kind: 'IntValue', value: '50' },
+              },
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'offset' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'offset' } },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Place' } }],
+            },
+          },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Cover' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MediaAsset' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'licenceStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'attribution' } },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Place' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'Country' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'continent' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'images' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Cover' } }],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<CatalogueQuery, CatalogueQueryVariables>;
+export const CountryDetailDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'CountryDetail' },
+      variableDefinitions: [
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'slug' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'country' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'slug' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'slug' } },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'FragmentSpread', name: { kind: 'Name', value: 'Place' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'tagline' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'source' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'title' } },
+                    ],
+                  },
+                },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'cities' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+                      {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'images' },
+                        selectionSet: {
+                          kind: 'SelectionSet',
+                          selections: [
+                            { kind: 'FragmentSpread', name: { kind: 'Name', value: 'Cover' } },
+                          ],
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Cover' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MediaAsset' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'licenceStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'attribution' } },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Place' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'Country' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'continent' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'images' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Cover' } }],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<CountryDetailQuery, CountryDetailQueryVariables>;
+export const LookupDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'Lookup' },
+      variableDefinitions: [
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'query' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'search' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'query' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'query' } },
+              },
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'limit' },
+                value: { kind: 'IntValue', value: '50' },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'kind' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'countrySlug' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<LookupQuery, LookupQueryVariables>;
+export const FoodsDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'Foods' },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'dishes' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'limit' },
+                value: { kind: 'IntValue', value: '50' },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Food' } }],
+            },
+          },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Cover' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MediaAsset' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'licenceStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'attribution' } },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Food' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'Dish' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'description' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'images' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Cover' } }],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<FoodsQuery, FoodsQueryVariables>;
+export const DishDetailDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'DishDetail' },
+      variableDefinitions: [
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'slug' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'dish' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'slug' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'slug' } },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Food' } }],
+            },
+          },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Cover' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MediaAsset' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'licenceStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'attribution' } },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Food' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'Dish' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'description' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'images' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Cover' } }],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<DishDetailQuery, DishDetailQueryVariables>;

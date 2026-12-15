@@ -1,0 +1,169 @@
+enum VerificationStatus {
+  DEMONSTRATION
+  ESTIMATED
+  VERIFIED
+}
+enum LicenceStatus {
+  UNKNOWN
+  UNLICENSED
+  RIGHTS_CLEARED
+}
+enum Sort {
+  ASC
+  DESC
+}
+enum SearchKind {
+  COUNTRY
+  CITY
+  DISH
+}
+
+type Query {
+  countries(
+    continent: String
+    query: String
+    limit: Int = 20
+    offset: Int = 0
+    sort: Sort = ASC
+  ): [Country!]!
+  country(slug: String!): Country
+  cities(
+    countrySlug: String
+    query: String
+    limit: Int = 20
+    offset: Int = 0
+    sort: Sort = ASC
+  ): [City!]!
+  city(countrySlug: String!, citySlug: String!): City
+  dishes(
+    citySlug: String
+    countrySlug: String
+    query: String
+    limit: Int = 20
+    offset: Int = 0
+    sort: Sort = ASC
+  ): [Dish!]!
+  dish(slug: String!): Dish
+  search(query: String!, limit: Int = 20, offset: Int = 0, sort: Sort = ASC): [SearchResult!]!
+  cityBudget(countrySlug: String!, citySlug: String!, currencyCode: String): [DailyBudget!]!
+  cityClimate(countrySlug: String!, citySlug: String!): [MonthlyClimate!]!
+}
+type Source {
+  id: ID!
+  title: String!
+  url: String!
+  verificationStatus: VerificationStatus!
+}
+type SearchResult {
+  kind: SearchKind!
+  name: String!
+  slug: String!
+  countrySlug: String
+  verificationStatus: VerificationStatus!
+  source: Source
+}
+type Country {
+  id: ID!
+  slug: String!
+  name: String!
+  continent: String!
+  currencyCode: String!
+  tagline: String
+  cities: [City!]!
+  images: [MediaAsset!]!
+  verificationStatus: VerificationStatus!
+  source: Source
+}
+type City {
+  id: ID!
+  slug: String!
+  name: String!
+  summary: String!
+  timezone: String
+  latitude: Float
+  longitude: Float
+  country: Country!
+  dishes: [CityDish!]!
+  attractions: [Attraction!]!
+  images: [MediaAsset!]!
+  budgets: [DailyBudget!]!
+  climates: [MonthlyClimate!]!
+  insights: [TravelInsight!]!
+  bestVisitMonths: [BestVisitMonth!]!
+  verificationStatus: VerificationStatus!
+  source: Source
+}
+type Dish {
+  id: ID!
+  slug: String!
+  name: String!
+  description: String!
+  images: [MediaAsset!]!
+  verificationStatus: VerificationStatus!
+  source: Source
+}
+type Attraction {
+  id: ID!
+  name: String!
+  description: String!
+  rank: Int!
+  verificationStatus: VerificationStatus!
+  source: Source
+}
+type MediaAsset {
+  id: ID!
+  url: String!
+  thumbnailUrl: String
+  altText: String!
+  caption: String
+  photographer: String
+  attribution: String!
+  licenceName: String
+  licenceUrl: String
+  licenceStatus: LicenceStatus!
+  verificationStatus: VerificationStatus!
+  source: Source
+}
+type DailyBudget {
+  id: ID!
+  currencyCode: String!
+  accommodationMinMinor: Int!
+  accommodationMaxMinor: Int!
+  foodMinMinor: Int!
+  foodMaxMinor: Int!
+  effectiveFrom: String
+  verificationStatus: VerificationStatus!
+  source: Source
+}
+type MonthlyClimate {
+  id: ID!
+  month: Int!
+  averageHighCelsiusTenths: Int
+  averageLowCelsiusTenths: Int
+  rainfallMillimetres: Int
+  verificationStatus: VerificationStatus!
+  source: Source
+}
+type TravelInsight {
+  id: ID!
+  category: String!
+  title: String!
+  body: String!
+  advantage: Boolean!
+  rank: Int!
+  verificationStatus: VerificationStatus!
+  source: Source
+}
+type BestVisitMonth {
+  id: ID!
+  month: Int!
+  rank: Int!
+  reason: String
+  verificationStatus: VerificationStatus!
+  source: Source
+}
+type CityDish {
+  rank: Int!
+  isFeatured: Boolean!
+  dish: Dish!
+}

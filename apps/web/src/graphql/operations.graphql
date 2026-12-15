@@ -1,0 +1,92 @@
+fragment Cover on MediaAsset {
+  id
+  url
+  licenceStatus
+  attribution
+}
+fragment Place on Country {
+  id
+  name
+  slug
+  continent
+  verificationStatus
+  images {
+    ...Cover
+  }
+}
+fragment Food on Dish {
+  id
+  slug
+  name
+  description
+  verificationStatus
+  images {
+    ...Cover
+  }
+}
+query Home {
+  countries(limit: 50) {
+    ...Place
+  }
+  cities(limit: 8) {
+    id
+    slug
+    name
+    verificationStatus
+    country {
+      id
+      name
+      slug
+    }
+    images {
+      ...Cover
+    }
+  }
+  dishes(limit: 8) {
+    ...Food
+  }
+}
+query Catalogue($offset: Int!) {
+  countries(limit: 50, offset: $offset) {
+    ...Place
+  }
+}
+query CountryDetail($slug: String!) {
+  country(slug: $slug) {
+    ...Place
+    tagline
+    currencyCode
+    source {
+      id
+      title
+    }
+    cities {
+      id
+      name
+      slug
+      verificationStatus
+      images {
+        ...Cover
+      }
+    }
+  }
+}
+query Lookup($query: String!) {
+  search(query: $query, limit: 50) {
+    kind
+    name
+    slug
+    countrySlug
+    verificationStatus
+  }
+}
+query Foods {
+  dishes(limit: 50) {
+    ...Food
+  }
+}
+query DishDetail($slug: String!) {
+  dish(slug: $slug) {
+    ...Food
+  }
+}

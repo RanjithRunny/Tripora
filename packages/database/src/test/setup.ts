@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterAll } from 'vitest';
 
 const directory = mkdtempSync(join(tmpdir(), 'globetales-'));
@@ -18,5 +19,5 @@ execFileSync(
     'migrate',
     'deploy',
   ],
-  { stdio: 'inherit' },
+  { stdio: 'inherit', cwd: fileURLToPath(new URL('../../', import.meta.url)) },
 );

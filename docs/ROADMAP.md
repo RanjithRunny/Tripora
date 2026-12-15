@@ -29,6 +29,10 @@ Completed. Uses explicitly labelled local mock data and original/local fallback 
 
 Prisma migrations, SQLite demonstration data and integration tests. See [database design](DATABASE_DESIGN.md).
 
+## Phase 04 - GraphQL backend and frontend integration
+
+Implemented the [read-only API](API_DESIGN.md) and typed Apollo discovery pages.
+
 ## Later phases
 
 Each later phase requires explicit approval.

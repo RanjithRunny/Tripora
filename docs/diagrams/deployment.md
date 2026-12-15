@@ -2,11 +2,12 @@
 
 ```mermaid
 flowchart LR
-  GitHub[GitHub Actions] --> CDN[Static web CDN]
-  GitHub --> API[API deployment]
-  CDN --> Browser[Browser]
-  Browser --> LB[API load balancer]
-  LB --> API
-  API --> SQLite[(SQLite volume)]
-  API --> Providers[External providers]
+ CI[GitHub Actions] --> Checks[Generate, validate, test and build]
+ Web[Static web hosting] --> Browser[Browser]
+ Browser -->|HTTPS| Proxy[TLS reverse proxy]
+ Proxy -->|HTTP GraphQL| API[Node.js and GraphQL Yoga]
+ Monitor[Health probe] -->|GET /health| API
+ API --> Prisma[Prisma Client]
+ Prisma --> DB[(Persistent SQLite volume)]
+ DB -->|Snapshot| Backup[Backup directory]
 ```

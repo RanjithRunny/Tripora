@@ -70,3 +70,7 @@ See `docs/PROGRESS.md`, `docs/REQUIREMENTS.md`, `docs/UI_DESIGN.md` and `docs/RO
 ## Phase 03 database
 
 Follow the [SQLite setup and validation guide](docs/DATABASE_DESIGN.md) before running database commands. All seeded travel content is for demonstration.
+
+## Phase 04 GraphQL
+
+After [database setup](docs/DATABASE_DESIGN.md), run `pnpm codegen` and `pnpm dev`. The [GraphQL guide](docs/API_DESIGN.md) covers endpoints, environment variables, queries and limits.
