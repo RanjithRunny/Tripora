@@ -78,3 +78,7 @@ After [database setup](docs/DATABASE_DESIGN.md), run `pnpm codegen` and `pnpm de
 ## Phase 06 cuisine and photography
 
 Run `pnpm db:seed` and `pnpm dev`, then visit [Flavours](http://localhost:5173/food) and [Photography credits](http://localhost:5173/photography). Read the [review and ingestion guide](docs/DATA_SOURCES.md) before adding media.
+
+## Editorial content
+
+Run `pnpm content:validate` and `pnpm content:coverage` to inspect research gaps. Use `pnpm content:import` for the isolated editorial database. See the [workflow](docs/CONTENT_WORKFLOW.md).

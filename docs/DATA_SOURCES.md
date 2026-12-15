@@ -39,3 +39,7 @@ See [ingestion](diagrams/media-ingestion.md), [delivery](diagrams/image-delivery
 ## Source metadata for future additions
 
 Record publisher, URL, access date, review date, reviewer, licence, archive reference when available and one of the states DEMONSTRATION, ESTIMATED or VERIFIED. Keep rights approval separate from travel content verification. Seed directories include `data/countries`, `data/cities`, `data/dishes` and `data/sources`.
+
+## Editorial research
+
+Follow the [research and publication workflow](CONTENT_WORKFLOW.md). Record evidence per claim, check usage rights before acquiring media and keep unsupported material in draft. The nine existing Commons sources document image rights and attribution only.

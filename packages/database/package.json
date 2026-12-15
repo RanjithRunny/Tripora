@@ -13,7 +13,10 @@
     "lint": "eslint src scripts --max-warnings=0",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
-    "media:prepare": "tsx scripts/prepareMedia.ts"
+    "media:prepare": "tsx scripts/prepareMedia.ts",
+    "content:validate": "tsx scripts/content.ts validate",
+    "content:import": "tsx scripts/content.ts import",
+    "content:coverage": "tsx scripts/content.ts coverage"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

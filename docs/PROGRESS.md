@@ -105,3 +105,13 @@ Frozen installation, GraphQL generation, offline media preparation, database see
 ### Limitations
 
 Fourteen illustrative dish profiles supplement the sample catalogue. Unavailable editorial fields and photographs use missing states or placeholders. No verified allergen notes or prices were supplied. Menu ranks and culinary descriptions are unverified. The reviewed images are separate from the existing labelled AI illustrations. Original JPEG files are excluded from Git. This phase uses a repository-based media workflow. No deployment or later phase was started.
+
+## Phase 07A - Tourism content infrastructure
+
+Added ten strict JSON collections, source and photo validation, review and publication checks, isolated transactional imports, [research guidance](CONTENT_WORKFLOW.md) and deterministic [coverage reports](CONTENT_COVERAGE.md). The feature includes Phase 06 for its reviewed photograph registry.
+
+The initial snapshot has 341 drafts without sources and 18 verified entries covering nine photographs and their sources. Nothing is published. Completion stands at 0/11 countries, 0/110 cities and 0/1,100 recommendations. No demonstration prices, climate values or menu rotations count towards these targets.
+
+Validation, lint, type checking, 54 workspace tests (including 17 new content tests) and 22 browser tests passed. Repeat import left all 359 entries unchanged. Report hashes matched on regeneration. Prisma detected no migration drift. The production build passed with the existing Vite bundle size warning.
+
+The editorial database is separate from the demo. Fact checking and release approval remain manual. Published revisions and removals require a reviewed migration.

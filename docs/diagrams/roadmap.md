@@ -8,7 +8,8 @@ flowchart LR
   P03 --> P04[Phase 04 GraphQL API]
   P04 --> P05[Phase 05 Country and City Pages]
   P05 --> P06[Phase 06 Cuisine, Culture and Photography]
-  P06 --> P07[Phase 07 Weather and Budgets]
+  P06 --> P07A[Phase 07A Tourism Content Infrastructure]
+  P07A --> P07[Phase 07 Weather and Budgets]
   P07 --> P08[Phase 08 Media and Provenance]
   P08 --> P09[Phase 09 Testing and Release]
 ```

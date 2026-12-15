@@ -30,3 +30,7 @@ Run `pnpm db:backup` to create a SQLite snapshot under data/backups. To check a 
 ## Phase 06 media
 
 Run `pnpm db:seed` after updating an existing development checkout. The seed imports the reviewed photo records as DataSource and MediaAsset rows and links CountryImage, CityImage or DishImage records without changing the schema. The [media review guide](DATA_SOURCES.md) covers regeneration and rights. Editorial dish examples are maintained in the API separately from SQLite.
+
+## Editorial storage
+
+The editorial_records migration adds ContentEntry with a stable collection and natural key, JSON payload, editorial state, SHA-256 digest and update time. The validated snapshot enforces references inside JSON. The separate data/editorial.db receives staged records and normalized published rows in one transaction with database foreign keys. Recommendation citations remain in ContentEntry because CityDish stores only the ranking relationship. Keep demo seeding separate. See [publication and recovery constraints](CONTENT_WORKFLOW.md).

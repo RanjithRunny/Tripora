@@ -1,0 +1,552 @@
+[
+  {
+    "slug": "ramen",
+    "name": "Ramen",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "kaiseki",
+    "name": "Kaiseki",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "yakitori",
+    "name": "Yakitori",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "soba",
+    "name": "Soba",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "udon",
+    "name": "Udon",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "tempura",
+    "name": "Tempura",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "okonomiyaki",
+    "name": "Okonomiyaki",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "onigiri",
+    "name": "Onigiri",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "sushi",
+    "name": "Sushi",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "mochi",
+    "name": "Mochi",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "masala-dosa",
+    "name": "Masala Dosa",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "chole-bhature",
+    "name": "Chole Bhature",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "biryani",
+    "name": "Biryani",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "idli",
+    "name": "Idli",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "samosa",
+    "name": "Samosa",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "dal-makhani",
+    "name": "Dal Makhani",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "pav-bhaji",
+    "name": "Pav Bhaji",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "paneer-tikka",
+    "name": "Paneer Tikka",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "aloo-paratha",
+    "name": "Aloo Paratha",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "jalebi",
+    "name": "Jalebi",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "xiaolongbao",
+    "name": "Xiaolongbao",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "mapo-tofu",
+    "name": "Mapo Tofu",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "peking-duck",
+    "name": "Peking Duck",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "wontons",
+    "name": "Wontons",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "baozi",
+    "name": "Baozi",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "chow-mein",
+    "name": "Chow Mein",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "hot-pot",
+    "name": "Hot Pot",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "jiaozi",
+    "name": "Jiaozi",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "scallion-pancakes",
+    "name": "Scallion Pancakes",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "tangyuan",
+    "name": "Tangyuan",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "fish-and-chips",
+    "name": "Fish and Chips",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "sunday-roast",
+    "name": "Sunday Roast",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "cullen-skink",
+    "name": "Cullen Skink",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "welsh-rarebit",
+    "name": "Welsh Rarebit",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "cornish-pasty",
+    "name": "Cornish Pasty",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "scones",
+    "name": "Scones",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "sticky-toffee-pudding",
+    "name": "Sticky Toffee Pudding",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "shepherds-pie",
+    "name": "Shepherds Pie",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "crumpets",
+    "name": "Crumpets",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "bangers-and-mash",
+    "name": "Bangers and Mash",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "pasta-fresca",
+    "name": "Pasta Fresca",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "risotto",
+    "name": "Risotto",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "pizza-margherita",
+    "name": "Pizza Margherita",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "arancini",
+    "name": "Arancini",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "ribollita",
+    "name": "Ribollita",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "carbonara",
+    "name": "Carbonara",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "gnocchi",
+    "name": "Gnocchi",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "focaccia",
+    "name": "Focaccia",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "cannoli",
+    "name": "Cannoli",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "tiramisu",
+    "name": "Tiramisu",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "bagels",
+    "name": "Bagels",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "gumbo",
+    "name": "Gumbo",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "clam-chowder",
+    "name": "Clam Chowder",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "deep-dish-pizza",
+    "name": "Deep Dish Pizza",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "barbecue-ribs",
+    "name": "Barbecue Ribs",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "lobster-roll",
+    "name": "Lobster Roll",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "key-lime-pie",
+    "name": "Key Lime Pie",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "cornbread",
+    "name": "Cornbread",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "mac-and-cheese",
+    "name": "Mac and Cheese",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "apple-pie",
+    "name": "Apple Pie",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "fondue",
+    "name": "Fondue",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "raclette",
+    "name": "Raclette",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "rosti",
+    "name": "Rosti",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "birchermuesli",
+    "name": "Birchermuesli",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "zopf",
+    "name": "Zopf",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "basler-leckerli",
+    "name": "Basler Leckerli",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "malakoff",
+    "name": "Malakoff",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "capuns",
+    "name": "Capuns",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "nusstorte",
+    "name": "Nusstorte",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "alplermagronen",
+    "name": "Alplermagronen",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "nasi-lemak",
+    "name": "Nasi Lemak",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "char-kway-teow",
+    "name": "Char Kway Teow",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "satay",
+    "name": "Satay",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "laksa",
+    "name": "Laksa",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "roti-canai",
+    "name": "Roti Canai",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "mee-goreng",
+    "name": "Mee Goreng",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "rendang",
+    "name": "Rendang",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "cendol",
+    "name": "Cendol",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "nasi-kerabu",
+    "name": "Nasi Kerabu",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "apam-balik",
+    "name": "Apam Balik",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "machboos",
+    "name": "Machboos",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "harees",
+    "name": "Harees",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "luqaimat",
+    "name": "Luqaimat",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "balaleet",
+    "name": "Balaleet",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "thareed",
+    "name": "Thareed",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "chebab",
+    "name": "Chebab",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "regag",
+    "name": "Regag",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "madrouba",
+    "name": "Madrouba",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "khameer",
+    "name": "Khameer",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "saloona",
+    "name": "Saloona",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "meat-pie",
+    "name": "Meat Pie",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "lamington",
+    "name": "Lamington",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "anzac-biscuit",
+    "name": "Anzac Biscuit",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "barramundi",
+    "name": "Barramundi",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "sausage-roll",
+    "name": "Sausage Roll",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "prawn-roll",
+    "name": "Prawn Roll",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "fairy-bread",
+    "name": "Fairy Bread",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "damper",
+    "name": "Damper",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "vanilla-slice",
+    "name": "Vanilla Slice",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "chicken-parma",
+    "name": "Chicken Parma",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "hangi",
+    "name": "Hangi",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "pavlova",
+    "name": "Pavlova",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "hokey-pokey-ice-cream",
+    "name": "Hokey Pokey Ice Cream",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "whitebait-fritter",
+    "name": "Whitebait Fritter",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "kumara-chips",
+    "name": "Kumara Chips",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "cheese-rolls",
+    "name": "Cheese Rolls",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "green-lipped-mussels",
+    "name": "Green Lipped Mussels",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "lolly-cake",
+    "name": "Lolly Cake",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "mince-and-cheese-pie",
+    "name": "Mince and Cheese Pie",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "roast-lamb",
+    "name": "Roast Lamb",
+    "state": "DRAFT"
+  }
+]

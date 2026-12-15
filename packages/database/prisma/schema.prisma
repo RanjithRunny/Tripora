@@ -316,3 +316,20 @@ model WeatherForecast {
   @@id([cityId, validAt, issuedAt])
   @@index([sourceId])
 }
+
+enum EditorialState {
+  DRAFT
+  VERIFIED
+  PUBLISHED
+}
+
+model ContentEntry {
+  key       String         @id
+  kind      String
+  state     EditorialState
+  payload   Json
+  digest    String
+  updatedAt DateTime       @updatedAt
+
+  @@index([kind, state])
+}
