@@ -51,7 +51,36 @@ query Catalogue($offset: Int!) {
     ...Place
   }
 }
+fragment Photo on MediaAsset {
+  ...Cover
+  altText
+  caption
+  verificationStatus
+}
+fragment DestinationCity on City {
+  id
+  name
+  slug
+  verificationStatus
+  summary
+  images {
+    ...Photo
+  }
+}
 query CountryDetail($slug: String!) {
+  countries(limit: 50) {
+    id
+    name
+    slug
+    continent
+    verificationStatus
+  }
+  dishes(countrySlug: $slug, limit: 10) {
+    id
+    slug
+    name
+    verificationStatus
+  }
   country(slug: $slug) {
     ...Place
     tagline
@@ -61,13 +90,81 @@ query CountryDetail($slug: String!) {
       title
     }
     cities {
+      ...DestinationCity
+      bestVisitMonths {
+        month
+        verificationStatus
+      }
+    }
+    images {
+      ...Photo
+    }
+  }
+}
+query CityDetail($countrySlug: String!, $citySlug: String!) {
+  city(countrySlug: $countrySlug, citySlug: $citySlug) {
+    ...DestinationCity
+    timezone
+    source {
+      id
+      title
+    }
+    country {
       id
       name
       slug
-      verificationStatus
-      images {
-        ...Cover
+      cities {
+        id
+        name
+        slug
+        verificationStatus
       }
+    }
+    dishes {
+      rank
+      dish {
+        id
+        slug
+        name
+        verificationStatus
+      }
+    }
+    attractions {
+      id
+      name
+      description
+      verificationStatus
+    }
+    budgets {
+      id
+      currencyCode
+      accommodationMinMinor
+      accommodationMaxMinor
+      foodMinMinor
+      foodMaxMinor
+      verificationStatus
+    }
+    climates {
+      id
+      month
+      averageHighCelsiusTenths
+      averageLowCelsiusTenths
+      rainfallMillimetres
+      verificationStatus
+    }
+    bestVisitMonths {
+      id
+      month
+      reason
+      verificationStatus
+    }
+    insights {
+      id
+      category
+      title
+      body
+      advantage
+      verificationStatus
     }
   }
 }

@@ -9,7 +9,6 @@ async function main() {
     where: { slug: 'japan' },
     include: {
       cities: {
-        where: { slug: { in: ['kyoto', 'tokyo'] } },
         include: { _count: { select: { dishes: true, climates: true, budgets: true } } },
       },
     },
@@ -18,11 +17,20 @@ async function main() {
   if (countryCount !== 11) throw new Error(`Expected 11 countries, found ${countryCount}`);
   if (
     !japan ||
-    japan.cities.length < 2 ||
-    japan.cities.some(({ _count }) => _count.dishes < 3 || _count.climates < 3 || !_count.budgets)
+    japan.cities.length < 10 ||
+    japan.cities.some(
+      ({ slug, _count }) =>
+        _count.dishes < 10 ||
+        (['kyoto', 'tokyo'].includes(slug) && (_count.climates < 3 || !_count.budgets)),
+    )
   )
     throw new Error('Representative Japan dataset is incomplete');
 
+  const guides = await prisma.country.findMany({
+    select: { cities: { select: { _count: { select: { dishes: true } } } } },
+  });
+  if (guides.some((c) => c.cities.length < 10 || c.cities.some((city) => city._count.dishes < 10)))
+    throw new Error('Incomplete country or city menu');
   const demonstrations = await prisma.country.count({
     where: {
       verificationStatus: 'DEMONSTRATION',

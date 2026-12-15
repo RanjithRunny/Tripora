@@ -29,7 +29,7 @@ test('filters countries and opens a destination', async ({ page }) => {
   await page.getByRole('button', { name: 'Europe' }).click();
   await expect(page.getByText('3 countries')).toBeVisible();
   await page.getByRole('link', { name: 'Explore Italy' }).click();
-  await expect(page.getByRole('heading', { name: 'Italy' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Italy', exact: true })).toBeVisible();
 });
 
 test('searches the GraphQL catalogue', async ({ page }) => {

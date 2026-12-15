@@ -122,3 +122,9 @@ sequenceDiagram
 The per-process rate window defaults to 120 requests per socket address per minute (RATE_LIMIT). Health probes and preflights are exempt. Use an edge limiter behind a shared reverse proxy. Operations allow 16,000 query characters, depth 8 and 500 weighted selections. Each list multiplies child cost by four. Fragment uses count individually. DataLoaders batch relations within one request.
 
 Inspect GraphQL errors even for HTTP 200. Argument validation returns BAD_USER_INPUT, complexity checks return QUERY_LIMIT and throttling returns RATE_LIMITED. Yoga masks unexpected resolver failures. JSON request logs contain method, status and duration without variables. SIGINT and SIGTERM stop new requests, allow ten seconds to drain and disconnect Prisma.
+
+## Phase 05 destination operations
+
+CountryDetail requests a country with its cities, media, visiting months, cuisine and related catalogue entries. CityDetail retrieves its parent, sibling cities, attractions, ranked dishes, images, monthly climate, visiting recommendations, budgets and insights. The [loading diagram](diagrams/destination-loading.md) shows cache and recovery paths. No schema migration is needed.
+
+Capital, languages, country seasons and culture are local, unreviewed editorial examples for demonstration records. Japan illustrations are generated and labelled. Other sample images use the existing illustrative catalogue with unverified licences. API media needs RIGHTS_CLEARED before display.

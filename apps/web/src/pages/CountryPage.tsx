@@ -1,78 +1,159 @@
 import { useQuery } from '@apollo/client/react';
-import { CountryDetailDocument } from '@/graphql/generated';
-import { QueryFeedback } from '@/graphql/feedback';
-import { cover } from '@/graphql/images';
 import { Link, useParams } from 'react-router-dom';
+import { ArrowUpRight, Languages, Coins, Landmark } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
-import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
-import { CityCard } from '@/components/travel/CityCard';
 import { ResponsiveImage } from '@/components/travel/ResponsiveImage';
-import { EmptyState } from '@/components/feedback/EmptyState';
+import {
+  Dishes,
+  GuideState,
+  Hero,
+  Related,
+  Section,
+  review,
+  monthName,
+} from '@/components/destination/Guide';
+import { Gallery, pictures } from '@/components/destination/Gallery';
+import { CountryDetailDocument } from '@/graphql/generated';
+import { guideSamples } from '@/data/guideSamples';
+import { getCountry, getCity } from '@/data/mockDestinations';
 
 export function CountryPage() {
   const { countrySlug = '' } = useParams();
   const result = useQuery(CountryDetailDocument, { variables: { slug: countrySlug } });
-  if (result.loading || result.error) return <QueryFeedback {...result} />;
   const country = result.data?.country;
-  if (!country)
-    return (
-      <Container className="py-16">
-        <EmptyState
-          title="Country not found"
-          description="The catalogue does not contain that country."
-        />
-      </Container>
-    );
+  if (!country || result.error) return <GuideState result={result} kind="Country" />;
+  const sample =
+    country.verificationStatus === 'DEMONSTRATION' ? guideSamples[country.slug] : undefined;
+  const photos = pictures(country.images, country.slug);
+  const cities = [...country.cities]
+    .sort(
+      (a, b) => Number(!!getCity(country.slug, b.slug)) - Number(!!getCity(country.slug, a.slug)),
+    )
+    .slice(0, 10);
+  const months = [
+    ...new Set(
+      cities.flatMap((city) =>
+        city.bestVisitMonths.map((m) => monthName(m.month) + ' · ' + review(m.verificationStatus)),
+      ),
+    ),
+  ];
+  const intro =
+    country.tagline ??
+    (sample ? getCountry(country.slug)?.tagline : null) ??
+    'A country introduction is not available yet.';
+  const related = (result.data?.countries ?? [])
+    .filter((c) => c.slug !== country.slug)
+    .sort(
+      (a, b) =>
+        Number(b.continent === country.continent) - Number(a.continent === country.continent),
+    )
+    .slice(0, 3);
   return (
     <>
-      <section className="relative min-h-[460px] overflow-hidden text-white">
-        <ResponsiveImage
-          src={cover(country)}
-          alt=""
-          fetchPriority="high"
-          sizes="100vw"
-          className="absolute inset-0 size-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/20" />
-        <Container className="relative flex min-h-[460px] items-end py-12">
-          <div className="max-w-2xl">
-            <Breadcrumbs
-              items={[{ label: 'Destinations', href: '/destinations' }, { label: country.name }]}
-            />
-            <Badge className="mt-6 border-white/20 bg-white/10 text-white">
-              {country.verificationStatus} · {country.continent}
-            </Badge>
-            <h1 className="mt-4 font-heading text-5xl font-bold sm:text-6xl">{country.name}</h1>
-            <p className="mt-4 text-lg text-white/80">{country.tagline}</p>
+      <Hero
+        name={country.name}
+        status={country.verificationStatus}
+        area={country.continent}
+        summary={intro}
+        image={photos[0]?.src ?? '/placeholders/destination.svg'}
+        credit={photos[0]?.credit ?? 'Illustration'}
+        sections={['Overview', 'Cities', 'Cuisine', 'Seasons', 'Culture', 'Gallery', 'Explore']}
+      />
+      <Container className="pb-14">
+        <Section id="Overview" title={country.name + ' at a glance'}>
+          {cities.length > 1 && (
+            <p className="mb-6 max-w-3xl text-lg leading-8">
+              Start with {cities[0]?.name} and {cities[1]?.name}, then compare {country.name}?s
+              other city guides, local menus and seasonal ideas.{' '}
+              {sample && 'These examples are unverified.'}
+            </p>
+          )}
+          <div className="grid gap-4 sm:grid-cols-3">
+            {(
+              [
+                [Landmark, 'Capital', sample?.[0]],
+                [Languages, 'Language', sample?.[1]],
+                [Coins, 'Currency', country.currencyCode],
+              ] as const
+            ).map(([Icon, label, value]) => (
+              <Card key={label} className="flex items-center gap-4 p-5">
+                <Icon aria-hidden className="shrink-0 text-primary" />
+                <div>
+                  <p className="text-sm text-primary">{label}</p>
+                  <p className="font-heading text-xl">{value ?? 'Not available'}</p>
+                </div>
+              </Card>
+            ))}
           </div>
-        </Container>
-      </section>
-      <Container className="py-14">
-        <h2 className="font-heading text-3xl font-bold">Recommended cities</h2>
-        <p className="mt-2 text-sm text-text/65">
-          {country.cities.length
-            ? 'Selected city guides'
-            : 'City guides are not yet available for this country.'}
-        </p>
-        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {country.cities.map((city) => (
-            <Link key={city.slug} to={`/destinations/${country.slug}/${city.slug}`}>
-              <CityCard
-                name={city.name}
-                country={country.name}
-                image={cover(city, 'city', country.slug)}
-              />
-            </Link>
-          ))}
-        </div>
-        <Card className="mt-10 p-6">
-          <h2 className="font-heading text-2xl font-bold">Travel snapshot</h2>
-          <p className="mt-3 max-w-3xl leading-7 text-text/70">
-            Currency {country.currencyCode} | {country.source?.title ?? 'Source pending'}
+          <p className="mt-5 text-sm">
+            {country.source?.title ?? 'No source supplied'} · {review(country.verificationStatus)}
           </p>
-        </Card>
+        </Section>
+        <Section
+          id="Cities"
+          title={cities.length === 10 ? 'Top 10 cities to explore' : 'Recommended cities'}
+        >
+          <p className="mb-5">
+            Illustrative shortlist · {cities.length} of 10 city guides available. The order is not a
+            verified ranking.
+          </p>
+          <ol className="grid gap-x-7 gap-y-3 md:grid-cols-2">
+            {cities.map((city, i) => (
+              <li key={city.id}>
+                <Link
+                  to={'/destinations/' + country.slug + '/' + city.slug}
+                  className="group block overflow-hidden rounded-2xl bg-white shadow-card"
+                >
+                  {i < 2 && (
+                    <ResponsiveImage
+                      src={
+                        pictures(city.images, country.slug, city.slug)[0]?.src ??
+                        '/placeholders/destination.svg'
+                      }
+                      loading="lazy"
+                      alt=""
+                      className="aspect-[2/1] w-full object-cover"
+                    />
+                  )}
+                  <div className="flex items-center gap-4 p-5">
+                    <span className="font-heading text-2xl text-primary/60">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <div className="flex-1">
+                      <h3 className="font-heading text-2xl group-hover:underline">{city.name}</h3>
+                      <small>{review(city.verificationStatus)}</small>
+                    </div>
+                    <ArrowUpRight aria-hidden />
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </Section>
+        <Section id="Cuisine" title={'A taste of ' + country.name}>
+          <Dishes items={result.data?.dishes.slice(0, 6) ?? []} />
+        </Section>
+        <div className="grid gap-x-12 md:grid-cols-2">
+          <Section id="Seasons" title="Best visiting seasons">
+            <p className="text-lg">
+              {sample ? sample[2] + ' · Unverified example' : 'Seasonal guidance unavailable.'}
+            </p>
+            {months.length > 0 && <p className="mt-3">From city guides: {months.join(', ')}</p>}
+          </Section>
+          <Section id="Culture" title="Culture and people">
+            <p className="leading-8">
+              {sample ? sample[3] : 'A local perspective is not available yet.'}
+            </p>
+            {sample && <small>Illustrative itinerary</small>}
+          </Section>
+        </div>
+        <Section id="Gallery" title={'Scenes from ' + country.name}>
+          <Gallery key={country.slug} photos={photos} />
+        </Section>
+        <Section id="Explore" title="Related countries">
+          <Related items={related} base="/destinations" />
+        </Section>
       </Container>
     </>
   );

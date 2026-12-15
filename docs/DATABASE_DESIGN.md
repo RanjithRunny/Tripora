@@ -21,7 +21,7 @@ pnpm.cmd db:seed
 pnpm.cmd db:validate
 ```
 
-The URL resolves relative to packages/database/prisma. Use a dedicated development database. The transactional seed inserts missing records and leaves existing rows unchanged. Validation expects exactly 11 demonstration countries and representative data for Kyoto and Tokyo. The discovery pages read these demonstration rows through GraphQL.
+The URL resolves relative to packages/database/prisma. Use a dedicated development database. The transactional seed inserts missing records and leaves existing rows unchanged. Validation expects exactly 11 demonstration countries with ten cities and ten dish links per city, plus representative data for Kyoto and Tokyo. Re-run `pnpm db:seed` on a Phase 04 development database before testing the guides. The menus rotate sample country dishes and do not establish local availability or popularity. The discovery pages read these demonstration rows through GraphQL.
 
 Run `pnpm db:test` for isolated migration and integration tests. Use `pnpm db:studio` to inspect local data and `pnpm db:migrate` to develop migrations. Keep provider-specific SQL out of application packages.
 
