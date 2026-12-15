@@ -1,57 +1,32 @@
-# Database Design
+# Database design
 
-## Initial engine
+Phase 03 uses SQLite with Prisma 6. The [schema](../packages/database/prisma/schema.prisma) and [relationship diagram](diagrams/database-er.md) describe the initial migration.
 
-SQLite will support local development and a small initial deployment. Prisma will own migrations and repository access.
+Country and dish slugs are globally unique. City slugs are unique within each country. CityDish stores a unique rank per city. Removing a country cascades through its cities and their dependent rows. Shared dishes and media remain.
 
-## Core entities
+Daily budgets use currency minor units. Temperatures use tenths of a degree Celsius. Each city can have one current weather snapshot and multiple forecast issues for the same valid time. Weather rows require a source. Live ingestion is deferred.
 
-- Country
-- City
-- Attraction
-- Dish
-- BudgetEstimate
-- ClimateMonth
-- WeatherSnapshot
-- WeatherForecast
-- PhotographyAsset
-- MediaLicense
-- SourceReference
-- EditorialStatus
+VerificationStatus defaults to DEMONSTRATION. ESTIMATED and VERIFIED are separate editorial states. MediaAsset tracks licence details independently and defaults to UNKNOWN. Most source links are optional, so publishing requires a separate review of provenance and rights.
 
-## Database ER diagram
+## Local setup
 
-```mermaid
-erDiagram
-  COUNTRY ||--o{ CITY : contains
-  CITY ||--o{ ATTRACTION : recommends
-  CITY ||--o{ DISH : serves
-  CITY ||--o{ CLIMATE_MONTH : observes
-  CITY ||--o| WEATHER_SNAPSHOT : reports
-  CITY ||--o{ WEATHER_FORECAST : predicts
-  CITY ||--o{ PHOTO_ASSET : illustrates
-  CITY ||--o{ BUDGET_ESTIMATE : estimates
-  SOURCE_REFERENCE ||--o{ PHOTO_ASSET : licenses
-  SOURCE_REFERENCE ||--o{ COUNTRY : supports
-  SOURCE_REFERENCE ||--o{ CITY : supports
+From the workspace root in PowerShell after installing dependencies, run the following commands. Use pnpm.cmd if PowerShell blocks pnpm.ps1.
 
-  COUNTRY {
-    string id PK
-    string slug UK
-    string name
-  }
-  CITY {
-    string id PK
-    string slug UK
-    string countryId FK
-  }
-  PHOTO_ASSET {
-    string id PK
-    string url
-    string licenceStatus
-  }
+```powershell
+$env:DATABASE_URL = 'file:../../../data/globetales.db'
+if (!(Test-Path data/globetales.db)) { New-Item data/globetales.db -ItemType File }
+pnpm.cmd db:generate
+pnpm.cmd --filter @globetales/database migrate:deploy
+pnpm.cmd db:seed
+pnpm.cmd db:validate
 ```
 
-## Migration rule
+The URL resolves relative to packages/database/prisma. Use a dedicated development database. The transactional seed inserts missing records and leaves existing rows unchanged. Validation expects exactly 11 demonstration countries with ten cities and ten dish links per city, plus representative data for Kyoto and Tokyo. Re-run `pnpm db:seed` on a Phase 04 development database before testing the guides. The menus rotate sample country dishes and do not establish local availability or popularity. The discovery pages read these demonstration rows through GraphQL.
 
-No provider-specific SQL belongs in application packages. Data access changes should occur through Prisma models and migrations.
+Run `pnpm db:test` for isolated migration and integration tests. Use `pnpm db:studio` to inspect local data and `pnpm db:migrate` to develop migrations. Keep provider-specific SQL out of application packages.
+
+Run `pnpm db:backup` to create a SQLite snapshot under data/backups. To check a snapshot, set DATABASE_URL to its absolute file URL and run the validator. Stop writers before restoring and retain the original file until the replacement has been checked.
+
+## Phase 06 media
+
+Run `pnpm db:seed` after updating an existing development checkout. The seed imports the reviewed photo records as DataSource and MediaAsset rows and links CountryImage, CityImage or DishImage records without changing the schema. The [media review guide](DATA_SOURCES.md) covers regeneration and rights. Editorial dish examples are maintained in the API separately from SQLite.

@@ -12,6 +12,10 @@ playwright-report/
 *.db-journal
 *.sqlite
 *.sqlite3
+data/backups/
 *.tsbuildinfo
 .DS_Store
 .vscode/
+*.db-wal
+*.db-shm
+.media-originals/

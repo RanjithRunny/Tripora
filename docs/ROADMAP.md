@@ -6,8 +6,8 @@ flowchart LR
   P01 --> P02[Phase 02 Homepage]
   P02 --> P03[Phase 03 Data Model]
   P03 --> P04[Phase 04 GraphQL API]
-  P04 --> P05[Phase 05 Discovery]
-  P05 --> P06[Phase 06 City Guides]
+  P04 --> P05[Phase 05 Country and City Pages]
+  P05 --> P06[Phase 06 Cuisine, Culture and Photography]
   P06 --> P07[Phase 07 Weather and Budgets]
   P07 --> P08[Phase 08 Media and Provenance]
   P08 --> P09[Phase 09 Testing and Release]
@@ -24,6 +24,22 @@ Completed.
 ## Phase 02 — Homepage and Country Discovery
 
 Completed. Uses explicitly labelled local mock data and original/local fallback imagery.
+
+## Phase 03 - Database
+
+Prisma migrations, SQLite demonstration data and integration tests. See [database design](DATABASE_DESIGN.md).
+
+## Phase 04 - GraphQL backend and frontend integration
+
+Implemented the [read-only API](API_DESIGN.md) and typed Apollo discovery pages.
+
+## Phase 05 - Country and city pages
+
+Implemented [destination guides](UI_DESIGN.md) using existing GraphQL queries.
+
+## Phase 06 - Cuisine, culture and photography
+
+Implemented food discovery and the [reviewed media collection](DATA_SOURCES.md).
 
 ## Later phases
 

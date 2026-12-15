@@ -3,15 +3,27 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "eslint src --max-warnings=0",
+    "generate": "prisma generate --schema prisma/schema.prisma",
+    "migrate": "prisma migrate dev --schema prisma/schema.prisma",
+    "migrate:deploy": "prisma migrate deploy --schema prisma/schema.prisma",
+    "seed": "tsx src/seed.ts",
+    "validate": "tsx src/validate.ts",
+    "studio": "prisma studio --schema prisma/schema.prisma",
+    "backup": "tsx scripts/backup.ts",
+    "lint": "eslint src scripts --max-warnings=0",
     "typecheck": "tsc -b --pretty false",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run",
+    "media:prepare": "tsx scripts/prepareMedia.ts"
   },
   "dependencies": {
-    "@prisma/client": "^6.16.2"
+    "@prisma/client": "^6.19.3",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "prisma": "^6.16.2",
-    "vitest": "^3.2.4"
-  }
+    "prisma": "^6.19.3",
+    "tsx": "^4.20.5",
+    "vitest": "^3.2.4",
+    "sharp": "^0.34.5"
+  },
+  "exports": "./src/index.ts"
 }

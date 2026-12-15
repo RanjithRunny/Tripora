@@ -46,3 +46,62 @@ Status: Complete; Phase 03 is not started.
 - Fixed Unsplash photography is used as an implementation asset, not represented as a verified licence record.
 - The backend, GraphQL, Prisma and verified country/city datasets are not implemented.
 - Country records intentionally contain selected mock cities for this phase rather than all planned cities.
+
+## Phase 03 - Database
+
+Implemented the SQLite data model and first migration on `feature/phase-03-database`. Added Prisma client generation, demonstration seeding, validation, backup commands and setup instructions. Updated the ER and roadmap diagrams.
+
+### Validation
+
+- Applied the migration locally, seeded 11 demonstration countries and two Japanese cities, and validated the database and its backup.
+- Workspace lint, strict type checking, tests and build passed. Four database integration tests cover slug uniqueness, city and dish relationships, cascading deletion and reseeding without losing reviewed climate data.
+- All 12 Playwright cases reported success across mobile and desktop Chromium.
+- Workspace formatting still flags 16 unchanged frontend, UI documentation and end-to-end test files.
+
+### Limitations
+
+Only Kyoto and Tokyo have sample guides. No travel facts, media rights or live weather are verified. The frontend still uses Phase 02 mocks. GraphQL integration awaits Phase 04 approval.
+
+## Phase 04 - GraphQL backend and frontend integration
+
+Created `feature/phase-04-graphql-api` from local develop and fast-forwarded the feature branch to the pushed Phase 03 database commit. Remote develop was behind local develop at branch creation.
+
+- Implemented nine read-only queries with GraphQL Yoga, Zod, Prisma and request-scoped DataLoaders. Added environment validation, health checks, structured logging, CORS, masked failures, rate and operation limits, and shutdown handling.
+- Connected homepage, country catalogue, country details, search and food pages with Apollo and generated operations. Updated schema documentation and diagrams. CI checks generated operations for drift.
+- Verified the local health endpoint and queried all 11 demonstration countries through the running API. Code generation, lint, type checking and build passed. All 17 workspace tests passed, including eight API tests against isolated SQLite and web error and recovery coverage. All 14 Playwright checks passed on mobile and desktop Chromium.
+
+### Limitations
+
+The seed only includes Kyoto and Tokyo, three dishes and no media records. Existing illustrative images have no verified licence claim. Detailed city guides, the budget planner and seasonal features retain mock content. Rate limiting is process-local. Vite warns that the main bundle exceeds 500 kB before compression. No Phase 05 work or deployment was performed.
+
+## Phase 05 - Country and city destination pages
+
+Created `feature/phase-05-destination-pages` from the Phase 03 tip of origin/develop and merged the existing Phase 04 GraphQL prerequisite into the feature branch.
+
+- Added typed country and city guides, review labels, breadcrumbs, metadata, related destinations, section links, accessible lightboxes, skeletons, retry and missing states.
+- Expanded the demonstration seed to 11 countries, 110 cities and 1,100 city-dish links. Run `pnpm db:seed` and `pnpm db:validate` on existing development databases.
+- Documented wireframes, page hierarchy, navigation and data loading. Captured Japan and Kyoto at 390px and 1440px under `docs/screenshots/phase-05/`.
+
+### Validation
+
+Code generation, repeatable seeding, seed validation, lint, type checking and build passed. 21 workspace tests and 18 mobile and desktop Chromium tests passed. The destination tests exercise keyboard controls, focus restoration, section navigation, related cities, missing records, metadata and overflow.
+
+### Limitations
+
+The city selections, country-level sample menus rotated across cities, and editorial examples are unverified. Only Kyoto and Tokyo have sample budgets, visiting months and climate data. Other guides show gaps. Live weather remains a placeholder. Japan uses labelled AI illustrations. Other illustrative images depend on external availability and their licences are unverified. Metadata is client-rendered. Vite reports a bundle size warning. No later phase was implemented.
+
+## Phase 06 - Cuisine, culture and photography
+
+Created `feature/phase-06-cuisine-media` from origin/develop at Phase 04 and merged the existing Phase 05 prerequisite into the feature branch.
+
+- Added global and country cuisine discovery, city menus, dish details, recommended cities and related dishes. Extended typed GraphQL operations and batched reverse city links.
+- Reviewed nine Commons CC0 photographs and recorded creator, source revision, review date, licence, alt text and original hash. Generated 18 WebP variants and added photo credits, responsive delivery, validation and fallbacks.
+- Updated [source documentation](DATA_SOURCES.md), API and UI notes, navigation, and the ingestion, delivery and city-dish diagrams.
+
+### Validation
+
+Frozen installation, GraphQL generation, offline media preparation, database seed and validation, lint, type checking, 37 workspace tests, 22 Chromium browser checks and the production build passed. Vite warns about the main JavaScript bundle exceeding 500 kB.
+
+### Limitations
+
+Fourteen illustrative dish profiles supplement the sample catalogue. Unavailable editorial fields and photographs use missing states or placeholders. No verified allergen notes or prices were supplied. Menu ranks and culinary descriptions are unverified. The reviewed images are separate from the existing labelled AI illustrations. Original JPEG files are excluded from Git. This phase uses a repository-based media workflow. No deployment or later phase was started.

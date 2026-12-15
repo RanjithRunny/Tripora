@@ -200,3 +200,49 @@ flowchart LR
 All Phase 02 destination cards and estimates use clearly labelled local mock data until backend and source verification are implemented.
 
 All reusable UI primitives use accessible semantics and visible keyboard focus states. Touch targets are at least 44px where interactive, layouts do not rely on horizontal scrolling and reduced-motion preferences disable nonessential motion.
+
+## Phase 05 country and city guides
+
+Country routes use `/destinations/:countrySlug`. City routes append `/:citySlug`. Both use a single heading, descriptive title, canonical link, Open Graph metadata and an accessible breadcrumb trail. Unavailable records offer a path back to the catalogue.
+
+### Country wireframe
+
+```text
+[Site navigation]
+[Full-width hero ? breadcrumb ? country ? introduction ? image credit]
+[Overview | Cities | Cuisine | Seasons | Culture | Gallery | Explore]
+[Capital             Language                    Currency]
+[Two featured city images and links                       ]
+[Remaining city links in two columns                      ]
+[Six cuisine highlights linking to dish profiles          ]
+[Seasons                     | Culture and people         ]
+[Gallery with keyboard viewer                             ]
+[Related countries                                        ]
+```
+
+### City wireframe
+
+```text
+[Site navigation]
+[City hero ? country breadcrumb ? source status]
+[Sticky links to each section                 ]
+[Overview                     | Time zone     ]
+[Attractions and descriptions                 ]
+[Ten sample dishes in two columns             ]
+[People and culture gallery                   ]
+[Accommodation                | Food          ]
+[Visiting months              | Weather gap   ]
+[Climate table with units and review status   ]
+[Advantages                   | Disadvantages ]
+[Tips and related city links                  ]
+```
+
+Small screens stack cards and keep scrolling within the section bar and climate table. Section targets accept focus and clear both sticky bars. Gallery controls open a native modal. Left and right arrows cycle through images. Escape and Close restore focus to the originating thumbnail. Reduced motion follows global preferences.
+
+The [page hierarchy](diagrams/frontend-components.md), [navigation flow](diagrams/navigation-flow.md) and [GraphQL sequence](diagrams/destination-loading.md) cover the shared components. See [mobile and desktop captures](screenshots/phase-05/).
+
+## Phase 06 cuisine discovery
+
+The global `/food` catalogue combines a featured dish, country links, a keyboard-accessible gallery, search and pagination. Country guides at `/food/country/:countrySlug` link to the city menus at `/food/country/:countrySlug/:citySlug`. Numbered food cards preserve menu order. Each dish links to `/food/:dishSlug` with an origin and culture panel, dietary information, recommended destinations and related dishes.
+
+Food cards use one to four columns. Mobile hero panels stack and content wraps. The shared native lightbox supports arrow keys, Escape and focus restoration. Credits are linked in the viewer and the `/photography` index. Approved assets use responsive WebP variants. See [image delivery](diagrams/image-delivery.md).

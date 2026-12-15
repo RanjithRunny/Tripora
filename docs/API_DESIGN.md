@@ -1,41 +1,182 @@
-# API Design
+# GraphQL API
 
-## Protocol
+## Running locally
 
-The API uses GraphQL Yoga with a schema-first or code-first model approved during implementation. Apollo Client is the web GraphQL client.
+Follow [database setup](DATABASE_DESIGN.md), then run `pnpm codegen` and `pnpm dev` at the root with Node 22 or later. Visit http://localhost:5173 and http://localhost:4000/graphql. GraphiQL is disabled in production. GET http://localhost:4000/health checks process liveness. Startup requires a readable Country table.
 
-## Initial query groups
+The API reads the root .env when present. Exported variables take precedence. See [.env.example](../.env.example) for defaults. API_URL is the HTTP bind origin, WEB_URL is the allowed browser origin, GRAPHQL_PATH is a single path segment and DATABASE_URL is a Prisma SQLite URL. Set VITE_GRAPHQL_URL to the full public endpoint at web build time. Keep credentials out of VITE variables.
 
-- `countries`
-- `countryBySlug`
-- `citiesByCountry`
-- `cityBySlug`
-- `destinationGuide`
-- `weatherForCity`
+## Read-only schema
 
-## GraphQL request sequence
+The [SDL](../apps/api/src/schema.graphql) defines all fields and nullability. [Typed web operations](../apps/web/src/graphql/operations.graphql) are generated from this file. Run `pnpm codegen` after changing either input and commit the updated generated file.
+
+| Query       | Arguments and result                                                                                                                                    |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| countries   | Filter Country rows by exact continent or a name substring with query                                                                                   |
+| country     | Required slug, returns Country or null                                                                                                                  |
+| cities      | Filter City rows by countrySlug and name query                                                                                                          |
+| city        | Required countrySlug and citySlug, returns City or null                                                                                                 |
+| dishes      | Filter Dish rows by countrySlug, citySlug and name query                                                                                                |
+| dish        | Required slug, returns Dish or null                                                                                                                     |
+| search      | Required query across country names, continents, cities and dishes. SearchResult gives kind, name, slug, optional countrySlug, review status and source |
+| cityBudget  | Required countrySlug and citySlug, optional currencyCode. Up to 50 DailyBudget rows ordered by newest effective date first                              |
+| cityClimate | Required countrySlug and citySlug. Up to 12 MonthlyClimate rows in calendar order                                                                       |
+
+Countries, cities, dishes and search accept limit (1–50, default 20), offset (0–1000, default 0) and sort (ASC or DESC by name, default ASC). Lists return an empty array when nothing matches. Slugs use lowercase letters, digits and single hyphens. Search terms are trimmed and limited to 80 characters. SQLite substring matching is case insensitive for ASCII.
+
+Country exposes cities, currency and optional tagline. City exposes its country, summary, coordinates, timezone, ranked CityDish links to Dish, Attraction records, DailyBudget, MonthlyClimate, TravelInsight and BestVisitMonth. Nested collections return at most 50 entries. Budgets use currency minor units and ISO timestamps. Climate uses tenths of a degree Celsius and millimetres. Country, City and Dish expose ranked MediaAsset records with attribution and licence status. Travel records carry verificationStatus (DEMONSTRATION, ESTIMATED or VERIFIED) and a nullable Source. A review state does not establish media rights. The client selects RIGHTS_CLEARED media or uses illustrative fallback imagery.
+
+## Examples
+
+```graphql
+query Discover($slug: String!) {
+  countries(continent: "Asia", limit: 5, offset: 0, sort: ASC) {
+    slug
+    name
+    verificationStatus
+  }
+  country(slug: $slug) {
+    name
+    source {
+      title
+      url
+    }
+    cities {
+      name
+      dishes {
+        rank
+        dish {
+          name
+        }
+      }
+    }
+  }
+  search(query: "Kyo") {
+    kind
+    name
+    slug
+    countrySlug
+  }
+}
+```
+
+Use `{"slug":"japan"}` as variables with the demonstration seed.
+
+```graphql
+query Planning {
+  cityBudget(countrySlug: "japan", citySlug: "kyoto", currencyCode: "JPY") {
+    currencyCode
+    accommodationMinMinor
+    foodMaxMinor
+    verificationStatus
+  }
+  cityClimate(countrySlug: "japan", citySlug: "kyoto") {
+    month
+    averageHighCelsiusTenths
+    verificationStatus
+  }
+}
+```
+
+## Request handling
 
 ```mermaid
 sequenceDiagram
-  actor User
-  participant React
-  participant Apollo
-  participant Yoga
-  participant Prisma
-  participant SQLite
-
-  User->>React: Open destination page
-  React->>Apollo: Execute city query
-  Apollo->>Yoga: POST /graphql
-  Yoga->>Prisma: Resolve city and relations
-  Prisma->>SQLite: Execute query
-  SQLite-->>Prisma: Rows
-  Prisma-->>Yoga: Domain data
-  Yoga-->>Apollo: GraphQL response
-  Apollo-->>React: Normalized result
-  React-->>User: Render editorial page
+ actor User
+ participant UI as React
+ participant Client as Apollo
+ participant API as Yoga
+ participant Service as Travel service
+ participant DB as Prisma and SQLite
+ User->>UI: Open a country
+ UI->>Client: CountryDetail with slug
+ Client->>API: POST /graphql on cache miss
+ API->>API: Check rate, operation cost and arguments
+ API->>Service: Resolve country
+ Service->>DB: Find by unique slug
+ DB-->>Service: Country or null
+ Service-->>API: Result
+ API->>DB: Batch requested relations per request
+ DB-->>API: Cities, source and image rows
+ API-->>Client: Typed data or safe errors
+ Client-->>UI: Cached data, missing country or retry
 ```
 
-## Error and provenance policy
+```mermaid
+sequenceDiagram
+ participant Web
+ participant Yoga
+ participant Service
+ Web->>Yoga: GraphQL operation
+ alt Rate window exhausted
+ Yoga-->>Web: HTTP 429 and Retry-After
+ else Invalid input or excessive query
+ Yoga-->>Web: GraphQL errors with extension codes
+ else Valid operation
+ Yoga->>Service: Resolve validated arguments
+ Service-->>Yoga: Result or internal failure
+ Yoga-->>Web: Data or masked error
+ end
+```
 
-Errors must be typed and safe. Estimated and mock values must remain explicitly labelled in the API contract.
+The per-process rate window defaults to 120 requests per socket address per minute (RATE_LIMIT). Health probes and preflights are exempt. Use an edge limiter behind a shared reverse proxy. Operations allow 16,000 query characters, depth 8 and 500 weighted selections. Each list multiplies child cost by four. Fragment uses count individually. DataLoaders batch relations within one request.
+
+Inspect GraphQL errors even for HTTP 200. Argument validation returns BAD_USER_INPUT, complexity checks return QUERY_LIMIT and throttling returns RATE_LIMITED. Yoga masks unexpected resolver failures. JSON request logs contain method, status and duration without variables. SIGINT and SIGTERM stop new requests, allow ten seconds to drain and disconnect Prisma.
+
+## Phase 05 destination operations
+
+CountryDetail requests a country with its cities, media, visiting months, cuisine and related catalogue entries. CityDetail retrieves its parent, sibling cities, attractions, ranked dishes, images, monthly climate, visiting recommendations, budgets and insights. The [loading diagram](diagrams/destination-loading.md) shows cache and recovery paths. No schema migration is needed.
+
+Capital, languages, country seasons and culture are local, unreviewed editorial examples for demonstration records. Japan illustrations are generated and labelled. Other sample images use the existing illustrative catalogue with unverified licences. API media needs RIGHTS_CLEARED before display.
+
+## Phase 06 cuisine
+
+Dish.cities resolves recommended destinations from ranked CityDish records in a request-scoped batch. Dish.profile is nullable. Selected demonstration dishes include localName, significance, origin, ingredients and dietary context. Only separately reviewed price and allergen fields can include evidence. The demo has no such evidence. A missing allergen field does not imply absence of allergens.
+
+```graphql
+query CuisineExample {
+  dish(slug: "ramen") {
+    name
+    verificationStatus
+    profile {
+      localName
+      origin
+      significance
+      ingredients
+      dietary
+      allergens {
+        text
+        sourceUrl
+        reviewedAt
+      }
+      price {
+        citySlug
+        currencyCode
+        amountMinor
+        reviewedAt
+        sourceUrl
+      }
+    }
+    cities {
+      name
+      slug
+      country {
+        slug
+      }
+    }
+    images {
+      url
+      thumbnailUrl
+      altText
+      licenceName
+      licenceUrl
+      photographer
+      source {
+        url
+      }
+    }
+  }
+}
+```
+
+The global catalogue loads twelve results with one record of lookahead. Country filters use countrySlug. City menus follow the ordered CityDish relation. Related dishes share the first recommended country. See [city to dish](diagrams/city-dish.md).

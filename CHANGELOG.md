@@ -8,6 +8,18 @@ The format is based on Keep a Changelog, and this project follows Conventional C
 
 ### Added
 
+- Phase 06 cuisine discovery with country pages, ranked city menus, typed dish profiles, related dishes and recommended destinations.
+- Nine reviewed Wikimedia Commons CC0 photographs, responsive WebP variants, source and licence credits, ingestion checks and media tests.
+
+- Phase 05 country and city guides with typed GraphQL, accessible section links, lightboxes, metadata, missing states and mobile and desktop coverage.
+- Expanded demonstration fixtures to 110 cities and 1,100 menu links. Run `pnpm db:seed` to populate an existing development database.
+
+- Phase 04 read-only GraphQL Yoga API with validated Prisma queries, batched relations, request limits and health checks.
+- Apollo discovery, search and food pages with typed generated operations, error recovery and integration coverage.
+
+- Phase 03 SQLite schema, Prisma migration and client generation in CI.
+- Transactional demonstration seed, validation, snapshot backups and isolated database tests.
+
 - Phase 00 monorepo foundation, architecture documentation and Mermaid diagrams.
 - Phase 01 React design-system foundation, GlobeTales brand assets and reusable components.
 - Phase 02 premium homepage and local-mock country discovery routes.

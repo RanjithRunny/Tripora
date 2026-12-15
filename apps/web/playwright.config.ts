@@ -5,7 +5,7 @@ export default defineConfig({
   fullyParallel: true,
   reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: 'http://localhost:5173',
     trace: 'retain-on-failure',
   },
   projects: [
@@ -18,9 +18,18 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
-  webServer: {
-    command: 'pnpm dev --host 127.0.0.1 --port 4173',
-    url: 'http://127.0.0.1:4173',
-    reuseExistingServer: true,
-  },
+  webServer: [
+    {
+      command: 'pnpm --filter @globetales/api start',
+      url: 'http://localhost:4000/health',
+      env: { API_URL: 'http://localhost:4000', WEB_URL: 'http://localhost:5173' },
+      reuseExistingServer: true,
+    },
+    {
+      env: { VITE_GRAPHQL_URL: 'http://localhost:4000/graphql' },
+      command: 'pnpm dev --host localhost --port 5173 --strictPort',
+      url: 'http://localhost:5173',
+      reuseExistingServer: true,
+    },
+  ],
 });

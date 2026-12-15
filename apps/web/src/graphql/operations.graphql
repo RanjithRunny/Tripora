@@ -1,0 +1,281 @@
+fragment Cover on MediaAsset {
+  id
+  url
+  licenceStatus
+  attribution
+}
+fragment Place on Country {
+  id
+  name
+  slug
+  continent
+  verificationStatus
+  images {
+    ...Cover
+  }
+}
+fragment Food on Dish {
+  id
+  slug
+  name
+  description
+  verificationStatus
+  images {
+    ...Cover
+  }
+}
+query Home {
+  countries(limit: 50) {
+    ...Place
+  }
+  cities(limit: 8) {
+    id
+    slug
+    name
+    verificationStatus
+    country {
+      id
+      name
+      slug
+    }
+    images {
+      ...Cover
+    }
+  }
+  dishes(limit: 8) {
+    ...Food
+  }
+}
+query Catalogue($offset: Int!) {
+  countries(limit: 50, offset: $offset) {
+    ...Place
+  }
+}
+fragment Photo on MediaAsset {
+  ...Cover
+  altText
+  caption
+  verificationStatus
+}
+fragment DestinationCity on City {
+  id
+  name
+  slug
+  verificationStatus
+  summary
+  images {
+    ...Photo
+  }
+}
+query CountryDetail($slug: String!) {
+  countries(limit: 50) {
+    id
+    name
+    slug
+    continent
+    verificationStatus
+  }
+  dishes(countrySlug: $slug, limit: 10) {
+    id
+    slug
+    name
+    verificationStatus
+  }
+  country(slug: $slug) {
+    ...Place
+    tagline
+    currencyCode
+    source {
+      id
+      title
+    }
+    cities {
+      ...DestinationCity
+      bestVisitMonths {
+        month
+        verificationStatus
+      }
+    }
+    images {
+      ...Photo
+    }
+  }
+}
+query CityDetail($countrySlug: String!, $citySlug: String!) {
+  city(countrySlug: $countrySlug, citySlug: $citySlug) {
+    ...DestinationCity
+    timezone
+    source {
+      id
+      title
+    }
+    country {
+      id
+      name
+      slug
+      cities {
+        id
+        name
+        slug
+        verificationStatus
+      }
+    }
+    dishes {
+      rank
+      dish {
+        id
+        slug
+        name
+        verificationStatus
+      }
+    }
+    attractions {
+      id
+      name
+      description
+      verificationStatus
+    }
+    budgets {
+      id
+      currencyCode
+      accommodationMinMinor
+      accommodationMaxMinor
+      foodMinMinor
+      foodMaxMinor
+      verificationStatus
+    }
+    climates {
+      id
+      month
+      averageHighCelsiusTenths
+      averageLowCelsiusTenths
+      rainfallMillimetres
+      verificationStatus
+    }
+    bestVisitMonths {
+      id
+      month
+      reason
+      verificationStatus
+    }
+    insights {
+      id
+      category
+      title
+      body
+      advantage
+      verificationStatus
+    }
+  }
+}
+query Lookup($query: String!) {
+  search(query: $query, limit: 50) {
+    kind
+    name
+    slug
+    countrySlug
+    verificationStatus
+  }
+}
+
+fragment CuisineCard on Dish {
+  ...Food
+  profile {
+    localName
+    origin
+  }
+}
+query CuisineList($countrySlug: String, $query: String, $offset: Int!) {
+  countries(limit: 50) {
+    id
+    name
+    slug
+  }
+  dishes(countrySlug: $countrySlug, query: $query, limit: 13, offset: $offset) {
+    ...CuisineCard
+  }
+}
+query CountryCuisine($slug: String!) {
+  country(slug: $slug) {
+    id
+    name
+    slug
+    verificationStatus
+    cities {
+      id
+      slug
+      name
+    }
+    images {
+      ...Photo
+    }
+  }
+  dishes(countrySlug: $slug, limit: 50) {
+    ...CuisineCard
+  }
+}
+query CityCuisine($countrySlug: String!, $citySlug: String!) {
+  city(countrySlug: $countrySlug, citySlug: $citySlug) {
+    id
+    slug
+    name
+    verificationStatus
+    country {
+      id
+      name
+      slug
+    }
+    dishes {
+      rank
+      dish {
+        ...CuisineCard
+      }
+    }
+  }
+}
+query DishDetail($slug: String!) {
+  dish(slug: $slug) {
+    ...CuisineCard
+    source {
+      id
+      title
+    }
+    cities {
+      id
+      slug
+      name
+      verificationStatus
+      country {
+        id
+        name
+        slug
+      }
+    }
+    profile {
+      significance
+      ingredients
+      dietary
+      verificationStatus
+      allergens {
+        text
+        sourceUrl
+        reviewedAt
+      }
+      price {
+        amountMinor
+        currencyCode
+        citySlug
+        sourceUrl
+        reviewedAt
+      }
+    }
+    images {
+      ...Photo
+    }
+  }
+}
+query RelatedCuisine($countrySlug: String!) {
+  dishes(countrySlug: $countrySlug, limit: 12) {
+    ...CuisineCard
+  }
+}
