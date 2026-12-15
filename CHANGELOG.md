@@ -8,6 +8,9 @@ The format is based on Keep a Changelog, and this project follows Conventional C
 
 ### Added
 
+- Phase 05 country and city guides with typed GraphQL, accessible section links, lightboxes, metadata, missing states and mobile and desktop coverage.
+- Expanded demonstration fixtures to 110 cities and 1,100 menu links. Run `pnpm db:seed` to populate an existing development database.
+
 - Phase 04 read-only GraphQL Yoga API with validated Prisma queries, batched relations, request limits and health checks.
 - Apollo discovery, search and food pages with typed generated operations, error recovery and integration coverage.
 

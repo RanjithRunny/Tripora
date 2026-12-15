@@ -1,3 +1,4 @@
+import { seedDestinations } from './destinationSamples';
 import { z } from 'zod';
 import { PrismaClient, VerificationStatus } from '@prisma/client';
 
@@ -92,54 +93,9 @@ async function main(prisma: import('@prisma/client').Prisma.TransactionClient) {
     },
   });
 
-  const dishes = z.array(z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)])).parse([
-    ['ramen', 'Ramen', 'A regional demonstration dish description.'],
-    ['kaiseki', 'Kaiseki', 'A seasonal demonstration meal format.'],
-    ['yakitori', 'Yakitori', 'A demonstration description of grilled skewers.'],
-  ]);
-
-  for (const [slug, name, description] of dishes) {
-    await prisma.dish.upsert({
-      where: { slug },
-      update: {},
-      create: {
-        slug,
-        name,
-        description,
-        verificationStatus: VerificationStatus.DEMONSTRATION,
-        sourceId: source.id,
-      },
-    });
-  }
-
+  await seedDestinations(prisma, source.id);
   for (const city of [kyoto, tokyo]) {
-    for (const [rank, slug] of [
-      ['1', 'ramen'],
-      ['2', 'kaiseki'],
-      ['3', 'yakitori'],
-    ] as const) {
-      const dish = await prisma.dish.findUniqueOrThrow({ where: { slug } });
-      await prisma.cityDish.upsert({
-        where: { cityId_dishId: { cityId: city.id, dishId: dish.id } },
-        update: {},
-        create: { cityId: city.id, dishId: dish.id, rank: Number(rank), isFeatured: rank === '1' },
-      });
-    }
-
-    await prisma.attraction.upsert({
-      where: { id: `demo-${city.slug}-attraction-1` },
-      update: {},
-      create: {
-        id: `demo-${city.slug}-attraction-1`,
-        cityId: city.id,
-        name: 'Demonstration landmark',
-        description: 'Replace with sourced attractions in a later phase.',
-        rank: 1,
-        verificationStatus: VerificationStatus.DEMONSTRATION,
-        sourceId: source.id,
-      },
-    });
-
+    if (city.verificationStatus !== 'DEMONSTRATION' || city.sourceId !== source.id) continue;
     await prisma.dailyBudget.upsert({
       where: { id: `demo-${city.slug}-budget` },
       update: {},
@@ -200,7 +156,7 @@ async function main(prisma: import('@prisma/client').Prisma.TransactionClient) {
   }
 }
 try {
-  await client.$transaction(main);
+  await client.$transaction(main, { timeout: 60000 });
   console.log('Seeded demonstration records.');
 } finally {
   await client.$disconnect();

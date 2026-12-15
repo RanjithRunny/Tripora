@@ -78,7 +78,8 @@ it('preserves reviewed climate data on repeat seeds', async () => {
   run('src/seed.ts');
   run('src/validate.ts');
   expect(await prisma.monthlyClimate.count()).toBe(6);
-  expect(await prisma.cityDish.count()).toBe(6);
+  expect(await prisma.city.count()).toBe(110);
+  expect(await prisma.cityDish.count()).toBe(1100);
   expect(await prisma.monthlyClimate.findUnique({ where: { id: original.id } })).toMatchObject({
     verificationStatus: 'VERIFIED',
     averageHighCelsiusTenths: 222,
