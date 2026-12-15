@@ -8,14 +8,14 @@ A static or edge-hosted web application consumes an independently deployed Node.
 
 ```mermaid
 flowchart LR
-  CDN[CDN and Static Hosting] --> Web[GlobeTales Web]
-  Web --> LB[Load Balancer]
-  LB --> API[Node.js API]
-  API --> SQLite[(SQLite Volume)]
-  API --> Weather[Weather API]
-  API --> Media[Media CDN]
-  GitHub[GitHub Actions] --> CDN
-  GitHub --> API
+ CI[GitHub Actions] --> Checks[Generate, validate, test and build]
+ Web[Static web hosting] --> Browser[Browser]
+ Browser -->|HTTPS| Proxy[TLS reverse proxy]
+ Proxy -->|HTTP GraphQL| API[Node.js and GraphQL Yoga]
+ Monitor[Health probe] -->|GET /health| API
+ API --> Prisma[Prisma Client]
+ Prisma --> DB[(Persistent SQLite volume)]
+ DB -->|Snapshot| Backup[Backup directory]
 ```
 
 ## GitHub Actions

@@ -1,31 +1,37 @@
+import { useQuery } from '@apollo/client/react';
+import { CatalogueDocument } from '@/graphql/generated';
+import { QueryFeedback } from '@/graphql/feedback';
+import { cover } from '@/graphql/images';
 import { useMemo, useState } from 'react';
 import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/layout/SectionHeading';
 import { Badge } from '@/components/ui/Badge';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { CountryCard } from '@/components/travel/CountryCard';
-import { mockCountries, type Continent } from '@/data/mockDestinations';
-
-const filters: Array<'All' | Continent> = ['All', 'Asia', 'Europe', 'North America', 'Oceania'];
-
 export function DestinationsPage() {
+  const [pageError, setPageError] = useState(false);
+  const [end, setEnd] = useState(false);
+  const result = useQuery(CatalogueDocument, { variables: { offset: 0 } });
+  const catalogue = useMemo(() => result.data?.countries ?? [], [result.data]);
+  const filters = ['All', ...new Set(catalogue.map((c) => c.continent))];
   const [filter, setFilter] = useState<(typeof filters)[number]>('All');
   const [query, setQuery] = useState('');
   const countries = useMemo(
     () =>
-      mockCountries.filter((country) => {
+      catalogue.filter((country) => {
         const continentMatches = filter === 'All' || country.continent === filter;
         const searchMatches =
           !query ||
           `${country.name} ${country.continent}`.toLowerCase().includes(query.toLowerCase());
         return continentMatches && searchMatches;
       }),
-    [filter, query],
+    [filter, query, catalogue],
   );
 
   return (
     <Container className="py-10 sm:py-14">
-      <Badge>Mock destination catalogue</Badge>
+      <Badge>Destination catalogue | Demonstration data</Badge>
+      <QueryFeedback {...result} />
       <SectionHeading className="mt-5">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Destinations</p>
         <h1 className="font-heading text-4xl font-bold sm:text-5xl">Explore the world</h1>
@@ -55,12 +61,33 @@ export function DestinationsPage() {
           <CountryCard
             key={country.slug}
             name={country.name}
-            region={country.continent}
-            image={country.image}
+            region={country.continent + ' | ' + country.verificationStatus}
+            image={cover(country)}
             href={`/destinations/${country.slug}`}
           />
         ))}
       </div>
+      {pageError && <p role="alert">Could not load more countries. Please try again.</p>}
+      {!end && catalogue.length > 0 && catalogue.length % 50 === 0 && (
+        <button
+          className="p-4"
+          disabled={result.loading}
+          onClick={() => {
+            setPageError(false);
+            void result
+              .fetchMore({
+                variables: { offset: catalogue.length },
+                updateQuery: (prev, { fetchMoreResult }) => ({
+                  countries: [...prev.countries, ...fetchMoreResult.countries],
+                }),
+              })
+              .then(({ data }) => setEnd(!data?.countries.length))
+              .catch(() => setPageError(true));
+          }}
+        >
+          Load more
+        </button>
+      )}
     </Container>
   );
 }

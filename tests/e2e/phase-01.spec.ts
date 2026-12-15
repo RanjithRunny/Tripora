@@ -32,7 +32,7 @@ test('filters countries and opens a destination', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Italy' })).toBeVisible();
 });
 
-test('searches the local mock catalogue', async ({ page }) => {
+test('searches the GraphQL catalogue', async ({ page }) => {
   await page.goto('/search?q=Japan');
   await expect(page.getByText('1 result')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Search GlobeTales' })).toBeVisible();
@@ -47,4 +47,11 @@ test('shows no horizontal overflow at requested widths', async ({ page }) => {
     );
     expect(overflow, `horizontal overflow at ${width}px`).toBe(false);
   }
+});
+
+test('shows sourced country data and seeded city guides', async ({ page }) => {
+  await page.goto('/destinations/japan');
+  await expect(page.getByText(/GlobeTales demonstration dataset/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Kyoto' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tokyo' })).toBeVisible();
 });

@@ -1,3 +1,7 @@
+import { useQuery } from '@apollo/client/react';
+import { CountryDetailDocument } from '@/graphql/generated';
+import { QueryFeedback } from '@/graphql/feedback';
+import { cover } from '@/graphql/images';
 import { Link, useParams } from 'react-router-dom';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
@@ -5,18 +9,19 @@ import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 import { CityCard } from '@/components/travel/CityCard';
 import { ResponsiveImage } from '@/components/travel/ResponsiveImage';
-import { getCountry } from '@/data/mockDestinations';
 import { EmptyState } from '@/components/feedback/EmptyState';
 
 export function CountryPage() {
   const { countrySlug = '' } = useParams();
-  const country = getCountry(countrySlug);
+  const result = useQuery(CountryDetailDocument, { variables: { slug: countrySlug } });
+  if (result.loading || result.error) return <QueryFeedback {...result} />;
+  const country = result.data?.country;
   if (!country)
     return (
       <Container className="py-16">
         <EmptyState
           title="Country not found"
-          description="This local mock catalogue does not contain that country."
+          description="The catalogue does not contain that country."
         />
       </Container>
     );
@@ -24,7 +29,7 @@ export function CountryPage() {
     <>
       <section className="relative min-h-[460px] overflow-hidden text-white">
         <ResponsiveImage
-          src={country.image}
+          src={cover(country)}
           alt=""
           fetchPriority="high"
           sizes="100vw"
@@ -37,7 +42,7 @@ export function CountryPage() {
               items={[{ label: 'Destinations', href: '/destinations' }, { label: country.name }]}
             />
             <Badge className="mt-6 border-white/20 bg-white/10 text-white">
-              Local mock · {country.continent}
+              {country.verificationStatus} · {country.continent}
             </Badge>
             <h1 className="mt-4 font-heading text-5xl font-bold sm:text-6xl">{country.name}</h1>
             <p className="mt-4 text-lg text-white/80">{country.tagline}</p>
@@ -47,22 +52,25 @@ export function CountryPage() {
       <Container className="py-14">
         <h2 className="font-heading text-3xl font-bold">Recommended cities</h2>
         <p className="mt-2 text-sm text-text/65">
-          This mock phase shows selected cities; the complete 10-city programme is planned for later
-          phases.
+          {country.cities.length
+            ? 'Selected city guides'
+            : 'City guides are not yet available for this country.'}
         </p>
         <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {country.cities.map((city) => (
             <Link key={city.slug} to={`/destinations/${country.slug}/${city.slug}`}>
-              <CityCard name={city.name} country={country.name} image={city.image} />
+              <CityCard
+                name={city.name}
+                country={country.name}
+                image={cover(city, 'city', country.slug)}
+              />
             </Link>
           ))}
         </div>
         <Card className="mt-10 p-6">
           <h2 className="font-heading text-2xl font-bold">Travel snapshot</h2>
           <p className="mt-3 max-w-3xl leading-7 text-text/70">
-            Local cultural context, city highlights, seasonal planning and verified budget estimates
-            will be connected from the backend in a later phase. This page clearly identifies its
-            local mock status.
+            Currency {country.currencyCode} | {country.source?.title ?? 'Source pending'}
           </p>
         </Card>
       </Container>

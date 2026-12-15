@@ -1,3 +1,7 @@
+import { useQuery } from '@apollo/client/react';
+import { HomeDocument } from '@/graphql/generated';
+import { QueryFeedback } from '@/graphql/feedback';
+import { cover } from '@/graphql/images';
 import { useMemo, useState } from 'react';
 import { ArrowRight, CalendarDays, Compass, Landmark } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -11,11 +15,12 @@ import { CountryCard } from '@/components/travel/CountryCard';
 import { CityCard } from '@/components/travel/CityCard';
 import { DishCard } from '@/components/travel/DishCard';
 import { ResponsiveImage } from '@/components/travel/ResponsiveImage';
-import { mockCountries, mockDishes, type Continent } from '@/data/mockDestinations';
-
-const continents: Array<'All' | Continent> = ['All', 'Asia', 'Europe', 'North America', 'Oceania'];
-
 export function HomePage() {
+  const result = useQuery(HomeDocument);
+  const countries = useMemo(() => result.data?.countries ?? [], [result.data]);
+  const continents = ['All', ...new Set(countries.map((c) => c.continent))];
+  const cities = result.data?.cities ?? [];
+  const dishes = result.data?.dishes ?? [];
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [continent, setContinent] = useState<(typeof continents)[number]>('All');
@@ -23,16 +28,10 @@ export function HomePage() {
   const filteredCountries = useMemo(
     () =>
       continent === 'All'
-        ? mockCountries
-        : mockCountries.filter((country) => country.continent === continent),
-    [continent],
+        ? countries
+        : countries.filter((country) => country.continent === continent),
+    [continent, countries],
   );
-
-  const cities = mockCountries
-    .slice(0, 8)
-    .flatMap((country) =>
-      country.cities.map((city) => ({ ...city, country: country.name, countrySlug: country.slug })),
-    );
 
   return (
     <>
@@ -48,7 +47,7 @@ export function HomePage() {
         <Container className="flex min-h-[620px] items-end py-14 sm:min-h-[680px] sm:py-20 lg:items-center lg:py-24">
           <div className="max-w-3xl">
             <Badge className="border-white/20 bg-white/10 text-white backdrop-blur">
-              11 countries · endless stories
+              {countries.length || 'Explore'} countries | Demonstration data
             </Badge>
             <p className="mt-6 text-sm font-semibold uppercase tracking-[0.24em] text-accent">
               Every Destination Has a Story
@@ -72,6 +71,7 @@ export function HomePage() {
         </Container>
       </section>
 
+      <QueryFeedback {...result} />
       <section id="featured" className="py-16 sm:py-20">
         <Container>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -88,12 +88,12 @@ export function HomePage() {
             </Button>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {mockCountries.slice(0, 6).map((country) => (
+            {countries.slice(0, 6).map((country) => (
               <CountryCard
                 key={country.slug}
                 name={country.name}
                 region={country.continent}
-                image={country.image}
+                image={cover(country)}
                 href={`/destinations/${country.slug}`}
               />
             ))}
@@ -105,7 +105,9 @@ export function HomePage() {
         <Container>
           <SectionHeading>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
-              Explore all 11 countries
+              {countries.length && countries.length < 50
+                ? 'Explore all ' + countries.length + ' countries'
+                : 'Explore countries'}
             </p>
             <h2 className="font-heading text-3xl font-bold sm:text-4xl">
               Choose a corner of the world
@@ -137,7 +139,7 @@ export function HomePage() {
                 key={country.slug}
                 name={country.name}
                 region={country.continent}
-                image={country.image}
+                image={cover(country)}
                 href={`/destinations/${country.slug}`}
               />
             ))}
@@ -158,10 +160,10 @@ export function HomePage() {
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {cities.slice(0, 8).map((city) => (
               <CityCard
-                key={`${city.countrySlug}-${city.slug}`}
+                key={`${city.country.slug}-${city.slug}`}
                 name={city.name}
-                country={city.country}
-                image={city.image}
+                country={city.country.name}
+                image={cover(city, 'city', city.country.slug)}
               />
             ))}
           </div>
@@ -208,12 +210,12 @@ export function HomePage() {
             </h2>
           </SectionHeading>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {mockDishes.map((dish) => (
+            {dishes.map((dish) => (
               <DishCard
                 key={dish.slug}
                 name={dish.name}
-                description={`${dish.country} · ${dish.description}`}
-                image={dish.image}
+                description={dish.description}
+                image={cover(dish, 'dish')}
               />
             ))}
           </div>
@@ -278,18 +280,18 @@ export function HomePage() {
             </h2>
           </SectionHeading>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {mockCountries
+            {countries
               .filter((country) => ['japan', 'italy', 'switzerland'].includes(country.slug))
               .map((country) => (
                 <Card key={country.slug} className="overflow-hidden">
                   <ResponsiveImage
-                    src={country.image}
+                    src={cover(country)}
                     alt=""
                     loading="lazy"
                     className="aspect-[16/10] w-full object-cover"
                   />
                   <div className="p-5">
-                    <Badge>{country.accent} · Seasonal mock</Badge>
+                    <Badge>Seasonal mock</Badge>
                     <h3 className="mt-3 font-heading text-xl font-bold">{country.name}</h3>
                     <p className="mt-2 text-sm text-text/65">
                       A curated seasonal story will replace this placeholder in a later approved

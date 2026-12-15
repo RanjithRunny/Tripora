@@ -61,3 +61,15 @@ Implemented the SQLite data model and first migration on `feature/phase-03-datab
 ### Limitations
 
 Only Kyoto and Tokyo have sample guides. No travel facts, media rights or live weather are verified. The frontend still uses Phase 02 mocks. GraphQL integration awaits Phase 04 approval.
+
+## Phase 04 - GraphQL backend and frontend integration
+
+Created `feature/phase-04-graphql-api` from local develop and fast-forwarded the feature branch to the pushed Phase 03 database commit. Remote develop was behind local develop at branch creation.
+
+- Implemented nine read-only queries with GraphQL Yoga, Zod, Prisma and request-scoped DataLoaders. Added environment validation, health checks, structured logging, CORS, masked failures, rate and operation limits, and shutdown handling.
+- Connected homepage, country catalogue, country details, search and food pages with Apollo and generated operations. Updated schema documentation and diagrams. CI checks generated operations for drift.
+- Verified the local health endpoint and queried all 11 demonstration countries through the running API. Code generation, lint, type checking and build passed. All 17 workspace tests passed, including eight API tests against isolated SQLite and web error and recovery coverage. All 14 Playwright checks passed on mobile and desktop Chromium.
+
+### Limitations
+
+The seed only includes Kyoto and Tokyo, three dishes and no media records. Existing illustrative images have no verified licence claim. Detailed city guides, the budget planner and seasonal features retain mock content. Rate limiting is process-local. Vite warns that the main bundle exceeds 500 kB before compression. No Phase 05 work or deployment was performed.

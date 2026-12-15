@@ -1,17 +1,72 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { MockedProvider } from '@apollo/client/testing/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { HomePage } from '@/pages/HomePage';
-
-describe('HomePage', () => {
-  it('renders the primary GlobeTales heading and eleven-country section', () => {
+import { DestinationsPage } from './DestinationsPage';
+import { HomeDocument, CatalogueDocument } from '@/graphql/generated';
+afterEach(cleanup);
+const request = { query: HomeDocument };
+const success = {
+  request,
+  result: {
+    data: {
+      countries: [
+        {
+          __typename: 'Country',
+          id: '1',
+          slug: 'india',
+          name: 'India',
+          continent: 'Asia',
+          verificationStatus: 'DEMONSTRATION',
+          images: [],
+        },
+      ],
+      cities: [],
+      dishes: [],
+    },
+  },
+};
+describe('GraphQL discovery', () => {
+  it('shows the homepage and database countries', async () => {
     render(
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>,
+      <MockedProvider mocks={[success]}>
+        <MemoryRouter>
+          <HomePage />
+        </MemoryRouter>
+      </MockedProvider>,
     );
     expect(screen.getByRole('heading', { name: 'The world is waiting for you.' })).toBeVisible();
-    expect(screen.getByRole('heading', { name: 'Choose a corner of the world' })).toBeVisible();
-    expect(screen.getAllByText('India').length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('India')).length).toBeGreaterThan(0);
+  });
+  it('recovers after a network error', async () => {
+    render(
+      <MockedProvider mocks={[{ request, error: new Error('offline') }, success]}>
+        <MemoryRouter>
+          <HomePage />
+        </MemoryRouter>
+      </MockedProvider>,
+    );
+    expect(await screen.findByRole('alert')).toHaveTextContent('unavailable');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect((await screen.findAllByText('India')).length).toBeGreaterThan(0);
+  });
+  it('does not substitute mock countries on catalogue failure', async () => {
+    render(
+      <MockedProvider
+        mocks={[
+          {
+            request: { query: CatalogueDocument, variables: { offset: 0 } },
+            error: new Error('offline'),
+          },
+        ]}
+      >
+        <MemoryRouter>
+          <DestinationsPage />
+        </MemoryRouter>
+      </MockedProvider>,
+    );
+    expect(await screen.findByRole('alert')).toBeVisible();
+    expect(screen.queryByText('India')).toBeNull();
   });
 });

@@ -8,12 +8,17 @@ GlobeTales uses a modular monolith: independent TypeScript packages and clear do
 
 ```mermaid
 flowchart TB
-  Browser[Web Browser] --> Web[React Vite Web<br/>Apollo Client]
-  Web -->|GraphQL| API[Node.js GraphQL Yoga]
-  API --> DB[Prisma Data Layer]
-  DB --> SQLite[(SQLite Initial)]
-  API --> Weather[Weather Provider]
-  API --> Media[Licensed Media Sources]
+ Browser[React and Vite] --> Apollo[Apollo Client and normalized cache]
+ SDL[GraphQL schema and web operations] --> Codegen[GraphQL Code Generator]
+ Codegen --> Apollo
+ Apollo -->|HTTP GraphQL| Yoga[GraphQL Yoga]
+ Yoga --> Limits[CORS, rate and query limits]
+ Limits --> Resolvers[Resolvers and Zod input validation]
+ Resolvers --> Services[Travel service]
+ Resolvers --> Batch[Request scoped DataLoaders]
+ Batch --> Prisma[Database package]
+ Services --> Prisma
+ Prisma --> SQLite[(SQLite)]
 ```
 
 ## Package boundaries
