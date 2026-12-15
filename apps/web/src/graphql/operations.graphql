@@ -136,13 +136,7 @@ query CityDetail($countrySlug: String!, $citySlug: String!) {
       verificationStatus
     }
     budgets {
-      id
-      currencyCode
-      accommodationMinMinor
-      accommodationMaxMinor
-      foodMinMinor
-      foodMaxMinor
-      verificationStatus
+      ...PlannerBudget
     }
     climates {
       id
@@ -277,5 +271,63 @@ query DishDetail($slug: String!) {
 query RelatedCuisine($countrySlug: String!) {
   dishes(countrySlug: $countrySlug, limit: 12) {
     ...CuisineCard
+  }
+}
+
+fragment PlannerBudget on DailyBudget {
+  id
+  currencyCode
+  accommodationMinMinor
+  accommodationMaxMinor
+  foodMinMinor
+  foodMaxMinor
+  verificationStatus
+  effectiveFrom
+  verifiedAt
+  validUntil
+  methodology
+  source {
+    id
+    title
+    url
+  }
+}
+query PlannerCities {
+  budgetCities {
+    id
+    name
+    slug
+    country {
+      id
+      name
+      slug
+      currencyCode
+    }
+    budgets {
+      ...PlannerBudget
+    }
+  }
+  countries(limit: 50) {
+    id
+    name
+    slug
+    currencyCode
+    cities {
+      id
+      name
+      slug
+    }
+  }
+}
+query PlannerExchange {
+  exchangeRates {
+    provider
+    fetchedAt
+    stale
+    rates {
+      quote
+      rate
+      date
+    }
   }
 }

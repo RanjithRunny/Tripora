@@ -54,47 +54,6 @@ export function SearchPage() {
   );
 }
 
-export function BudgetPlannerPage() {
-  const [nights, setNights] = useState(3);
-  const [daily, setDaily] = useState(120);
-  return (
-    <Container className="py-10 sm:py-14">
-      <Badge>Mock budget tool</Badge>
-      <h1 className="mt-5 font-heading text-4xl font-bold">Accommodation and food planner</h1>
-      <p className="mt-3 max-w-2xl leading-7 text-text/65">
-        Flights, transport, attractions, visas, insurance and shopping are excluded.
-      </p>
-      <Card className="mt-8 max-w-xl p-6">
-        <label className="block text-sm font-semibold">
-          Nights
-          <input
-            className="mt-2 min-h-11 w-full rounded-lg border border-primary/15 px-3"
-            type="number"
-            min="1"
-            value={nights}
-            onChange={(event) => setNights(Math.max(1, Number(event.target.value)))}
-          />
-        </label>
-        <label className="mt-5 block text-sm font-semibold">
-          Daily accommodation and food estimate (USD)
-          <input
-            className="mt-2 min-h-11 w-full rounded-lg border border-primary/15 px-3"
-            type="number"
-            min="0"
-            value={daily}
-            onChange={(event) => setDaily(Math.max(0, Number(event.target.value)))}
-          />
-        </label>
-        <div className="mt-6 border-t border-primary/10 pt-5">
-          <span className="text-sm text-text/60">Estimated total</span>
-          <strong className="mt-1 block text-3xl">${nights * daily}</strong>
-          <span className="text-xs text-text/50">Illustrative only</span>
-        </div>
-      </Card>
-    </Container>
-  );
-}
-
 export function AboutPage() {
   return (
     <Container className="py-10 sm:py-14">

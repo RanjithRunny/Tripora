@@ -9,7 +9,8 @@ import { DestinationsPage } from '@/pages/DestinationsPage';
 import { CountryPage } from '@/pages/CountryPage';
 import { CityPage } from '@/pages/CityPage';
 import { FoodPage, CountryCuisinePage, CityCuisinePage, DishPage } from '@/pages/FoodPage';
-import { SearchPage, BudgetPlannerPage, AboutPage } from '@/pages/UtilityPages';
+import { BudgetPlannerPage } from '@/pages/BudgetPlannerPage';
+import { SearchPage, AboutPage } from '@/pages/UtilityPages';
 
 export default function App() {
   return (

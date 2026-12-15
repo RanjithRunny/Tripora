@@ -19,6 +19,12 @@ import { CityDetailDocument, type CityDetailQuery } from '@/graphql/generated';
 type Guide = NonNullable<CityDetailQuery['city']>;
 export function Budget({ budget }: { budget: Guide['budgets'][number] | undefined }) {
   if (!budget) return <p>Accommodation and food estimates are not available yet.</p>;
+  const today = new Date().toISOString().slice(0, 10);
+  if (
+    (budget.validUntil && budget.validUntil.slice(0, 10) < today) ||
+    (budget.effectiveFrom && budget.effectiveFrom.slice(0, 10) > today)
+  )
+    return <p>No current estimate. Enter your own room and meal rates in the planner.</p>;
   const currency = budget.currencyCode;
   if (!/^[A-Z]{3}$/.test(currency)) return <p>Currency unavailable.</p>;
   const formatter = new Intl.NumberFormat('en-GB', {
@@ -36,11 +42,11 @@ export function Budget({ budget }: { budget: Guide['budgets'][number] | undefine
           [
             [
               BedDouble,
-              'Accommodation',
+              'Accommodation per room per night',
               budget.accommodationMinMinor,
               budget.accommodationMaxMinor,
             ],
-            [Utensils, 'Food', budget.foodMinMinor, budget.foodMaxMinor],
+            [Utensils, 'Food per person per day', budget.foodMinMinor, budget.foodMaxMinor],
           ] as const
         ).map(([Icon, label, min, max]) => (
           <Card key={label} className="p-6">
@@ -53,8 +59,17 @@ export function Budget({ budget }: { budget: Guide['budgets'][number] | undefine
         ))}
       </div>
       <p className="text-sm">
-        Accommodation and food only. Flights, transport, admission, visas, insurance and shopping
-        are excluded.
+        {budget.methodology} {budget.verifiedAt && 'Reviewed ' + budget.verifiedAt.slice(0, 10)}{' '}
+        {budget.validUntil && 'Valid through ' + budget.validUntil.slice(0, 10)}{' '}
+        {budget.source?.url.startsWith('https://') && (
+          <a className="underline" href={budget.source.url}>
+            {budget.source.title}
+          </a>
+        )}
+      </p>
+      <p className="text-sm">
+        Planning figures only. Booking prices can vary. Flights, transport, admission, visas,
+        insurance and shopping are excluded.
       </p>
     </>
   );
@@ -196,6 +211,12 @@ export function CityPage() {
         </Section>
         <Section id="Budget" title="Daily budget">
           <Budget budget={city.budgets[0]} />
+          <Link
+            className="mt-4 inline-block font-semibold underline"
+            to={'/budget-planner?city=' + countrySlug + '/' + citySlug}
+          >
+            Plan a stay in {city.name}
+          </Link>
         </Section>
         <Section id="Weather" title="Best visiting months">
           <div className="grid gap-6 md:grid-cols-2">

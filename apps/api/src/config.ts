@@ -15,6 +15,13 @@ const schema = z.object({
     .string()
     .regex(/^file:.+$/)
     .default('file:../../../data/globetales.db'),
+  FX_URL: z
+    .url({ protocol: /^https$/ })
+    .default(
+      'https://api.frankfurter.dev/v2/rates?base=EUR&quotes=USD,GBP,JPY,INR,AED,AUD,CAD,CHF,CNY,KWD,MYR,NZD,SGD',
+    ),
+  FX_TIMEOUT_MS: z.coerce.number().int().min(100).max(15000).default(7000),
+  FX_TTL_SECONDS: z.coerce.number().int().min(60).max(86400).default(3600),
   RATE_LIMIT: z.coerce.number().int().positive().max(10000).default(120),
 });
 export function config(env: NodeJS.ProcessEnv) {

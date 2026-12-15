@@ -123,3 +123,11 @@ The [India selection](INDIA_RESEARCH.md) has ten reviewed city profiles, twenty 
 The snapshot contains 448 verified entries and 342 drafts. Reviewed imagery is outstanding for all ten cities and the country. Strict completion remains 0/11 countries and 0/110 cities with 100/1,100 recommendations. The first import inserted 431 and updated 28. The second left all 790 unchanged.
 
 Content validation, lint, type checking, 65 workspace tests (11 India checks) and production build passed. Vite still warns about the main bundle size.
+
+## Phase 08 - Travel budget and currency calculator
+
+Replaced the placeholder with an interactive planner for accommodation and meals. Added group and individual ranges, city and country comparisons, currency conversion, source and review dates, expiry and budget methodology. [Planner diagrams](diagrams/budget-planner.md) document calculations, caching and recovery.
+
+Demo comparisons use Kyoto, Tokyo, Edinburgh and London. The editorial import updated the ten Indian budget entries without publishing them. Travel styles are illustrative multipliers. A network-enabled GraphQL smoke test returned 13 quotes and reused the cache. A restricted API process falls back to local amounts.
+
+Formatting, lint, type checking, 87 workspace tests, 26 Chromium checks, content and database validation, schema drift checks and the production build passed. Vite reports a 588 kB main bundle.
