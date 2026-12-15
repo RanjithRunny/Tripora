@@ -1,18 +1,22 @@
 import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Card } from '@/components/ui/Card';
+import { ResponsiveImage } from '@/components/travel/ResponsiveImage';
 
 export function CountryCard({
   name,
   region,
   image,
+  href,
 }: {
   name: string;
   region: string;
   image: string;
+  href?: string;
 }) {
-  return (
-    <Card className="group overflow-hidden">
-      <img
+  const content = (
+    <>
+      <ResponsiveImage
         src={image}
         alt=""
         loading="lazy"
@@ -25,6 +29,18 @@ export function CountryCard({
         </div>
         <ArrowUpRight aria-hidden="true" className="size-5 text-accent" />
       </div>
+    </>
+  );
+
+  return (
+    <Card className="group overflow-hidden">
+      {href ? (
+        <Link className="block focus-visible:outline-none" to={href} aria-label={`Explore ${name}`}>
+          {content}
+        </Link>
+      ) : (
+        content
+      )}
     </Card>
   );
 }

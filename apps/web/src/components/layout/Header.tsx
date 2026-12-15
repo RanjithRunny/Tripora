@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { Brand } from '@/components/layout/Brand';
 import { MobileNavigation } from '@/components/layout/MobileNavigation';
@@ -11,19 +12,19 @@ export function Header() {
       <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
         <Brand />
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
-          <a className="text-sm font-semibold hover:text-accent" href="#countries">
+          <Link className="text-sm font-semibold hover:text-accent" to="/destinations">
             Countries
-          </a>
-          <a className="text-sm font-semibold hover:text-accent" href="#stories">
-            Stories
-          </a>
-          <a className="text-sm font-semibold hover:text-accent" href="#planning">
-            Planning
-          </a>
+          </Link>
+          <Link className="text-sm font-semibold hover:text-accent" to="/food">
+            Flavours
+          </Link>
+          <Link className="text-sm font-semibold hover:text-accent" to="/budget-planner">
+            Budget planner
+          </Link>
         </nav>
-        <Button className="hidden md:inline-flex" size="sm">
-          Explore destinations
-        </Button>
+        <Link className="hidden md:block" to="/destinations">
+          <Button size="sm">Explore destinations</Button>
+        </Link>
         <Button
           variant="ghost"
           size="sm"

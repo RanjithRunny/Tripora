@@ -16,3 +16,35 @@ test('shows no horizontal overflow at requested responsive widths', async ({ pag
     expect(overflow, `horizontal overflow at ${width}px`).toBe(false);
   }
 });
+
+test('renders the premium homepage', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'The world is waiting for you.' })).toBeVisible();
+  await expect(page.getByText('Explore all 11 countries')).toBeVisible();
+});
+
+test('filters countries and opens a destination', async ({ page }) => {
+  await page.goto('/destinations');
+  await expect(page.getByRole('heading', { name: 'Explore the world' })).toBeVisible();
+  await page.getByRole('button', { name: 'Europe' }).click();
+  await expect(page.getByText('3 countries')).toBeVisible();
+  await page.getByRole('link', { name: 'Explore Italy' }).click();
+  await expect(page.getByRole('heading', { name: 'Italy' })).toBeVisible();
+});
+
+test('searches the local mock catalogue', async ({ page }) => {
+  await page.goto('/search?q=Japan');
+  await expect(page.getByText('1 result')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Search GlobeTales' })).toBeVisible();
+});
+
+test('shows no horizontal overflow at requested widths', async ({ page }) => {
+  for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(overflow, `horizontal overflow at ${width}px`).toBe(false);
+  }
+});

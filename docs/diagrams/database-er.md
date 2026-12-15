@@ -2,20 +2,31 @@
 
 ```mermaid
 erDiagram
-  COUNTRY ||--o{ CITY : contains
-  CITY ||--o{ ATTRACTION : recommends
-  CITY ||--o{ DISH : serves
-  CITY ||--o{ CLIMATE_MONTH : observes
-  CITY ||--o{ PHOTO_ASSET : illustrates
-  CITY ||--o{ BUDGET_ESTIMATE : estimates
-  COUNTRY {
-    string id PK
-    string slug UK
-    string name
-  }
-  CITY {
-    string id PK
-    string slug UK
-    string countryId FK
-  }
+  Country ||--o{ City : contains
+  City ||--o{ CityDish : ranks
+  Dish ||--o{ CityDish : appears_in
+  City ||--o{ Attraction : recommends
+  City ||--o{ DailyBudget : estimates
+  City ||--o{ MonthlyClimate : records
+  City ||--o{ BestVisitMonth : ranks
+  City ||--o{ TravelInsight : offers
+  City ||--o| WeatherSnapshot : reports
+  City ||--o{ WeatherForecast : predicts
+  Country ||--o{ CountryImage : displays
+  City ||--o{ CityImage : displays
+  Dish ||--o{ DishImage : displays
+  MediaAsset ||--o{ CountryImage : supplies
+  MediaAsset ||--o{ CityImage : supplies
+  MediaAsset ||--o{ DishImage : supplies
+  DataSource |o--o{ MediaAsset : documents
+  DataSource |o--o{ Country : supports
+  DataSource |o--o{ City : supports
+  DataSource |o--o{ Dish : supports
+  DataSource |o--o{ Attraction : supports
+  DataSource |o--o{ DailyBudget : supports
+  DataSource |o--o{ MonthlyClimate : supports
+  DataSource |o--o{ BestVisitMonth : supports
+  DataSource |o--o{ TravelInsight : supports
+  DataSource ||--o{ WeatherSnapshot : supplies
+  DataSource ||--o{ WeatherForecast : supplies
 ```

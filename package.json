@@ -15,7 +15,14 @@
     "test:e2e": "pnpm --filter @globetales/web test:e2e",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck",
+    "db:generate": "pnpm --filter @globetales/database generate",
+    "db:migrate": "pnpm --filter @globetales/database migrate",
+    "db:seed": "pnpm --filter @globetales/database seed",
+    "db:validate": "pnpm --filter @globetales/database validate",
+    "db:studio": "pnpm --filter @globetales/database studio",
+    "db:backup": "pnpm --filter @globetales/database backup",
+    "db:test": "pnpm --filter @globetales/database test"
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",
