@@ -9,44 +9,44 @@
       "target": 110
     },
     "recommendations": {
-      "count": 0,
+      "count": 100,
       "target": 1100
     }
   },
   "totals": {
-    "draft": 341,
-    "verified": 18,
+    "draft": 342,
+    "verified": 448,
     "published": 0
   },
   "states": {
     "sources": {
-      "draft": 0,
-      "verified": 9,
+      "draft": 29,
+      "verified": 40,
       "published": 0
     },
     "countries": {
-      "draft": 11,
-      "verified": 0,
+      "draft": 10,
+      "verified": 1,
       "published": 0
     },
     "cities": {
-      "draft": 110,
-      "verified": 0,
+      "draft": 101,
+      "verified": 10,
       "published": 0
     },
     "dishes": {
-      "draft": 110,
-      "verified": 0,
+      "draft": 101,
+      "verified": 88,
       "published": 0
     },
     "recommendations": {
       "draft": 0,
-      "verified": 0,
+      "verified": 100,
       "published": 0
     },
     "attractions": {
-      "draft": 110,
-      "verified": 0,
+      "draft": 101,
+      "verified": 20,
       "published": 0
     },
     "media": {
@@ -56,33 +56,24 @@
     },
     "budgets": {
       "draft": 0,
-      "verified": 0,
+      "verified": 10,
       "published": 0
     },
     "climate": {
       "draft": 0,
-      "verified": 0,
+      "verified": 120,
       "published": 0
     },
     "insights": {
       "draft": 0,
-      "verified": 0,
+      "verified": 50,
       "published": 0
     }
   },
   "missing": {
     "countries": [],
     "attractions": [
-      "india/jaipur",
-      "india/varanasi",
-      "india/delhi",
-      "india/mumbai",
-      "india/agra",
-      "india/kochi",
-      "india/kolkata",
-      "india/chennai",
       "india/hyderabad",
-      "india/udaipur",
       "china/beijing",
       "china/shanghai",
       "china/chengdu",
@@ -207,6 +198,7 @@
       "india/chennai",
       "india/hyderabad",
       "india/udaipur",
+      "india/bengaluru",
       "china/beijing",
       "china/shanghai",
       "china/chengdu",
@@ -318,6 +310,7 @@
       "india/chennai",
       "india/hyderabad",
       "india/udaipur",
+      "india/bengaluru",
       "china/beijing",
       "china/shanghai",
       "china/chengdu",
@@ -522,19 +515,89 @@
       "green-lipped-mussels",
       "lolly-cake",
       "mince-and-cheese-pie",
-      "roast-lamb"
+      "roast-lamb",
+      "dahi-bhalla",
+      "aloo-chaat",
+      "kulfi-faluda",
+      "paratha",
+      "golgappa",
+      "shawarma",
+      "pakora",
+      "aloo-tikki",
+      "vada-pav",
+      "kheema-pav",
+      "bun-maska",
+      "white-biryani",
+      "mava-samosa",
+      "frankie",
+      "masala-pav",
+      "chilli-cheese-toast",
+      "ice-cream-sandwich",
+      "pyaaz-kachori",
+      "lassi",
+      "chicken-tikka",
+      "shrikhand",
+      "kathi-roll",
+      "masala-chai",
+      "masala-omelette",
+      "petha",
+      "bedai",
+      "dalmoth",
+      "tandoori-chicken",
+      "gobi-paratha",
+      "tamatar-chaat",
+      "kachori-sabzi",
+      "choora-matar",
+      "malaiyyo",
+      "baati-chokha",
+      "chena-dahi-vada",
+      "rabri-jalebi",
+      "dahi-chutney-gol-gappe",
+      "thandai",
+      "dal-baati-churma",
+      "mirchi-vada",
+      "poha",
+      "dabeli",
+      "bread-pakora",
+      "boiled-egg-bhurji",
+      "falooda",
+      "idli-vada",
+      "dahi-puri",
+      "masala-puri",
+      "bhel-puri",
+      "chocolate-sandwich",
+      "haleem",
+      "chicken-seekh-roll",
+      "appam-with-stew",
+      "puttu-and-kadala-curry",
+      "idiyappam",
+      "kerala-parotta",
+      "pazham-pori",
+      "ela-ada",
+      "sadya",
+      "chemmeen-curry",
+      "palada-payasam",
+      "kappa-biryani",
+      "sundal",
+      "atho",
+      "uthappam",
+      "kuzhi-paniyaram",
+      "kothu-parotta",
+      "bhajji",
+      "murukku",
+      "boli",
+      "puchka",
+      "luchi-and-alu-dom",
+      "ghugni-chaat",
+      "mughlai-paratha",
+      "telebhaja",
+      "mishti-doi",
+      "mutton-kabiraji-cutlet",
+      "fish-fry",
+      "doodh-cola"
     ],
     "budgets": [
-      "india/jaipur",
-      "india/varanasi",
-      "india/delhi",
-      "india/mumbai",
-      "india/agra",
-      "india/kochi",
-      "india/kolkata",
-      "india/chennai",
       "india/hyderabad",
-      "india/udaipur",
       "china/beijing",
       "china/shanghai",
       "china/chengdu",
@@ -637,16 +700,7 @@
       "new-zealand/tauranga"
     ],
     "climate": [
-      "india/jaipur",
-      "india/varanasi",
-      "india/delhi",
-      "india/mumbai",
-      "india/agra",
-      "india/kochi",
-      "india/kolkata",
-      "india/chennai",
       "india/hyderabad",
-      "india/udaipur",
       "china/beijing",
       "china/shanghai",
       "china/chengdu",
@@ -749,7 +803,6 @@
       "new-zealand/tauranga"
     ],
     "sources": [
-      "countries:india",
       "countries:china",
       "countries:united-kingdom",
       "countries:japan",
@@ -770,16 +823,7 @@
       "cities:japan/kobe",
       "cities:japan/yokohama",
       "cities:japan/fukuoka",
-      "cities:india/jaipur",
-      "cities:india/varanasi",
-      "cities:india/delhi",
-      "cities:india/mumbai",
-      "cities:india/agra",
-      "cities:india/kochi",
-      "cities:india/kolkata",
-      "cities:india/chennai",
       "cities:india/hyderabad",
-      "cities:india/udaipur",
       "cities:china/beijing",
       "cities:china/shanghai",
       "cities:china/chengdu",
@@ -880,16 +924,7 @@
       "dishes:onigiri",
       "dishes:sushi",
       "dishes:mochi",
-      "dishes:masala-dosa",
-      "dishes:chole-bhature",
-      "dishes:biryani",
-      "dishes:idli",
-      "dishes:samosa",
       "dishes:dal-makhani",
-      "dishes:pav-bhaji",
-      "dishes:paneer-tikka",
-      "dishes:aloo-paratha",
-      "dishes:jalebi",
       "dishes:xiaolongbao",
       "dishes:mapo-tofu",
       "dishes:peking-duck",
@@ -990,16 +1025,7 @@
       "attractions:japan/kobe:1",
       "attractions:japan/yokohama:1",
       "attractions:japan/fukuoka:1",
-      "attractions:india/jaipur:1",
-      "attractions:india/varanasi:1",
-      "attractions:india/delhi:1",
-      "attractions:india/mumbai:1",
-      "attractions:india/agra:1",
-      "attractions:india/kochi:1",
-      "attractions:india/kolkata:1",
-      "attractions:india/chennai:1",
       "attractions:india/hyderabad:1",
-      "attractions:india/udaipur:1",
       "attractions:china/beijing:1",
       "attractions:china/shanghai:1",
       "attractions:china/chengdu:1",
@@ -1095,7 +1121,7 @@
   "countries": [
     {
       "slug": "india",
-      "state": "DRAFT",
+      "state": "VERIFIED",
       "missingPhoto": true,
       "missingCitySlots": 0,
       "completeCities": 0,
@@ -1104,154 +1130,58 @@
         {
           "key": "india/jaipur",
           "complete": false,
-          "recommendations": 0,
-          "missingMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "missing": [
-            "overview",
-            "attractions",
-            "destinationPhoto",
-            "culturePhoto",
-            "foodPhotos",
-            "budget",
-            "climate",
-            "recommendations",
-            "advantage",
-            "disadvantage",
-            "tip"
-          ]
+          "recommendations": 10,
+          "missingMonths": [],
+          "missing": ["destinationPhoto", "culturePhoto", "foodPhotos"]
         },
         {
           "key": "india/varanasi",
           "complete": false,
-          "recommendations": 0,
-          "missingMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "missing": [
-            "overview",
-            "attractions",
-            "destinationPhoto",
-            "culturePhoto",
-            "foodPhotos",
-            "budget",
-            "climate",
-            "recommendations",
-            "advantage",
-            "disadvantage",
-            "tip"
-          ]
+          "recommendations": 10,
+          "missingMonths": [],
+          "missing": ["destinationPhoto", "culturePhoto", "foodPhotos"]
         },
         {
           "key": "india/delhi",
           "complete": false,
-          "recommendations": 0,
-          "missingMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "missing": [
-            "overview",
-            "attractions",
-            "destinationPhoto",
-            "culturePhoto",
-            "foodPhotos",
-            "budget",
-            "climate",
-            "recommendations",
-            "advantage",
-            "disadvantage",
-            "tip"
-          ]
+          "recommendations": 10,
+          "missingMonths": [],
+          "missing": ["destinationPhoto", "culturePhoto", "foodPhotos"]
         },
         {
           "key": "india/mumbai",
           "complete": false,
-          "recommendations": 0,
-          "missingMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "missing": [
-            "overview",
-            "attractions",
-            "destinationPhoto",
-            "culturePhoto",
-            "foodPhotos",
-            "budget",
-            "climate",
-            "recommendations",
-            "advantage",
-            "disadvantage",
-            "tip"
-          ]
+          "recommendations": 10,
+          "missingMonths": [],
+          "missing": ["destinationPhoto", "culturePhoto", "foodPhotos"]
         },
         {
           "key": "india/agra",
           "complete": false,
-          "recommendations": 0,
-          "missingMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "missing": [
-            "overview",
-            "attractions",
-            "destinationPhoto",
-            "culturePhoto",
-            "foodPhotos",
-            "budget",
-            "climate",
-            "recommendations",
-            "advantage",
-            "disadvantage",
-            "tip"
-          ]
+          "recommendations": 10,
+          "missingMonths": [],
+          "missing": ["destinationPhoto", "culturePhoto", "foodPhotos"]
         },
         {
           "key": "india/kochi",
           "complete": false,
-          "recommendations": 0,
-          "missingMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "missing": [
-            "overview",
-            "attractions",
-            "destinationPhoto",
-            "culturePhoto",
-            "foodPhotos",
-            "budget",
-            "climate",
-            "recommendations",
-            "advantage",
-            "disadvantage",
-            "tip"
-          ]
+          "recommendations": 10,
+          "missingMonths": [],
+          "missing": ["destinationPhoto", "culturePhoto", "foodPhotos"]
         },
         {
           "key": "india/kolkata",
           "complete": false,
-          "recommendations": 0,
-          "missingMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "missing": [
-            "overview",
-            "attractions",
-            "destinationPhoto",
-            "culturePhoto",
-            "foodPhotos",
-            "budget",
-            "climate",
-            "recommendations",
-            "advantage",
-            "disadvantage",
-            "tip"
-          ]
+          "recommendations": 10,
+          "missingMonths": [],
+          "missing": ["destinationPhoto", "culturePhoto", "foodPhotos"]
         },
         {
           "key": "india/chennai",
           "complete": false,
-          "recommendations": 0,
-          "missingMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "missing": [
-            "overview",
-            "attractions",
-            "destinationPhoto",
-            "culturePhoto",
-            "foodPhotos",
-            "budget",
-            "climate",
-            "recommendations",
-            "advantage",
-            "disadvantage",
-            "tip"
-          ]
+          "recommendations": 10,
+          "missingMonths": [],
+          "missing": ["destinationPhoto", "culturePhoto", "foodPhotos"]
         },
         {
           "key": "india/hyderabad",
@@ -1275,21 +1205,16 @@
         {
           "key": "india/udaipur",
           "complete": false,
-          "recommendations": 0,
-          "missingMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-          "missing": [
-            "overview",
-            "attractions",
-            "destinationPhoto",
-            "culturePhoto",
-            "foodPhotos",
-            "budget",
-            "climate",
-            "recommendations",
-            "advantage",
-            "disadvantage",
-            "tip"
-          ]
+          "recommendations": 10,
+          "missingMonths": [],
+          "missing": ["destinationPhoto", "culturePhoto", "foodPhotos"]
+        },
+        {
+          "key": "india/bengaluru",
+          "complete": false,
+          "recommendations": 10,
+          "missingMonths": [],
+          "missing": ["destinationPhoto", "culturePhoto", "foodPhotos"]
         }
       ]
     },

@@ -88,5 +88,605 @@
     "state": "VERIFIED",
     "reviewer": "Codex",
     "reviewed": "2026-12-15"
+  },
+  {
+    "slug": "india-country",
+    "title": "India: country data and statistics",
+    "publisher": "WorldData.info",
+    "url": "https://www.worlddata.info/asia/india/index.php",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-delhi",
+    "title": "Delhi - geography, culture and climate (Safdarjung, 1991-2020)",
+    "publisher": "Wikipedia contributors",
+    "url": "https://en.wikipedia.org/wiki/Delhi",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-delhi-cost",
+    "title": "Delhi travel cost by category, budget and mid-range",
+    "publisher": "Budget Your Trip",
+    "url": "https://www.budgetyourtrip.com/india/delhi",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-mumbai",
+    "title": "Mumbai - geography, culture and climate (Colaba, 1991-2020)",
+    "publisher": "Wikipedia contributors",
+    "url": "https://en.wikipedia.org/wiki/Mumbai",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-mumbai-cost",
+    "title": "Mumbai travel cost by category, budget and mid-range",
+    "publisher": "Budget Your Trip",
+    "url": "https://www.budgetyourtrip.com/india/mumbai",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-jaipur",
+    "title": "Jaipur - geography, culture and climate (Jaipur Airport, 1991-2020)",
+    "publisher": "Wikipedia contributors",
+    "url": "https://en.wikipedia.org/wiki/Jaipur",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-jaipur-cost",
+    "title": "Jaipur travel cost by category, budget and mid-range",
+    "publisher": "Budget Your Trip",
+    "url": "https://www.budgetyourtrip.com/india/jaipur",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-agra",
+    "title": "Agra - geography, culture and climate (Agra, 1991-2020)",
+    "publisher": "Wikipedia contributors",
+    "url": "https://en.wikipedia.org/wiki/Agra",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-agra-cost",
+    "title": "Agra travel cost by category, budget and mid-range",
+    "publisher": "Budget Your Trip",
+    "url": "https://www.budgetyourtrip.com/india/agra",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-varanasi",
+    "title": "Varanasi - geography, culture and climate (Varanasi, 1991-2020)",
+    "publisher": "Wikipedia contributors",
+    "url": "https://en.wikipedia.org/wiki/Varanasi",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-varanasi-cost",
+    "title": "Varanasi travel cost by category, budget and mid-range",
+    "publisher": "Budget Your Trip",
+    "url": "https://www.budgetyourtrip.com/india/varanasi",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-udaipur",
+    "title": "Udaipur - geography, culture and climate (Udaipur Airport, 1991-2020)",
+    "publisher": "Wikipedia contributors",
+    "url": "https://en.wikipedia.org/wiki/Udaipur",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-udaipur-cost",
+    "title": "Udaipur travel cost by category, budget and mid-range",
+    "publisher": "Budget Your Trip",
+    "url": "https://www.budgetyourtrip.com/india/udaipur/",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-bengaluru",
+    "title": "Bengaluru - geography, culture and climate (Bengaluru, 1991-2020)",
+    "publisher": "Wikipedia contributors",
+    "url": "https://en.wikipedia.org/wiki/Bangalore",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-bengaluru-cost",
+    "title": "Bengaluru travel cost by category, budget and mid-range",
+    "publisher": "Budget Your Trip",
+    "url": "https://www.budgetyourtrip.com/india/bangalore",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-kochi",
+    "title": "Kochi - geography, culture and climate (Cochin International Airport, 1991-2020)",
+    "publisher": "Wikipedia contributors",
+    "url": "https://en.wikipedia.org/wiki/Kochi",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-kochi-cost",
+    "title": "Kochi travel cost by category, budget and mid-range",
+    "publisher": "Budget Your Trip",
+    "url": "https://www.budgetyourtrip.com/india/cochin",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-chennai",
+    "title": "Chennai - geography, culture and climate (Nungambakkam, 1991-2020)",
+    "publisher": "Wikipedia contributors",
+    "url": "https://en.wikipedia.org/wiki/Chennai",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-chennai-cost",
+    "title": "Chennai travel cost by category, budget and mid-range",
+    "publisher": "Budget Your Trip",
+    "url": "https://www.budgetyourtrip.com/india/chennai",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-kolkata",
+    "title": "Kolkata - geography, culture and climate (Alipore, 1991-2020)",
+    "publisher": "Wikipedia contributors",
+    "url": "https://en.wikipedia.org/wiki/Kolkata",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-kolkata-cost",
+    "title": "Kolkata travel cost by category, budget and mid-range",
+    "publisher": "Budget Your Trip",
+    "url": "https://www.budgetyourtrip.com/india/kolkata-calcutta",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-delhi-food",
+    "title": "Delhi - local food guide",
+    "publisher": "Holidify",
+    "url": "https://www.holidify.com/pages/delhi-street-food-guide-1490.html",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-mumbai-food",
+    "title": "Mumbai - local food guide",
+    "publisher": "Holidify",
+    "url": "https://www.holidify.com/pages/mumbai-street-food-1633.html",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-jaipur-food",
+    "title": "Jaipur - local food guide",
+    "publisher": "Holidify",
+    "url": "https://www.holidify.com/pages/street-food-in-jaipur-1483.html",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-agra-food",
+    "title": "Agra - local food guide",
+    "publisher": "Holidify",
+    "url": "https://www.holidify.com/pages/street-food-in-agra-343.html",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-varanasi-food",
+    "title": "Varanasi - local food guide",
+    "publisher": "Holidify",
+    "url": "https://www.holidify.com/pages/street-food-in-varanasi-458.html",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-udaipur-food",
+    "title": "Udaipur - local food guide",
+    "publisher": "Holidify",
+    "url": "https://www.holidify.com/pages/street-food-in-udaipur-347.html",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-bengaluru-food",
+    "title": "Bengaluru - local food guide",
+    "publisher": "Holidify",
+    "url": "https://www.holidify.com/pages/street-food-in-bangalore-1632.html",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-kochi-food",
+    "title": "Kochi - local food guide",
+    "publisher": "The Times of India",
+    "url": "https://timesofindia.indiatimes.com/life-style/food-news/12-traditional-dishes-that-are-must-try-in-kochi/photostory/126787130.cms",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-chennai-food",
+    "title": "Chennai - local food guide",
+    "publisher": "Holidify",
+    "url": "https://www.holidify.com/pages/street-food-in-chennai-150.html",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-kolkata-food",
+    "title": "Kolkata - local food guide",
+    "publisher": "Holidify",
+    "url": "https://www.holidify.com/pages/street-food-in-kolkata-1481.html",
+    "accessed": "2026-12-15",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-delhi-destination",
+    "title": "File:Red fort in delhi.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Red_fort_in_delhi.jpg&oldid=1203916249",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-delhi-culture",
+    "title": "File:A market in Chandni Chowk, Delhi.JPG",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:A_market_in_Chandni_Chowk,_Delhi.JPG&oldid=1195784268",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-chole-bhature",
+    "title": "File:Chole bhature.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Chole_bhature.jpg&oldid=857582874",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-mumbai-destination",
+    "title": "File:India gate Mumbai.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:India_gate_Mumbai.jpg&oldid=1298344500",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-mumbai-culture",
+    "title": "File:Ganesh Chaturthi Festival (156).jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Ganesh_Chaturthi_Festival_(156).jpg&oldid=1267178778",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-pav-bhaji",
+    "title": "File:Pav bhaji !2.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Pav_bhaji_!2.jpg&oldid=1217884821",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-jaipur-destination",
+    "title": "File:Hawa Mahal , Jaipur.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Hawa_Mahal_,_Jaipur.jpg&oldid=964739128",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-jaipur-culture",
+    "title": "File:Folk music.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Folk_music.jpg&oldid=1192310276",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-lassi",
+    "title": "File:Patiala Lassi.JPG",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Patiala_Lassi.JPG&oldid=1145807236",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-agra-destination",
+    "title": "File:Taj mahal Agra India.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Taj_mahal_Agra_India.jpg&oldid=1249349781",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-agra-culture",
+    "title": "File:Anoushka Mathur (Indian Singer).jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Anoushka_Mathur_(Indian_Singer).jpg&oldid=796364929",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-jalebi",
+    "title": "File:Jalabi.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Jalabi.jpg&oldid=1141089489",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-varanasi-destination",
+    "title": "File:Temple in Varanasi.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Temple_in_Varanasi.jpg&oldid=1300313739",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-varanasi-culture",
+    "title": "File:Varanasi- GANGA AARTI.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Varanasi-_GANGA_AARTI.jpg&oldid=866474937",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-udaipur-destination",
+    "title": "File:Udaipur temple.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File%3AUdaipur_temple.jpg",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-udaipur-culture",
+    "title": "File:Udaipur Ghoomar Folk Dance.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Udaipur_Ghoomar_Folk_Dance.jpg&oldid=1154693699",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-poha",
+    "title": "File:Poha.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Poha.jpg&oldid=740315769",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-bengaluru-destination",
+    "title": "File:Sai Baba Temple, Munnekollala, Bengaluru.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Sai_Baba_Temple,_Munnekollala,_Bengaluru.jpg&oldid=1251670140",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-bengaluru-culture",
+    "title": "File:Hazrath Tawakkal Mosque.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Hazrath_Tawakkal_Mosque.jpg&oldid=1253540455",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-masala-dosa",
+    "title": "File:Indian dosa masala.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Indian_dosa_masala.jpg&oldid=1296308387",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-kochi-destination",
+    "title": "File:Kochi Fort Kerala.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Kochi_Fort_Kerala.jpg&oldid=1100333728",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-kochi-culture",
+    "title": "File:Kathakaliperformanceinkochi.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Kathakaliperformanceinkochi.jpg&oldid=1088441210",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-appam-with-stew",
+    "title": "File:Appam.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Appam.jpg&oldid=1141851242",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-chennai-destination",
+    "title": "File:Chennai's Kapaleeshwarar Temple.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Chennai%27s_Kapaleeshwarar_Temple.jpg&oldid=1121897896",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-chennai-culture",
+    "title": "File:Besant nagar matha car procession.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Besant_nagar_matha_car_procession.jpg&oldid=1232364418",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-idli",
+    "title": "File:Idly image.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Idly_image.jpg&oldid=1305766662",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-kolkata-destination",
+    "title": "File:Howrah Bridge, Kolkata. India.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Howrah_Bridge,_Kolkata._India.jpg&oldid=952249663",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-kolkata-culture",
+    "title": "File:Durga puja in kolkata.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Durga_puja_in_kolkata.jpg&oldid=1215505316",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "india-photo-kathi-roll",
+    "title": "File:Kathiroll.jpg",
+    "publisher": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Kathiroll.jpg&oldid=1080729884",
+    "accessed": "2026-12-15",
+    "state": "DRAFT",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   }
 ]

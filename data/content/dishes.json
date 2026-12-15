@@ -52,27 +52,47 @@
   {
     "slug": "masala-dosa",
     "name": "Masala Dosa",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "A thin griddled crepe folded around a savoury potato filling is a breakfast favourite in Malleshwaram.",
+    "source": "india-bengaluru-food",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "slug": "chole-bhature",
     "name": "Chole Bhature",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "Spiced chickpeas with puffed fried bread make a filling North Campus meal.",
+    "source": "india-delhi-food",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "slug": "biryani",
     "name": "Biryani",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "Seasoned rice cooked with meat is among the evening offerings on Mosque Road.",
+    "source": "india-bengaluru-food",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "slug": "idli",
     "name": "Idli",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "Steamed rice and lentil cakes pair with chutney at South Indian breakfast counters.",
+    "source": "india-bengaluru-food",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "slug": "samosa",
     "name": "Samosa",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "A crisp pastry pocket is a familiar companion to evening tea in Amar Colony.",
+    "source": "india-delhi-food",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "slug": "dal-makhani",
@@ -82,22 +102,38 @@
   {
     "slug": "pav-bhaji",
     "name": "Pav Bhaji",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "Soft rolls scoop up mashed spiced vegetables at Mumbai juice bars and street stalls.",
+    "source": "india-mumbai-food",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "slug": "paneer-tikka",
     "name": "Paneer Tikka",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "Marinated pieces of fresh cheese are grilled and served as a hot snack.",
+    "source": "india-agra-food",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "slug": "aloo-paratha",
     "name": "Aloo Paratha",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "Grated potato fills a wheat flatbread served hot with chutney for breakfast.",
+    "source": "india-agra-food",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "slug": "jalebi",
     "name": "Jalebi",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "Loops of fried batter soak in syrup for a sweet counterpoint to a savoury breakfast.",
+    "source": "india-agra-food",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "slug": "xiaolongbao",
@@ -548,5 +584,716 @@
     "slug": "roast-lamb",
     "name": "Roast Lamb",
     "state": "DRAFT"
+  },
+  {
+    "slug": "dahi-bhalla",
+    "name": "Dahi Bhalla",
+    "description": "Soft lentil dumplings soak up yoghurt and chutneys at Old Delhi chaat counters.",
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "aloo-chaat",
+    "name": "Aloo Chaat",
+    "description": "Seasoned potato pieces make a tangy market snack in Rajouri Garden.",
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "kulfi-faluda",
+    "name": "Kulfi Faluda",
+    "description": "Frozen milk dessert meets fine strands of faluda in a Karol Bagh shopping break.",
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "paratha",
+    "name": "Paratha",
+    "description": "Griddled flatbread turns up at Delhi breakfast stalls and late-night counters alike.",
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "golgappa",
+    "name": "Golgappa",
+    "description": "A hollow crisp shell holds tangy water for a one-bite chaat stall ritual.",
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "shawarma",
+    "name": "Shawarma",
+    "description": "Seasoned meat rolled in flatbread is part of the market food scene near IIT Delhi.",
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "pakora",
+    "name": "Pakora",
+    "description": "Batter-fried bites offer a choice of fillings at Sarojini Nagar snack stalls.",
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "aloo-tikki",
+    "name": "Aloo Tikki",
+    "description": "Potato patties crisp on the outside are a staple of the Rajouri Garden chaat counter.",
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "vada-pav",
+    "name": "Vada Pav",
+    "description": "A fried potato patty tucked into a bread roll makes a portable snack near Mithibai College.",
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "kheema-pav",
+    "name": "Kheema Pav",
+    "description": "Minced meat served with bread makes a hearty stop near Crawford Market.",
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "bun-maska",
+    "name": "Bun Maska",
+    "description": "A split bun spread with butter belongs to the bakery and tea culture of Grant Road.",
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "white-biryani",
+    "name": "White Biryani",
+    "description": "A pale rice and meat preparation offers a Bhendi Bazaar variation on biryani.",
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "mava-samosa",
+    "name": "Mava Samosa",
+    "description": "Milk solids give this pastry a sweet filling at Grant Road bakeries.",
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "frankie",
+    "name": "Frankie",
+    "description": "A griddled wrap holds a savoury filling for a handheld meal in Lokhandwala.",
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "masala-pav",
+    "name": "Masala Pav",
+    "description": "Spiced bread is a companion order to bhaji at Mumbai pav counters.",
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "chilli-cheese-toast",
+    "name": "Chilli Cheese Toast",
+    "description": "Hot chillies cut through melted cheese on a toast snack sold around Churchgate.",
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "ice-cream-sandwich",
+    "name": "Ice Cream Sandwich",
+    "description": "Two wafers frame a slice of ice cream in the Churchgate dessert tradition.",
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "pyaaz-kachori",
+    "name": "Pyaaz Kachori",
+    "description": "Flaky fried pastry encloses a spiced onion filling at Jaipur sweet shops.",
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "lassi",
+    "name": "Lassi",
+    "description": "Churned yoghurt makes a cooling drink served in clay cups at Jaipur lassi shops.",
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "chicken-tikka",
+    "name": "Chicken Tikka",
+    "description": "Marinated chicken pieces are grilled for an evening barbecue snack.",
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "shrikhand",
+    "name": "Shrikhand",
+    "description": "Sweetened strained yoghurt is a spoonable dessert at Jaipur snack shops.",
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "kathi-roll",
+    "name": "Kathi Roll",
+    "description": "Flatbread wrapped around a hot filling makes a portable meal at roll counters.",
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "masala-chai",
+    "name": "Masala Chai",
+    "description": "Tea brewed with spices anchors the morning gathering at Jaipur tea stalls.",
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "masala-omelette",
+    "name": "Masala Omelette",
+    "description": "Eggs cooked with seasonings turn an omelette stall into a quick meal stop.",
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "petha",
+    "name": "Petha",
+    "description": "Candied ash gourd is a sweet associated with Agra and a common take-home gift.",
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "bedai",
+    "name": "Bedai",
+    "description": "A fried bread served with spicy potato curry is part of the city's breakfast routine.",
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "dalmoth",
+    "name": "Dalmoth",
+    "description": "Fried lentils and crunchy strands form a savoury snack sold alongside Agra sweets.",
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "tandoori-chicken",
+    "name": "Tandoori Chicken",
+    "description": "Chicken cooked in a tandoor features in Agra's evening street food scene.",
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "gobi-paratha",
+    "name": "Gobi Paratha",
+    "description": "Cauliflower fills this griddled breakfast bread, one of several vegetable fillings used in Agra.",
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "tamatar-chaat",
+    "name": "Tamatar Chaat",
+    "description": "Spiced tomatoes form the soft base of a distinctive Banaras chaat stall serving.",
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "kachori-sabzi",
+    "name": "Kachori Sabzi",
+    "description": "Fried filled breads and vegetable curry are a morning pairing in the old lanes.",
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "choora-matar",
+    "name": "Choora Matar",
+    "description": "Flattened rice and green peas make a seasonal variation on a familiar breakfast.",
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "malaiyyo",
+    "name": "Malaiyyo",
+    "description": "A light milk foam is a winter morning speciality of Banaras.",
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "baati-chokha",
+    "name": "Baati Chokha",
+    "description": "Baked dough balls accompany mashed vegetables in this regional meal.",
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "chena-dahi-vada",
+    "name": "Chena Dahi Vada",
+    "description": "Fresh cheese dumplings in yoghurt give the local chaat counter a different texture.",
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "rabri-jalebi",
+    "name": "Rabri Jalebi",
+    "description": "Thickened milk softens syrupy fried spirals in this sweet-shop pairing.",
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "dahi-chutney-gol-gappe",
+    "name": "Dahi Chutney Gol Gappe",
+    "description": "Yoghurt and chutneys fill crisp shells for a sweet and tangy street snack.",
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "thandai",
+    "name": "Thandai",
+    "description": "Spiced milk with ground nuts is served at traditional drink counters. Ask about additions before ordering.",
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "dal-baati-churma",
+    "name": "Dal Baati Churma",
+    "description": "Lentils, baked wheat balls and sweet crumbs bring three textures to a Rajasthani meal.",
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "mirchi-vada",
+    "name": "Mirchi Vada",
+    "description": "A battered chilli is fried for a hot snack at Panchwati.",
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "poha",
+    "name": "Poha",
+    "description": "Flattened rice with seasonings is a quick breakfast at local nashta counters.",
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "dabeli",
+    "name": "Dabeli",
+    "description": "A spiced potato filling is tucked into a roll for a street-side snack.",
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "bread-pakora",
+    "name": "Bread Pakora",
+    "description": "Battered bread fried until crisp is a lakeside snack at Fateh Sagar.",
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "boiled-egg-bhurji",
+    "name": "Boiled Egg Bhurji",
+    "description": "Chopped boiled egg takes the place of scrambled egg at Chetak snack stalls.",
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "falooda",
+    "name": "Falooda",
+    "description": "Vermicelli and chilled sweet milk make a layered dessert at Sindhi counters.",
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "idli-vada",
+    "name": "Idli Vada",
+    "description": "A soft steamed cake and a crisp fried fritter share a plate at Basavanagudi coffee bars.",
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "dahi-puri",
+    "name": "Dahi Puri",
+    "description": "Small crisp shells filled with yoghurt and chutney feature on Malleshwaram chaat menus.",
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "masala-puri",
+    "name": "Masala Puri",
+    "description": "Crushed puris topped with warm spiced peas make a spoonable chaat snack.",
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "bhel-puri",
+    "name": "Bhel Puri",
+    "description": "Puffed rice mixed with chutneys makes a crunchy order at Basavanagudi snack shops.",
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "chocolate-sandwich",
+    "name": "Chocolate Sandwich",
+    "description": "A sweet filling turns a sandwich into dessert at Jayanagar counters.",
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "haleem",
+    "name": "Haleem",
+    "description": "Slow-cooked meat and grain form a thick dish associated with Ramadan stalls on Mosque Road.",
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "chicken-seekh-roll",
+    "name": "Chicken Seekh Roll",
+    "description": "Minced chicken grilled on a skewer goes into a flatbread wrap at Indiranagar roll counters.",
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "appam-with-stew",
+    "name": "Appam with Stew",
+    "description": "A lacy rice pancake with a soft centre soaks up coconut milk stew at breakfast.",
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "puttu-and-kadala-curry",
+    "name": "Puttu and Kadala Curry",
+    "description": "Steamed rice flour and coconut are paired with black chickpeas for a Kerala breakfast.",
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "idiyappam",
+    "name": "Idiyappam",
+    "description": "Fine rice noodles are steamed in nests to accompany curry at breakfast.",
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "kerala-parotta",
+    "name": "Kerala Parotta",
+    "description": "Layers of flaky flatbread pull apart for scooping up curry at local eateries.",
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "pazham-pori",
+    "name": "Pazham Pori",
+    "description": "Ripe banana slices dipped in batter and fried accompany afternoon tea.",
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "ela-ada",
+    "name": "Ela Ada",
+    "description": "Rice dough encloses sweet coconut and jaggery inside a leaf for steaming.",
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "sadya",
+    "name": "Sadya",
+    "description": "A banana leaf holds many small servings around rice for a festive Kerala meal.",
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "chemmeen-curry",
+    "name": "Chemmeen Curry",
+    "description": "Prawns simmer in a spiced gravy, a way to explore coastal cooking with rice.",
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "palada-payasam",
+    "name": "Palada Payasam",
+    "description": "Rice flakes and milk cook down into a sweet ending to a festive meal.",
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "kappa-biryani",
+    "name": "Kappa Biryani",
+    "description": "Tapioca replaces rice in this substantial Kerala preparation with meat.",
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "sundal",
+    "name": "Sundal",
+    "description": "Seasoned legumes with coconut make a portable snack on Chennai beaches.",
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "atho",
+    "name": "Atho",
+    "description": "Mixed noodles reflect Burmese influences on the city's street food.",
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "uthappam",
+    "name": "Uthappam",
+    "description": "A thick griddled batter pancake carries vegetable toppings at tiffin counters.",
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "kuzhi-paniyaram",
+    "name": "Kuzhi Paniyaram",
+    "description": "Small rounds of batter cook in a moulded pan for a bite-sized snack.",
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "kothu-parotta",
+    "name": "Kothu Parotta",
+    "description": "Chopped flatbread is worked on a hot griddle with spices in a noisy street-side preparation.",
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "bhajji",
+    "name": "Bhajji",
+    "description": "Batter-coated vegetables are fried to order for a beach snack.",
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "murukku",
+    "name": "Murukku",
+    "description": "Coils of crisp fried dough are a savoury snack to carry home.",
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "boli",
+    "name": "Boli",
+    "description": "A sweet filling is sealed into a thin flatbread sold at Chennai snack stalls.",
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "puchka",
+    "name": "Puchka",
+    "description": "Crisp shells filled with mashed potato and tangy water draw snack seekers to Vivekananda Park.",
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "luchi-and-alu-dom",
+    "name": "Luchi and Alu Dom",
+    "description": "Puffed white flour breads accompany spiced potatoes at weekday food stalls around Fairlie Place.",
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "ghugni-chaat",
+    "name": "Ghugni Chaat",
+    "description": "Spiced peas with sharp garnishes make a filling Dacre Lane snack.",
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "mughlai-paratha",
+    "name": "Mughlai Paratha",
+    "description": "Egg and a savoury filling are folded into a fried flatbread at old Kolkata cabins.",
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "telebhaja",
+    "name": "Telebhaja",
+    "description": "Vegetables dipped in batter and fried are a familiar Kolkata tea-time snack.",
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "mishti-doi",
+    "name": "Mishti Doi",
+    "description": "Sweet set yoghurt is a cooling end to a meal from a Bengali sweet shop.",
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "mutton-kabiraji-cutlet",
+    "name": "Mutton Kabiraji Cutlet",
+    "description": "A fine web of fried egg surrounds a meat cutlet in Kolkata cafe cooking.",
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "fish-fry",
+    "name": "Fish Fry",
+    "description": "Crumb-coated fish fillets make a crisp evening order around Golpark.",
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "doodh-cola",
+    "name": "Doodh Cola",
+    "description": "Milk mixed with cola is a distinctive drink associated with a Kolkata eating house.",
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   }
 ]
