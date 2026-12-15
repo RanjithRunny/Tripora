@@ -89,3 +89,19 @@ Code generation, repeatable seeding, seed validation, lint, type checking and bu
 ### Limitations
 
 The city selections, country-level sample menus rotated across cities, and editorial examples are unverified. Only Kyoto and Tokyo have sample budgets, visiting months and climate data. Other guides show gaps. Live weather remains a placeholder. Japan uses labelled AI illustrations. Other illustrative images depend on external availability and their licences are unverified. Metadata is client-rendered. Vite reports a bundle size warning. No later phase was implemented.
+
+## Phase 06 - Cuisine, culture and photography
+
+Created `feature/phase-06-cuisine-media` from origin/develop at Phase 04 and merged the existing Phase 05 prerequisite into the feature branch.
+
+- Added global and country cuisine discovery, city menus, dish details, recommended cities and related dishes. Extended typed GraphQL operations and batched reverse city links.
+- Reviewed nine Commons CC0 photographs and recorded creator, source revision, review date, licence, alt text and original hash. Generated 18 WebP variants and added photo credits, responsive delivery, validation and fallbacks.
+- Updated [source documentation](DATA_SOURCES.md), API and UI notes, navigation, and the ingestion, delivery and city-dish diagrams.
+
+### Validation
+
+Frozen installation, GraphQL generation, offline media preparation, database seed and validation, lint, type checking, 37 workspace tests, 22 Chromium browser checks and the production build passed. Vite warns about the main JavaScript bundle exceeding 500 kB.
+
+### Limitations
+
+Fourteen illustrative dish profiles supplement the sample catalogue. Unavailable editorial fields and photographs use missing states or placeholders. No verified allergen notes or prices were supplied. Menu ranks and culinary descriptions are unverified. The reviewed images are separate from the existing labelled AI illustrations. Original JPEG files are excluded from Git. This phase uses a repository-based media workflow. No deployment or later phase was started.

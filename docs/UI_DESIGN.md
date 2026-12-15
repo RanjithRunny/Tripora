@@ -240,3 +240,9 @@ Country routes use `/destinations/:countrySlug`. City routes append `/:citySlug`
 Small screens stack cards and keep scrolling within the section bar and climate table. Section targets accept focus and clear both sticky bars. Gallery controls open a native modal. Left and right arrows cycle through images. Escape and Close restore focus to the originating thumbnail. Reduced motion follows global preferences.
 
 The [page hierarchy](diagrams/frontend-components.md), [navigation flow](diagrams/navigation-flow.md) and [GraphQL sequence](diagrams/destination-loading.md) cover the shared components. See [mobile and desktop captures](screenshots/phase-05/).
+
+## Phase 06 cuisine discovery
+
+The global `/food` catalogue combines a featured dish, country links, a keyboard-accessible gallery, search and pagination. Country guides at `/food/country/:countrySlug` link to the city menus at `/food/country/:countrySlug/:citySlug`. Numbered food cards preserve menu order. Each dish links to `/food/:dishSlug` with an origin and culture panel, dietary information, recommended destinations and related dishes.
+
+Food cards use one to four columns. Mobile hero panels stack and content wraps. The shared native lightbox supports arrow keys, Escape and focus restoration. Credits are linked in the viewer and the `/photography` index. Approved assets use responsive WebP variants. See [image delivery](diagrams/image-delivery.md).

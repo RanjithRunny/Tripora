@@ -26,3 +26,7 @@ The URL resolves relative to packages/database/prisma. Use a dedicated developme
 Run `pnpm db:test` for isolated migration and integration tests. Use `pnpm db:studio` to inspect local data and `pnpm db:migrate` to develop migrations. Keep provider-specific SQL out of application packages.
 
 Run `pnpm db:backup` to create a SQLite snapshot under data/backups. To check a snapshot, set DATABASE_URL to its absolute file URL and run the validator. Stop writers before restoring and retain the original file until the replacement has been checked.
+
+## Phase 06 media
+
+Run `pnpm db:seed` after updating an existing development checkout. The seed imports the reviewed photo records as DataSource and MediaAsset rows and links CountryImage, CityImage or DishImage records without changing the schema. The [media review guide](DATA_SOURCES.md) covers regeneration and rights. Editorial dish examples are maintained in the API separately from SQLite.

@@ -1,3 +1,4 @@
+import { dishProfile } from './cuisine';
 import DataLoader from 'dataloader';
 import type { PrismaClient } from '@globetales/database';
 import { travelService } from './service';
@@ -84,6 +85,15 @@ export function context(db: PrismaClient) {
         }),
       (r) => r.cityId,
     ),
+    dishCities: group(
+      (ids) =>
+        db.cityDish.findMany({
+          where: { dishId: { in: ids } },
+          orderBy: [{ rank: 'asc' }, { city: { name: 'asc' } }],
+          include: { city: true },
+        }),
+      (r) => r.dishId,
+    ),
     dishImages: group(
       (ids) =>
         db.dishImage.findMany({
@@ -137,7 +147,13 @@ export const resolvers = {
     insights: (row: Row, _: unknown, c: Context) => c.insights.load(row.id),
     bestVisitMonths: (row: Row, _: unknown, c: Context) => c.bestVisitMonths.load(row.id),
   },
-  Dish: { ...provenance, images: images('dishImages') },
+  Dish: {
+    ...provenance,
+    profile: dishProfile,
+    cities: async (row: Row, _: unknown, c: Context) =>
+      (await c.dishCities.load(row.id)).map((link) => link.city),
+    images: images('dishImages'),
+  },
   DailyBudget: {
     ...provenance,
     effectiveFrom: (row: { effectiveFrom: Date | null }) => row.effectiveFrom?.toISOString(),
