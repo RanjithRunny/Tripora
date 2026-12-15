@@ -8,6 +8,9 @@ The format is based on Keep a Changelog, and this project follows Conventional C
 
 ### Added
 
+- Phase 03 SQLite schema, Prisma migration and client generation in CI.
+- Transactional demonstration seed, validation, snapshot backups and isolated database tests.
+
 - Phase 00 monorepo foundation, architecture documentation and Mermaid diagrams.
 - Phase 01 React design-system foundation, GlobeTales brand assets and reusable components.
 - Phase 02 premium homepage and local-mock country discovery routes.

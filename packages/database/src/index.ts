@@ -1,2 +1,5 @@
-// Phase 00 foundation placeholder. Prisma implementation begins in an approved later phase.
-export {};
+import { PrismaClient } from '@prisma/client';
+
+export const prisma = new PrismaClient();
+
+export * from '@prisma/client';

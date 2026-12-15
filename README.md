@@ -66,3 +66,7 @@ pnpm --filter @globetales/web test:e2e
 - Body: Inter
 
 See `docs/PROGRESS.md`, `docs/REQUIREMENTS.md`, `docs/UI_DESIGN.md` and `docs/ROADMAP.md` before implementation.
+
+## Phase 03 database
+
+Follow the [SQLite setup and validation guide](docs/DATABASE_DESIGN.md) before running database commands. All seeded travel content is for demonstration.

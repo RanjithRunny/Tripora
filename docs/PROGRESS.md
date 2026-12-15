@@ -46,3 +46,18 @@ Status: Complete; Phase 03 is not started.
 - Fixed Unsplash photography is used as an implementation asset, not represented as a verified licence record.
 - The backend, GraphQL, Prisma and verified country/city datasets are not implemented.
 - Country records intentionally contain selected mock cities for this phase rather than all planned cities.
+
+## Phase 03 - Database
+
+Implemented the SQLite data model and first migration on `feature/phase-03-database`. Added Prisma client generation, demonstration seeding, validation, backup commands and setup instructions. Updated the ER and roadmap diagrams.
+
+### Validation
+
+- Applied the migration locally, seeded 11 demonstration countries and two Japanese cities, and validated the database and its backup.
+- Workspace lint, strict type checking, tests and build passed. Four database integration tests cover slug uniqueness, city and dish relationships, cascading deletion and reseeding without losing reviewed climate data.
+- All 12 Playwright cases reported success across mobile and desktop Chromium.
+- Workspace formatting still flags 16 unchanged frontend, UI documentation and end-to-end test files.
+
+### Limitations
+
+Only Kyoto and Tokyo have sample guides. No travel facts, media rights or live weather are verified. The frontend still uses Phase 02 mocks. GraphQL integration awaits Phase 04 approval.

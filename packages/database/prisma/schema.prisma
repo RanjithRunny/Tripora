@@ -1,0 +1,318 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum VerificationStatus {
+  DEMONSTRATION
+  ESTIMATED
+  VERIFIED
+}
+
+enum LicenceStatus {
+  UNKNOWN
+  UNLICENSED
+  RIGHTS_CLEARED
+}
+
+model Country {
+  id                 String             @id @default(cuid())
+  slug               String             @unique
+  name               String
+  continent          String
+  currencyCode       String
+  latitude           Float?
+  longitude          Float?
+  tagline            String?
+  verificationStatus VerificationStatus @default(DEMONSTRATION)
+  sourceId           String?
+  source             DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  cities             City[]
+  images             CountryImage[]
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([continent])
+  @@index([verificationStatus])
+  @@index([sourceId])
+}
+
+model City {
+  weather            WeatherSnapshot?
+  id                 String             @id @default(cuid())
+  countryId          String
+  country            Country            @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  slug               String
+  name               String
+  summary            String
+  latitude           Float?
+  longitude          Float?
+  timezone           String?
+  verificationStatus VerificationStatus @default(DEMONSTRATION)
+  sourceId           String?
+  source             DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  dishes             CityDish[]
+  attractions        Attraction[]
+  images             CityImage[]
+  budgets            DailyBudget[]
+  climates           MonthlyClimate[]
+  forecasts          WeatherForecast[]
+  bestVisitMonths    BestVisitMonth[]
+  insights           TravelInsight[]
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@unique([countryId, slug])
+  @@index([countryId])
+  @@index([verificationStatus])
+  @@index([sourceId])
+}
+
+model Dish {
+  id                 String             @id @default(cuid())
+  slug               String             @unique
+  name               String
+  description        String
+  verificationStatus VerificationStatus @default(DEMONSTRATION)
+  sourceId           String?
+  source             DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  cities             CityDish[]
+  images             DishImage[]
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([verificationStatus])
+  @@index([sourceId])
+}
+
+model CityDish {
+  cityId     String
+  dishId     String
+  city       City     @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  dish       Dish     @relation(fields: [dishId], references: [id], onDelete: Cascade)
+  rank       Int      @default(0)
+  isFeatured Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@id([cityId, dishId])
+  @@unique([cityId, rank])
+  @@index([dishId])
+}
+
+model Attraction {
+  id                 String             @id @default(cuid())
+  cityId             String
+  city               City               @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  name               String
+  description        String
+  rank               Int                @default(0)
+  latitude           Float?
+  longitude          Float?
+  verificationStatus VerificationStatus @default(DEMONSTRATION)
+  sourceId           String?
+  source             DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@unique([cityId, rank])
+  @@index([cityId])
+  @@index([sourceId])
+}
+
+model MediaAsset {
+  id                 String             @id @default(cuid())
+  url                String
+  thumbnailUrl       String?
+  altText            String
+  caption            String?
+  photographer       String?
+  attribution        String
+  licenceStatus      LicenceStatus      @default(UNKNOWN)
+  licenceUrl         String?
+  licenceName        String?
+  verificationStatus VerificationStatus @default(DEMONSTRATION)
+  sourceId           String?
+  source             DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  countryImages      CountryImage[]
+  cityImages         CityImage[]
+  dishImages         DishImage[]
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([verificationStatus])
+  @@index([licenceStatus])
+  @@index([sourceId])
+}
+
+model CountryImage {
+  countryId String
+  mediaId   String
+  rank      Int        @default(0)
+  country   Country    @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  media     MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([countryId, mediaId])
+  @@unique([countryId, rank])
+  @@index([mediaId])
+}
+
+model CityImage {
+  cityId  String
+  mediaId String
+  rank    Int        @default(0)
+  city    City       @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  media   MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([cityId, mediaId])
+  @@unique([cityId, rank])
+  @@index([mediaId])
+}
+
+model DishImage {
+  dishId  String
+  mediaId String
+  rank    Int        @default(0)
+  dish    Dish       @relation(fields: [dishId], references: [id], onDelete: Cascade)
+  media   MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([dishId, mediaId])
+  @@unique([dishId, rank])
+  @@index([mediaId])
+}
+
+model DailyBudget {
+  id                    String             @id @default(cuid())
+  cityId                String
+  city                  City               @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  currencyCode          String
+  accommodationMinMinor Int
+  accommodationMaxMinor Int
+  foodMinMinor          Int
+  foodMaxMinor          Int
+  verificationStatus    VerificationStatus @default(DEMONSTRATION)
+  sourceId              String?
+  source                DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  effectiveFrom         DateTime?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  @@unique([cityId, currencyCode, effectiveFrom])
+  @@index([cityId])
+  @@index([verificationStatus])
+}
+
+model MonthlyClimate {
+  id                       String             @id @default(cuid())
+  cityId                   String
+  city                     City               @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  month                    Int
+  averageHighCelsiusTenths Int?
+  averageLowCelsiusTenths  Int?
+  rainfallMillimetres      Int?
+  verificationStatus       VerificationStatus @default(DEMONSTRATION)
+  sourceId                 String?
+  source                   DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  createdAt                DateTime           @default(now())
+  updatedAt                DateTime           @updatedAt
+
+  @@unique([cityId, month])
+  @@index([cityId, month])
+  @@index([sourceId])
+}
+
+model BestVisitMonth {
+  id                 String             @id @default(cuid())
+  cityId             String
+  city               City               @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  month              Int
+  rank               Int                @default(0)
+  reason             String?
+  verificationStatus VerificationStatus @default(DEMONSTRATION)
+  sourceId           String?
+  source             DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@unique([cityId, month])
+  @@unique([cityId, rank])
+  @@index([sourceId])
+}
+
+model TravelInsight {
+  id                 String             @id @default(cuid())
+  cityId             String
+  city               City               @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  category           String
+  title              String
+  body               String
+  advantage          Boolean            @default(true)
+  rank               Int                @default(0)
+  verificationStatus VerificationStatus @default(DEMONSTRATION)
+  sourceId           String?
+  source             DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@unique([cityId, category, rank])
+  @@index([cityId, category])
+  @@index([sourceId])
+}
+
+model DataSource {
+  snapshots          WeatherSnapshot[]
+  id                 String             @id @default(cuid())
+  slug               String             @unique
+  title              String
+  publisher          String?
+  url                String
+  publishedAt        DateTime?
+  accessedAt         DateTime           @default(now())
+  licenceName        String?
+  licenceUrl         String?
+  verificationStatus VerificationStatus @default(DEMONSTRATION)
+  notes              String?
+  countries          Country[]
+  cities             City[]
+  dishes             Dish[]
+  attractions        Attraction[]
+  mediaAssets        MediaAsset[]
+  budgets            DailyBudget[]
+  climates           MonthlyClimate[]
+  forecasts          WeatherForecast[]
+  bestVisitMonths    BestVisitMonth[]
+  insights           TravelInsight[]
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([verificationStatus])
+}
+
+model WeatherSnapshot {
+  cityId                   String             @id
+  city                     City               @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  observedAt               DateTime
+  temperatureCelsiusTenths Int
+  sourceId                 String
+  source                   DataSource         @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  verificationStatus       VerificationStatus @default(DEMONSTRATION)
+
+  @@index([sourceId])
+}
+
+model WeatherForecast {
+  cityId                   String
+  city                     City               @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  issuedAt                 DateTime
+  validAt                  DateTime
+  temperatureCelsiusTenths Int
+  sourceId                 String
+  source                   DataSource         @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  verificationStatus       VerificationStatus @default(DEMONSTRATION)
+
+  @@id([cityId, validAt, issuedAt])
+  @@index([sourceId])
+}

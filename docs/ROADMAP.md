@@ -25,6 +25,10 @@ Completed.
 
 Completed. Uses explicitly labelled local mock data and original/local fallback imagery.
 
+## Phase 03 - Database
+
+Prisma migrations, SQLite demonstration data and integration tests. See [database design](DATABASE_DESIGN.md).
+
 ## Later phases
 
 Each later phase requires explicit approval.
