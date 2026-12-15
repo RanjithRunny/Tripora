@@ -1,1 +1,902 @@
-[]
+[
+  {
+    "city": "india/delhi",
+    "dish": "chole-bhature",
+    "rank": 1,
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "dish": "dahi-bhalla",
+    "rank": 2,
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "dish": "aloo-chaat",
+    "rank": 3,
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "dish": "samosa",
+    "rank": 4,
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "dish": "kulfi-faluda",
+    "rank": 5,
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "dish": "paratha",
+    "rank": 6,
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "dish": "golgappa",
+    "rank": 7,
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "dish": "shawarma",
+    "rank": 8,
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "dish": "pakora",
+    "rank": 9,
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "dish": "aloo-tikki",
+    "rank": 10,
+    "source": "india-delhi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "dish": "vada-pav",
+    "rank": 1,
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "dish": "pav-bhaji",
+    "rank": 2,
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "dish": "kheema-pav",
+    "rank": 3,
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "dish": "bun-maska",
+    "rank": 4,
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "dish": "white-biryani",
+    "rank": 5,
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "dish": "mava-samosa",
+    "rank": 6,
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "dish": "frankie",
+    "rank": 7,
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "dish": "masala-pav",
+    "rank": 8,
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "dish": "chilli-cheese-toast",
+    "rank": 9,
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "dish": "ice-cream-sandwich",
+    "rank": 10,
+    "source": "india-mumbai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "dish": "pyaaz-kachori",
+    "rank": 1,
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "dish": "golgappa",
+    "rank": 2,
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "dish": "lassi",
+    "rank": 3,
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "dish": "chicken-tikka",
+    "rank": 4,
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "dish": "shrikhand",
+    "rank": 5,
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "dish": "kathi-roll",
+    "rank": 6,
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "dish": "kulfi-faluda",
+    "rank": 7,
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "dish": "pav-bhaji",
+    "rank": 8,
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "dish": "masala-chai",
+    "rank": 9,
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "dish": "masala-omelette",
+    "rank": 10,
+    "source": "india-jaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "dish": "petha",
+    "rank": 1,
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "dish": "bedai",
+    "rank": 2,
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "dish": "dalmoth",
+    "rank": 3,
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "dish": "jalebi",
+    "rank": 4,
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "dish": "aloo-paratha",
+    "rank": 5,
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "dish": "aloo-tikki",
+    "rank": 6,
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "dish": "tandoori-chicken",
+    "rank": 7,
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "dish": "paneer-tikka",
+    "rank": 8,
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "dish": "shawarma",
+    "rank": 9,
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "dish": "gobi-paratha",
+    "rank": 10,
+    "source": "india-agra-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "dish": "tamatar-chaat",
+    "rank": 1,
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "dish": "kachori-sabzi",
+    "rank": 2,
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "dish": "choora-matar",
+    "rank": 3,
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "dish": "malaiyyo",
+    "rank": 4,
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "dish": "baati-chokha",
+    "rank": 5,
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "dish": "chena-dahi-vada",
+    "rank": 6,
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "dish": "rabri-jalebi",
+    "rank": 7,
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "dish": "dahi-chutney-gol-gappe",
+    "rank": 8,
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "dish": "thandai",
+    "rank": 9,
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "dish": "lassi",
+    "rank": 10,
+    "source": "india-varanasi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "dish": "dal-baati-churma",
+    "rank": 1,
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "dish": "mirchi-vada",
+    "rank": 2,
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "dish": "poha",
+    "rank": 3,
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "dish": "dabeli",
+    "rank": 4,
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "dish": "bread-pakora",
+    "rank": 5,
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "dish": "boiled-egg-bhurji",
+    "rank": 6,
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "dish": "falooda",
+    "rank": 7,
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "dish": "vada-pav",
+    "rank": 8,
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "dish": "pav-bhaji",
+    "rank": 9,
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "dish": "jalebi",
+    "rank": 10,
+    "source": "india-udaipur-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "dish": "masala-dosa",
+    "rank": 1,
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "dish": "idli",
+    "rank": 2,
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "dish": "idli-vada",
+    "rank": 3,
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "dish": "biryani",
+    "rank": 4,
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "dish": "dahi-puri",
+    "rank": 5,
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "dish": "masala-puri",
+    "rank": 6,
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "dish": "bhel-puri",
+    "rank": 7,
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "dish": "chocolate-sandwich",
+    "rank": 8,
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "dish": "haleem",
+    "rank": 9,
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "dish": "chicken-seekh-roll",
+    "rank": 10,
+    "source": "india-bengaluru-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "dish": "appam-with-stew",
+    "rank": 1,
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "dish": "puttu-and-kadala-curry",
+    "rank": 2,
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "dish": "idiyappam",
+    "rank": 3,
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "dish": "kerala-parotta",
+    "rank": 4,
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "dish": "pazham-pori",
+    "rank": 5,
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "dish": "ela-ada",
+    "rank": 6,
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "dish": "sadya",
+    "rank": 7,
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "dish": "chemmeen-curry",
+    "rank": 8,
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "dish": "palada-payasam",
+    "rank": 9,
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "dish": "kappa-biryani",
+    "rank": 10,
+    "source": "india-kochi-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "dish": "sundal",
+    "rank": 1,
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "dish": "atho",
+    "rank": 2,
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "dish": "uthappam",
+    "rank": 3,
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "dish": "kuzhi-paniyaram",
+    "rank": 4,
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "dish": "kothu-parotta",
+    "rank": 5,
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "dish": "bhajji",
+    "rank": 6,
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "dish": "murukku",
+    "rank": 7,
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "dish": "idli",
+    "rank": 8,
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "dish": "idiyappam",
+    "rank": 9,
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "dish": "boli",
+    "rank": 10,
+    "source": "india-chennai-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "dish": "puchka",
+    "rank": 1,
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "dish": "kathi-roll",
+    "rank": 2,
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "dish": "luchi-and-alu-dom",
+    "rank": 3,
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "dish": "ghugni-chaat",
+    "rank": 4,
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "dish": "mughlai-paratha",
+    "rank": 5,
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "dish": "telebhaja",
+    "rank": 6,
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "dish": "mishti-doi",
+    "rank": 7,
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "dish": "mutton-kabiraji-cutlet",
+    "rank": 8,
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "dish": "fish-fry",
+    "rank": 9,
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "dish": "doodh-cola",
+    "rank": 10,
+    "source": "india-kolkata-food",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  }
+]

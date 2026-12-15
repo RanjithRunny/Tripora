@@ -9,7 +9,8 @@ flowchart LR
   P04 --> P05[Phase 05 Country and City Pages]
   P05 --> P06[Phase 06 Cuisine, Culture and Photography]
   P06 --> P07A[Phase 07A Tourism Content Infrastructure]
-  P07A --> P07[Phase 07 Weather and Budgets]
+  P07A --> P07B[Phase 07B India]
+  P07B --> P07[Phase 07 Weather and Budgets]
   P07 --> P08[Phase 08 Media and Provenance]
   P08 --> P09[Phase 09 Testing and Release]
 ```
@@ -49,3 +50,7 @@ Each later phase requires explicit approval.
 ## Phase 07A - Tourism content infrastructure
 
 Validate, review and import editorial snapshots. Track evidence gaps in the [coverage report](CONTENT_COVERAGE.md).
+
+## Phase 07B - India
+
+Research ten destinations and their menus using the editorial pipeline. See [India research notes](INDIA_RESEARCH.md).

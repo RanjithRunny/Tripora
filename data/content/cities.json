@@ -63,49 +63,97 @@
     "country": "india",
     "slug": "jaipur",
     "name": "Jaipur",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "latitude": 26.915,
+    "longitude": 75.82,
+    "summary": "In Rajasthan's capital, compare the street-facing windows of the old city with the hilltop defences of Amber.",
+    "source": "india-jaipur",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "country": "india",
     "slug": "varanasi",
     "name": "Varanasi",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "latitude": 25.31889,
+    "longitude": 83.01278,
+    "summary": "Stone steps connect the old lanes of Varanasi to the Ganges. The ghats are places of worship and everyday activity.",
+    "source": "india-varanasi",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "country": "india",
     "slug": "delhi",
     "name": "Delhi",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "latitude": 28.61,
+    "longitude": 77.23,
+    "summary": "Explore Delhi through two eras of architecture, from the Qutb complex to the Mughal walls of Old Delhi.",
+    "source": "india-delhi",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "country": "india",
     "slug": "mumbai",
     "name": "Mumbai",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "latitude": 19.07611,
+    "longitude": 72.8775,
+    "summary": "Mumbai faces the Arabian Sea. Follow its waterfront from an open sweep of promenade to the arch at the harbour.",
+    "source": "india-mumbai",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "country": "india",
     "slug": "agra",
     "name": "Agra",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "latitude": 27.18,
+    "longitude": 78.02,
+    "summary": "Mughal builders shaped Agra along the Yamuna. A mausoleum and a fortified palace show two different uses of monumental architecture.",
+    "source": "india-agra",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "country": "india",
     "slug": "kochi",
     "name": "Kochi",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "latitude": 9.931194,
+    "longitude": 76.267306,
+    "summary": "Kochi is a port on the Kerala coast. Start at Fort Kochi Beach and contrast the waterfront with the collections at Hill Palace.",
+    "source": "india-kochi",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "country": "india",
     "slug": "kolkata",
     "name": "Kolkata",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "latitude": 22.5675,
+    "longitude": 88.37,
+    "summary": "Kolkata stands on the Hooghly. Its memorials and working river crossings tell different stories about the city.",
+    "source": "india-kolkata",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "country": "india",
     "slug": "chennai",
     "name": "Chennai",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "latitude": 13.0825,
+    "longitude": 80.275,
+    "summary": "Chennai lies on the Bay of Bengal. Pair a beach walk with a look at the fort around which the English settlement grew.",
+    "source": "india-chennai",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "country": "india",
@@ -117,7 +165,13 @@
     "country": "india",
     "slug": "udaipur",
     "name": "Udaipur",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "latitude": 24.58,
+    "longitude": 73.68,
+    "summary": "Udaipur in Rajasthan grew around lakes and palaces. The edge of Lake Pichola offers a way to read the city's royal history.",
+    "source": "india-udaipur",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "country": "china",
@@ -658,5 +712,17 @@
     "slug": "tauranga",
     "name": "Tauranga",
     "state": "DRAFT"
+  },
+  {
+    "country": "india",
+    "slug": "bengaluru",
+    "name": "Bengaluru",
+    "latitude": 12.97889,
+    "longitude": 77.59167,
+    "summary": "Karnataka's capital, also called Bangalore, combines a technology economy with public gardens and a busy theatre scene.",
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   }
 ]
