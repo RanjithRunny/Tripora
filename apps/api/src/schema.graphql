@@ -93,7 +93,31 @@ type City {
   verificationStatus: VerificationStatus!
   source: Source
 }
+type ReviewedNote {
+  text: String!
+  sourceUrl: String!
+  reviewedAt: String!
+}
+type LocalPrice {
+  amountMinor: Int!
+  currencyCode: String!
+  citySlug: String!
+  sourceUrl: String!
+  reviewedAt: String!
+}
+type CuisineProfile {
+  localName: String
+  origin: String
+  significance: String
+  ingredients: [String!]!
+  dietary: String
+  allergens: ReviewedNote
+  price: LocalPrice
+  verificationStatus: VerificationStatus!
+}
 type Dish {
+  profile: CuisineProfile
+  cities: [City!]!
   id: ID!
   slug: String!
   name: String!

@@ -1,5 +1,5 @@
 import { useQuery } from '@apollo/client/react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { CloudSun, BedDouble, Utensils } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Card } from '@/components/ui/Card';
@@ -176,6 +176,12 @@ export function CityPage() {
               Sample menu for {city.country.name}. Local availability and ranking are unverified.
             </p>
           )}
+          <Link
+            className="inline-block py-3 font-semibold underline"
+            to={'/food/country/' + countrySlug + '/' + citySlug}
+          >
+            View {city.name} menu
+          </Link>
           <Dishes items={city.dishes.map((link) => link.dish)} />
         </Section>
         <Section id="Culture" title="People and culture">

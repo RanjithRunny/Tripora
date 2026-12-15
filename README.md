@@ -74,3 +74,7 @@ Follow the [SQLite setup and validation guide](docs/DATABASE_DESIGN.md) before r
 ## Phase 04 GraphQL
 
 After [database setup](docs/DATABASE_DESIGN.md), run `pnpm codegen` and `pnpm dev`. The [GraphQL guide](docs/API_DESIGN.md) covers endpoints, environment variables, queries and limits.
+
+## Phase 06 cuisine and photography
+
+Run `pnpm db:seed` and `pnpm dev`, then visit [Flavours](http://localhost:5173/food) and [Photography credits](http://localhost:5173/photography). Read the [review and ingestion guide](docs/DATA_SOURCES.md) before adding media.

@@ -132,6 +132,12 @@ export function CountryPage() {
           </ol>
         </Section>
         <Section id="Cuisine" title={'A taste of ' + country.name}>
+          <Link
+            className="inline-block py-3 font-semibold underline"
+            to={'/food/country/' + country.slug}
+          >
+            Explore {country.name} cuisine
+          </Link>
           <Dishes items={result.data?.dishes.slice(0, 6) ?? []} />
         </Section>
         <div className="grid gap-x-12 md:grid-cols-2">

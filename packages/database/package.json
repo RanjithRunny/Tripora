@@ -12,7 +12,8 @@
     "backup": "tsx scripts/backup.ts",
     "lint": "eslint src scripts --max-warnings=0",
     "typecheck": "tsc -b --pretty false",
-    "test": "vitest run"
+    "test": "vitest run",
+    "media:prepare": "tsx scripts/prepareMedia.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
@@ -21,7 +22,8 @@
   "devDependencies": {
     "prisma": "^6.19.3",
     "tsx": "^4.20.5",
-    "vitest": "^3.2.4"
+    "vitest": "^3.2.4",
+    "sharp": "^0.34.5"
   },
   "exports": "./src/index.ts"
 }
