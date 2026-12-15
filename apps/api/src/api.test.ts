@@ -1,0 +1,139 @@
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { PrismaClient } from '@globetales/database';
+import { createApi } from './server';
+import { config } from './config';
+const db = new PrismaClient();
+const settings = config({ NODE_ENV: 'test' });
+const api = createApi(db, settings);
+const send = (query: string, server = api) =>
+  server.fetch('http://localhost/graphql', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: settings.WEB_URL },
+    body: JSON.stringify({ query }),
+  });
+beforeAll(async () => {
+  const source = await db.dataSource.create({
+    data: { slug: 'example', title: 'Fixture', url: 'urn:fixture' },
+  });
+  await db.country.create({
+    data: {
+      name: 'Testland',
+      slug: 'testland',
+      continent: 'Europe',
+      currencyCode: 'EUR',
+      sourceId: source.id,
+      cities: {
+        create: {
+          slug: 'town',
+          name: 'Town',
+          summary: 'Fixture',
+          dishes: {
+            create: {
+              rank: 1,
+              dish: { create: { slug: 'soup', name: 'Soup', description: 'Demo' } },
+            },
+          },
+          climates: { create: { month: 3 } },
+          budgets: {
+            create: {
+              currencyCode: 'EUR',
+              accommodationMinMinor: 1,
+              accommodationMaxMinor: 2,
+              foodMinMinor: 3,
+              foodMaxMinor: 4,
+            },
+          },
+        },
+      },
+    },
+  });
+  await db.country.create({
+    data: { name: 'Alpha', slug: 'alpha', continent: 'Europe', currencyCode: 'EUR' },
+  });
+});
+afterAll(() => db.$disconnect());
+describe('Yoga with migrated SQLite', () => {
+  it('serves health, CORS and a bounded sorted page', async () => {
+    expect((await api.fetch('http://localhost/health')).status).toBe(200);
+    const response = await send('{countries(continent:"Europe",limit:1,offset:1,sort:DESC){slug}}');
+    expect(response.headers.get('access-control-allow-origin')).toBe(settings.WEB_URL);
+    expect(await response.json()).toEqual({ data: { countries: [{ slug: 'alpha' }] } });
+  });
+  it('resolves the catalogue, provenance, city relations, estimates and search', async () => {
+    const result = await (
+      await send(`{
+ country(slug:"testland"){source{title} verificationStatus cities{name}}
+ cities(countrySlug:"testland"){country{name} dishes{rank dish{name}}}
+ city(countrySlug:"testland",citySlug:"town"){summary attractions{name} insights{title} bestVisitMonths{month} images{licenceStatus}}
+ dishes(citySlug:"town"){slug}
+ dish(slug:"soup"){name}
+ search(query:"Tow"){kind countrySlug}
+ cityBudget(countrySlug:"testland",citySlug:"town"){currencyCode}
+ cityClimate(countrySlug:"testland",citySlug:"town"){month}
+ }`)
+    ).json();
+    expect(result).toEqual({
+      data: {
+        country: {
+          source: { title: 'Fixture' },
+          verificationStatus: 'DEMONSTRATION',
+          cities: [{ name: 'Town' }],
+        },
+        cities: [{ country: { name: 'Testland' }, dishes: [{ rank: 1, dish: { name: 'Soup' } }] }],
+        city: {
+          summary: 'Fixture',
+          attractions: [],
+          insights: [],
+          bestVisitMonths: [],
+          images: [],
+        },
+        dishes: [{ slug: 'soup' }],
+        dish: { name: 'Soup' },
+        search: [{ kind: 'CITY', countrySlug: 'testland' }],
+        cityBudget: [{ currencyCode: 'EUR' }],
+        cityClimate: [{ month: 3 }],
+      },
+    });
+  });
+  it('batches cities across countries', async () => {
+    const spy = vi.spyOn(db.city, 'findMany');
+    await send('{countries{name cities{slug}}}');
+    expect(spy).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
+  });
+  it('masks database failures', async () => {
+    const spy = vi.spyOn(db.country, 'findMany').mockImplementationOnce(() => {
+      throw new Error('private database path');
+    });
+    const response = await (await send('{countries{name}}')).text();
+    expect(response).toContain('Unable to load travel data');
+    expect(response).not.toContain('private database path');
+    spy.mockRestore();
+  });
+  it('rejects malformed arguments and invalid configuration', async () => {
+    expect(() => config({ API_URL: 'bad' })).toThrow('API_URL');
+    expect(await (await send('{countries(limit:51){name}}')).text()).toContain('BAD_USER_INPUT');
+  });
+  it('does not allow a different web origin', async () => {
+    const response = await api.fetch('http://localhost/graphql', {
+      method: 'OPTIONS',
+      headers: { Origin: 'https://untrusted.example', 'Access-Control-Request-Method': 'POST' },
+    });
+    expect(response.headers.get('access-control-allow-origin')).not.toBe(
+      'https://untrusted.example',
+    );
+  });
+  it('bounds depth and expanded fragment cost', async () => {
+    for (const query of [
+      '{countries{cities{country{cities{country{cities{country{cities{name}}}}}}}}}',
+      '{countries{' + '...F '.repeat(140) + '}} fragment F on Country {name}',
+    ]) {
+      expect(await (await send(query)).text()).toContain('QUERY_LIMIT');
+    }
+  });
+  it('limits requests per window', async () => {
+    const server = createApi(db, { ...settings, RATE_LIMIT: 1 });
+    await send('{countries{name}}', server);
+    expect((await send('{countries{name}}', server)).status).toBe(429);
+  });
+});

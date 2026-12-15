@@ -8,6 +8,9 @@ The format is based on Keep a Changelog, and this project follows Conventional C
 
 ### Added
 
+- Phase 04 read-only GraphQL Yoga API with validated Prisma queries, batched relations, request limits and health checks.
+- Apollo discovery, search and food pages with typed generated operations, error recovery and integration coverage.
+
 - Phase 03 SQLite schema, Prisma migration and client generation in CI.
 - Transactional demonstration seed, validation, snapshot backups and isolated database tests.
 

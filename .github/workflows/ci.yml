@@ -23,6 +23,8 @@ jobs:
           pnpm --version
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:generate
+      - run: pnpm codegen
+      - run: git diff --exit-code -- apps/web/src/graphql/generated.ts
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
