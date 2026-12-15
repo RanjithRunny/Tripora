@@ -73,3 +73,19 @@ Created `feature/phase-04-graphql-api` from local develop and fast-forwarded the
 ### Limitations
 
 The seed only includes Kyoto and Tokyo, three dishes and no media records. Existing illustrative images have no verified licence claim. Detailed city guides, the budget planner and seasonal features retain mock content. Rate limiting is process-local. Vite warns that the main bundle exceeds 500 kB before compression. No Phase 05 work or deployment was performed.
+
+## Phase 05 - Country and city destination pages
+
+Created `feature/phase-05-destination-pages` from the Phase 03 tip of origin/develop and merged the existing Phase 04 GraphQL prerequisite into the feature branch.
+
+- Added typed country and city guides, review labels, breadcrumbs, metadata, related destinations, section links, accessible lightboxes, skeletons, retry and missing states.
+- Expanded the demonstration seed to 11 countries, 110 cities and 1,100 city-dish links. Run `pnpm db:seed` and `pnpm db:validate` on existing development databases.
+- Documented wireframes, page hierarchy, navigation and data loading. Captured Japan and Kyoto at 390px and 1440px under `docs/screenshots/phase-05/`.
+
+### Validation
+
+Code generation, repeatable seeding, seed validation, lint, type checking and build passed. 21 workspace tests and 18 mobile and desktop Chromium tests passed. The destination tests exercise keyboard controls, focus restoration, section navigation, related cities, missing records, metadata and overflow.
+
+### Limitations
+
+The city selections, country-level sample menus rotated across cities, and editorial examples are unverified. Only Kyoto and Tokyo have sample budgets, visiting months and climate data. Other guides show gaps. Live weather remains a placeholder. Japan uses labelled AI illustrations. Other illustrative images depend on external availability and their licences are unverified. Metadata is client-rendered. Vite reports a bundle size warning. No later phase was implemented.

@@ -6,7 +6,7 @@ flowchart LR
   P01 --> P02[Phase 02 Homepage]
   P02 --> P03[Phase 03 Data Model]
   P03 --> P04[Phase 04 GraphQL API]
-  P04 --> P05[Phase 05 Discovery]
+  P04 --> P05[Phase 05 Country and City Pages]
   P05 --> P06[Phase 06 City Guides]
   P06 --> P07[Phase 07 Weather and Budgets]
   P07 --> P08[Phase 08 Media and Provenance]
@@ -32,6 +32,10 @@ Prisma migrations, SQLite demonstration data and integration tests. See [databas
 ## Phase 04 - GraphQL backend and frontend integration
 
 Implemented the [read-only API](API_DESIGN.md) and typed Apollo discovery pages.
+
+## Phase 05 - Country and city pages
+
+Implemented [destination guides](UI_DESIGN.md) using existing GraphQL queries.
 
 ## Later phases
 
