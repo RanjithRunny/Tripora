@@ -128,3 +128,55 @@ Inspect GraphQL errors even for HTTP 200. Argument validation returns BAD_USER_I
 CountryDetail requests a country with its cities, media, visiting months, cuisine and related catalogue entries. CityDetail retrieves its parent, sibling cities, attractions, ranked dishes, images, monthly climate, visiting recommendations, budgets and insights. The [loading diagram](diagrams/destination-loading.md) shows cache and recovery paths. No schema migration is needed.
 
 Capital, languages, country seasons and culture are local, unreviewed editorial examples for demonstration records. Japan illustrations are generated and labelled. Other sample images use the existing illustrative catalogue with unverified licences. API media needs RIGHTS_CLEARED before display.
+
+## Phase 06 cuisine
+
+Dish.cities resolves recommended destinations from ranked CityDish records in a request-scoped batch. Dish.profile is nullable. Selected demonstration dishes include localName, significance, origin, ingredients and dietary context. Only separately reviewed price and allergen fields can include evidence. The demo has no such evidence. A missing allergen field does not imply absence of allergens.
+
+```graphql
+query CuisineExample {
+  dish(slug: "ramen") {
+    name
+    verificationStatus
+    profile {
+      localName
+      origin
+      significance
+      ingredients
+      dietary
+      allergens {
+        text
+        sourceUrl
+        reviewedAt
+      }
+      price {
+        citySlug
+        currencyCode
+        amountMinor
+        reviewedAt
+        sourceUrl
+      }
+    }
+    cities {
+      name
+      slug
+      country {
+        slug
+      }
+    }
+    images {
+      url
+      thumbnailUrl
+      altText
+      licenceName
+      licenceUrl
+      photographer
+      source {
+        url
+      }
+    }
+  }
+}
+```
+
+The global catalogue loads twelve results with one record of lookahead. Country filters use countrySlug. City menus follow the ordered CityDish relation. Related dishes share the first recommended country. See [city to dish](diagrams/city-dish.md).

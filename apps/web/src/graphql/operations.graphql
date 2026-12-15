@@ -177,13 +177,105 @@ query Lookup($query: String!) {
     verificationStatus
   }
 }
-query Foods {
-  dishes(limit: 50) {
-    ...Food
+
+fragment CuisineCard on Dish {
+  ...Food
+  profile {
+    localName
+    origin
+  }
+}
+query CuisineList($countrySlug: String, $query: String, $offset: Int!) {
+  countries(limit: 50) {
+    id
+    name
+    slug
+  }
+  dishes(countrySlug: $countrySlug, query: $query, limit: 13, offset: $offset) {
+    ...CuisineCard
+  }
+}
+query CountryCuisine($slug: String!) {
+  country(slug: $slug) {
+    id
+    name
+    slug
+    verificationStatus
+    cities {
+      id
+      slug
+      name
+    }
+    images {
+      ...Photo
+    }
+  }
+  dishes(countrySlug: $slug, limit: 50) {
+    ...CuisineCard
+  }
+}
+query CityCuisine($countrySlug: String!, $citySlug: String!) {
+  city(countrySlug: $countrySlug, citySlug: $citySlug) {
+    id
+    slug
+    name
+    verificationStatus
+    country {
+      id
+      name
+      slug
+    }
+    dishes {
+      rank
+      dish {
+        ...CuisineCard
+      }
+    }
   }
 }
 query DishDetail($slug: String!) {
   dish(slug: $slug) {
-    ...Food
+    ...CuisineCard
+    source {
+      id
+      title
+    }
+    cities {
+      id
+      slug
+      name
+      verificationStatus
+      country {
+        id
+        name
+        slug
+      }
+    }
+    profile {
+      significance
+      ingredients
+      dietary
+      verificationStatus
+      allergens {
+        text
+        sourceUrl
+        reviewedAt
+      }
+      price {
+        amountMinor
+        currencyCode
+        citySlug
+        sourceUrl
+        reviewedAt
+      }
+    }
+    images {
+      ...Photo
+    }
+  }
+}
+query RelatedCuisine($countrySlug: String!) {
+  dishes(countrySlug: $countrySlug, limit: 12) {
+    ...CuisineCard
   }
 }

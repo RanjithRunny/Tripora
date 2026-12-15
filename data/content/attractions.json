@@ -1,0 +1,662 @@
+[
+  {
+    "city": "japan/kyoto",
+    "rank": 1,
+    "name": "Fushimi Inari",
+    "state": "DRAFT"
+  },
+  {
+    "city": "japan/tokyo",
+    "rank": 1,
+    "name": "Ueno Park",
+    "state": "DRAFT"
+  },
+  {
+    "city": "japan/osaka",
+    "rank": 1,
+    "name": "Dotonbori",
+    "state": "DRAFT"
+  },
+  {
+    "city": "japan/nara",
+    "rank": 1,
+    "name": "Nara Park",
+    "state": "DRAFT"
+  },
+  {
+    "city": "japan/hiroshima",
+    "rank": 1,
+    "name": "Peace Memorial Park",
+    "state": "DRAFT"
+  },
+  {
+    "city": "japan/sapporo",
+    "rank": 1,
+    "name": "Odori Park",
+    "state": "DRAFT"
+  },
+  {
+    "city": "japan/kanazawa",
+    "rank": 1,
+    "name": "Kenrokuen",
+    "state": "DRAFT"
+  },
+  {
+    "city": "japan/kobe",
+    "rank": 1,
+    "name": "Harborland",
+    "state": "DRAFT"
+  },
+  {
+    "city": "japan/yokohama",
+    "rank": 1,
+    "name": "Minato Mirai",
+    "state": "DRAFT"
+  },
+  {
+    "city": "japan/fukuoka",
+    "rank": 1,
+    "name": "Ohori Park",
+    "state": "DRAFT"
+  },
+  {
+    "city": "india/jaipur",
+    "rank": 1,
+    "name": "Hawa Mahal",
+    "state": "DRAFT"
+  },
+  {
+    "city": "india/varanasi",
+    "rank": 1,
+    "name": "Assi Ghat",
+    "state": "DRAFT"
+  },
+  {
+    "city": "india/delhi",
+    "rank": 1,
+    "name": "Red Fort",
+    "state": "DRAFT"
+  },
+  {
+    "city": "india/mumbai",
+    "rank": 1,
+    "name": "Marine Drive",
+    "state": "DRAFT"
+  },
+  {
+    "city": "india/agra",
+    "rank": 1,
+    "name": "Taj Mahal",
+    "state": "DRAFT"
+  },
+  {
+    "city": "india/kochi",
+    "rank": 1,
+    "name": "Fort Kochi",
+    "state": "DRAFT"
+  },
+  {
+    "city": "india/kolkata",
+    "rank": 1,
+    "name": "Victoria Memorial",
+    "state": "DRAFT"
+  },
+  {
+    "city": "india/chennai",
+    "rank": 1,
+    "name": "Marina Beach",
+    "state": "DRAFT"
+  },
+  {
+    "city": "india/hyderabad",
+    "rank": 1,
+    "name": "Charminar",
+    "state": "DRAFT"
+  },
+  {
+    "city": "india/udaipur",
+    "rank": 1,
+    "name": "Lake Pichola",
+    "state": "DRAFT"
+  },
+  {
+    "city": "china/beijing",
+    "rank": 1,
+    "name": "Summer Palace",
+    "state": "DRAFT"
+  },
+  {
+    "city": "china/shanghai",
+    "rank": 1,
+    "name": "The Bund",
+    "state": "DRAFT"
+  },
+  {
+    "city": "china/chengdu",
+    "rank": 1,
+    "name": "People’s Park",
+    "state": "DRAFT"
+  },
+  {
+    "city": "china/xian",
+    "rank": 1,
+    "name": "City Wall",
+    "state": "DRAFT"
+  },
+  {
+    "city": "china/hangzhou",
+    "rank": 1,
+    "name": "West Lake",
+    "state": "DRAFT"
+  },
+  {
+    "city": "china/suzhou",
+    "rank": 1,
+    "name": "Humble Administrator’s Garden",
+    "state": "DRAFT"
+  },
+  {
+    "city": "china/guangzhou",
+    "rank": 1,
+    "name": "Canton Tower",
+    "state": "DRAFT"
+  },
+  {
+    "city": "china/guilin",
+    "rank": 1,
+    "name": "Elephant Trunk Hill",
+    "state": "DRAFT"
+  },
+  {
+    "city": "china/shenzhen",
+    "rank": 1,
+    "name": "Lianhuashan Park",
+    "state": "DRAFT"
+  },
+  {
+    "city": "china/nanjing",
+    "rank": 1,
+    "name": "Xuanwu Lake",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-kingdom/london",
+    "rank": 1,
+    "name": "Tate Modern",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-kingdom/edinburgh",
+    "rank": 1,
+    "name": "Royal Mile",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-kingdom/bath",
+    "rank": 1,
+    "name": "Roman Baths",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-kingdom/york",
+    "rank": 1,
+    "name": "York Minster",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-kingdom/liverpool",
+    "rank": 1,
+    "name": "Royal Albert Dock",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-kingdom/manchester",
+    "rank": 1,
+    "name": "John Rylands Library",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-kingdom/oxford",
+    "rank": 1,
+    "name": "Radcliffe Camera",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-kingdom/cardiff",
+    "rank": 1,
+    "name": "Cardiff Castle",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-kingdom/belfast",
+    "rank": 1,
+    "name": "Titanic Belfast",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-kingdom/glasgow",
+    "rank": 1,
+    "name": "Kelvingrove",
+    "state": "DRAFT"
+  },
+  {
+    "city": "italy/rome",
+    "rank": 1,
+    "name": "Colosseum",
+    "state": "DRAFT"
+  },
+  {
+    "city": "italy/florence",
+    "rank": 1,
+    "name": "Uffizi",
+    "state": "DRAFT"
+  },
+  {
+    "city": "italy/venice",
+    "rank": 1,
+    "name": "Rialto Bridge",
+    "state": "DRAFT"
+  },
+  {
+    "city": "italy/milan",
+    "rank": 1,
+    "name": "Duomo",
+    "state": "DRAFT"
+  },
+  {
+    "city": "italy/naples",
+    "rank": 1,
+    "name": "Castel Nuovo",
+    "state": "DRAFT"
+  },
+  {
+    "city": "italy/turin",
+    "rank": 1,
+    "name": "Mole Antonelliana",
+    "state": "DRAFT"
+  },
+  {
+    "city": "italy/bologna",
+    "rank": 1,
+    "name": "Piazza Maggiore",
+    "state": "DRAFT"
+  },
+  {
+    "city": "italy/verona",
+    "rank": 1,
+    "name": "Arena",
+    "state": "DRAFT"
+  },
+  {
+    "city": "italy/palermo",
+    "rank": 1,
+    "name": "Teatro Massimo",
+    "state": "DRAFT"
+  },
+  {
+    "city": "italy/genoa",
+    "rank": 1,
+    "name": "Porto Antico",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-states/new-york",
+    "rank": 1,
+    "name": "Central Park",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-states/san-francisco",
+    "rank": 1,
+    "name": "Golden Gate Park",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-states/chicago",
+    "rank": 1,
+    "name": "Millennium Park",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-states/boston",
+    "rank": 1,
+    "name": "Freedom Trail",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-states/seattle",
+    "rank": 1,
+    "name": "Pike Place Market",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-states/new-orleans",
+    "rank": 1,
+    "name": "Jackson Square",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-states/miami",
+    "rank": 1,
+    "name": "South Beach",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-states/los-angeles",
+    "rank": 1,
+    "name": "Griffith Observatory",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-states/washington",
+    "rank": 1,
+    "name": "National Mall",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-states/philadelphia",
+    "rank": 1,
+    "name": "Liberty Bell",
+    "state": "DRAFT"
+  },
+  {
+    "city": "switzerland/zurich",
+    "rank": 1,
+    "name": "Lake Zurich",
+    "state": "DRAFT"
+  },
+  {
+    "city": "switzerland/lucerne",
+    "rank": 1,
+    "name": "Chapel Bridge",
+    "state": "DRAFT"
+  },
+  {
+    "city": "switzerland/bern",
+    "rank": 1,
+    "name": "Zytglogge",
+    "state": "DRAFT"
+  },
+  {
+    "city": "switzerland/geneva",
+    "rank": 1,
+    "name": "Jet d’Eau",
+    "state": "DRAFT"
+  },
+  {
+    "city": "switzerland/basel",
+    "rank": 1,
+    "name": "Kunstmuseum",
+    "state": "DRAFT"
+  },
+  {
+    "city": "switzerland/lausanne",
+    "rank": 1,
+    "name": "Olympic Museum",
+    "state": "DRAFT"
+  },
+  {
+    "city": "switzerland/lugano",
+    "rank": 1,
+    "name": "Parco Ciani",
+    "state": "DRAFT"
+  },
+  {
+    "city": "switzerland/interlaken",
+    "rank": 1,
+    "name": "Hohematte",
+    "state": "DRAFT"
+  },
+  {
+    "city": "switzerland/montreux",
+    "rank": 1,
+    "name": "Lakeside promenade",
+    "state": "DRAFT"
+  },
+  {
+    "city": "switzerland/st-gallen",
+    "rank": 1,
+    "name": "Abbey Library",
+    "state": "DRAFT"
+  },
+  {
+    "city": "malaysia/kuala-lumpur",
+    "rank": 1,
+    "name": "Petronas Towers",
+    "state": "DRAFT"
+  },
+  {
+    "city": "malaysia/george-town",
+    "rank": 1,
+    "name": "Armenian Street",
+    "state": "DRAFT"
+  },
+  {
+    "city": "malaysia/melaka",
+    "rank": 1,
+    "name": "Jonker Street",
+    "state": "DRAFT"
+  },
+  {
+    "city": "malaysia/ipoh",
+    "rank": 1,
+    "name": "Concubine Lane",
+    "state": "DRAFT"
+  },
+  {
+    "city": "malaysia/kuching",
+    "rank": 1,
+    "name": "Waterfront",
+    "state": "DRAFT"
+  },
+  {
+    "city": "malaysia/kota-kinabalu",
+    "rank": 1,
+    "name": "Signal Hill",
+    "state": "DRAFT"
+  },
+  {
+    "city": "malaysia/johor-bahru",
+    "rank": 1,
+    "name": "Sultan Abu Bakar Mosque",
+    "state": "DRAFT"
+  },
+  {
+    "city": "malaysia/shah-alam",
+    "rank": 1,
+    "name": "Blue Mosque",
+    "state": "DRAFT"
+  },
+  {
+    "city": "malaysia/miri",
+    "rank": 1,
+    "name": "Canada Hill",
+    "state": "DRAFT"
+  },
+  {
+    "city": "malaysia/kuala-terengganu",
+    "rank": 1,
+    "name": "Crystal Mosque",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-arab-emirates/dubai",
+    "rank": 1,
+    "name": "Dubai Creek",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-arab-emirates/abu-dhabi",
+    "rank": 1,
+    "name": "Louvre Abu Dhabi",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-arab-emirates/sharjah",
+    "rank": 1,
+    "name": "Heart of Sharjah",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-arab-emirates/ajman",
+    "rank": 1,
+    "name": "Ajman Museum",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-arab-emirates/al-ain",
+    "rank": 1,
+    "name": "Al Ain Oasis",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-arab-emirates/fujairah",
+    "rank": 1,
+    "name": "Fujairah Fort",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-arab-emirates/ras-al-khaimah",
+    "rank": 1,
+    "name": "Dhayah Fort",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-arab-emirates/khor-fakkan",
+    "rank": 1,
+    "name": "Amphitheatre",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-arab-emirates/umm-al-quwain",
+    "rank": 1,
+    "name": "Old Town",
+    "state": "DRAFT"
+  },
+  {
+    "city": "united-arab-emirates/kalba",
+    "rank": 1,
+    "name": "Mangroves",
+    "state": "DRAFT"
+  },
+  {
+    "city": "australia/sydney",
+    "rank": 1,
+    "name": "Opera House",
+    "state": "DRAFT"
+  },
+  {
+    "city": "australia/melbourne",
+    "rank": 1,
+    "name": "Queen Victoria Market",
+    "state": "DRAFT"
+  },
+  {
+    "city": "australia/brisbane",
+    "rank": 1,
+    "name": "South Bank",
+    "state": "DRAFT"
+  },
+  {
+    "city": "australia/perth",
+    "rank": 1,
+    "name": "Kings Park",
+    "state": "DRAFT"
+  },
+  {
+    "city": "australia/adelaide",
+    "rank": 1,
+    "name": "Central Market",
+    "state": "DRAFT"
+  },
+  {
+    "city": "australia/hobart",
+    "rank": 1,
+    "name": "Salamanca Place",
+    "state": "DRAFT"
+  },
+  {
+    "city": "australia/darwin",
+    "rank": 1,
+    "name": "Mindil Beach",
+    "state": "DRAFT"
+  },
+  {
+    "city": "australia/canberra",
+    "rank": 1,
+    "name": "National Gallery",
+    "state": "DRAFT"
+  },
+  {
+    "city": "australia/cairns",
+    "rank": 1,
+    "name": "Esplanade",
+    "state": "DRAFT"
+  },
+  {
+    "city": "australia/gold-coast",
+    "rank": 1,
+    "name": "Burleigh Heads",
+    "state": "DRAFT"
+  },
+  {
+    "city": "new-zealand/auckland",
+    "rank": 1,
+    "name": "Sky Tower",
+    "state": "DRAFT"
+  },
+  {
+    "city": "new-zealand/queenstown",
+    "rank": 1,
+    "name": "Lake Wakatipu",
+    "state": "DRAFT"
+  },
+  {
+    "city": "new-zealand/wellington",
+    "rank": 1,
+    "name": "Te Papa",
+    "state": "DRAFT"
+  },
+  {
+    "city": "new-zealand/christchurch",
+    "rank": 1,
+    "name": "Botanic Gardens",
+    "state": "DRAFT"
+  },
+  {
+    "city": "new-zealand/rotorua",
+    "rank": 1,
+    "name": "Government Gardens",
+    "state": "DRAFT"
+  },
+  {
+    "city": "new-zealand/dunedin",
+    "rank": 1,
+    "name": "Railway Station",
+    "state": "DRAFT"
+  },
+  {
+    "city": "new-zealand/napier",
+    "rank": 1,
+    "name": "Marine Parade",
+    "state": "DRAFT"
+  },
+  {
+    "city": "new-zealand/hamilton",
+    "rank": 1,
+    "name": "Hamilton Gardens",
+    "state": "DRAFT"
+  },
+  {
+    "city": "new-zealand/nelson",
+    "rank": 1,
+    "name": "Queens Gardens",
+    "state": "DRAFT"
+  },
+  {
+    "city": "new-zealand/tauranga",
+    "rank": 1,
+    "name": "Mount Maunganui",
+    "state": "DRAFT"
+  }
+]

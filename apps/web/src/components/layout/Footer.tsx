@@ -17,6 +17,9 @@ export function Footer() {
           <a className="hover:text-accent" href="#countries">
             Countries
           </a>
+          <a className="hover:text-accent" href="/photography">
+            Photography credits
+          </a>
           <a className="hover:text-accent" href="#stories">
             Stories
           </a>
