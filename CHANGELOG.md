@@ -8,6 +8,11 @@ The format is based on Keep a Changelog, and this project follows Conventional C
 
 ### Added
 
+- Phase 07A adds validated tourism snapshots, editorial review states, transactional SQLite imports, coverage reports and CI checks for stale reports.
+
+- Phase 06 cuisine discovery with country pages, ranked city menus, typed dish profiles, related dishes and recommended destinations.
+- Nine reviewed Wikimedia Commons CC0 photographs, responsive WebP variants, source and licence credits, ingestion checks and media tests.
+
 - Phase 05 country and city guides with typed GraphQL, accessible section links, lightboxes, metadata, missing states and mobile and desktop coverage.
 - Expanded demonstration fixtures to 110 cities and 1,100 menu links. Run `pnpm db:seed` to populate an existing development database.
 

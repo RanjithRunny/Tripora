@@ -1,3 +1,4 @@
+import { MediaCredit } from '@/components/cuisine/MediaCredit';
 import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, MapPin } from 'lucide-react';
@@ -117,7 +118,9 @@ export function Hero({
               {name}
             </h1>
             <p className="max-w-2xl text-lg leading-relaxed text-white/95">{summary}</p>
-            <p className="mt-5 text-xs text-white/85 sm:text-right">{credit}</p>
+            <p className="mt-5 text-xs text-white/85 sm:text-right">
+              <MediaCredit src={image} fallback={credit} />
+            </p>
           </div>
         </Container>
       </header>

@@ -1,3 +1,4 @@
+import { seedMedia } from './media';
 import { seedDestinations } from './destinationSamples';
 import { z } from 'zod';
 import { PrismaClient, VerificationStatus } from '@prisma/client';
@@ -94,6 +95,7 @@ async function main(prisma: import('@prisma/client').Prisma.TransactionClient) {
   });
 
   await seedDestinations(prisma, source.id);
+  await seedMedia(prisma);
   for (const city of [kyoto, tokyo]) {
     if (city.verificationStatus !== 'DEMONSTRATION' || city.sourceId !== source.id) continue;
     await prisma.dailyBudget.upsert({

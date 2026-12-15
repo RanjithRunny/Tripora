@@ -1,0 +1,83 @@
+[
+  {
+    "slug": "ramen",
+    "source": "commons-ramen",
+    "targets": ["dish:ramen"],
+    "rank": 1,
+    "state": "VERIFIED",
+    "reviewer": "Codex",
+    "reviewed": "2026-12-15"
+  },
+  {
+    "slug": "kinkaku",
+    "source": "commons-kinkaku",
+    "targets": ["country:japan", "city:japan/kyoto"],
+    "rank": 1,
+    "state": "VERIFIED",
+    "reviewer": "Codex",
+    "reviewed": "2026-12-15"
+  },
+  {
+    "slug": "masala-dosa",
+    "source": "commons-masala-dosa",
+    "targets": ["dish:masala-dosa"],
+    "rank": 1,
+    "state": "VERIFIED",
+    "reviewer": "Codex",
+    "reviewed": "2026-12-15"
+  },
+  {
+    "slug": "carbonara",
+    "source": "commons-carbonara",
+    "targets": ["dish:carbonara"],
+    "rank": 1,
+    "state": "VERIFIED",
+    "reviewer": "Codex",
+    "reviewed": "2026-12-15"
+  },
+  {
+    "slug": "tea",
+    "source": "commons-tea",
+    "targets": ["country:japan", "city:japan/kyoto"],
+    "rank": 2,
+    "state": "VERIFIED",
+    "reviewer": "Codex",
+    "reviewed": "2026-12-15"
+  },
+  {
+    "slug": "noodles",
+    "source": "commons-noodles",
+    "targets": ["country:china"],
+    "rank": 1,
+    "state": "VERIFIED",
+    "reviewer": "Codex",
+    "reviewed": "2026-12-15"
+  },
+  {
+    "slug": "pizza-margherita",
+    "source": "commons-pizza-margherita",
+    "targets": ["dish:pizza-margherita"],
+    "rank": 1,
+    "state": "VERIFIED",
+    "reviewer": "Codex",
+    "reviewed": "2026-12-15"
+  },
+  {
+    "slug": "sushi",
+    "source": "commons-sushi",
+    "targets": ["dish:sushi"],
+    "rank": 1,
+    "state": "VERIFIED",
+    "reviewer": "Codex",
+    "reviewed": "2026-12-15"
+  },
+  {
+    "slug": "soba",
+    "source": "commons-soba",
+    "targets": ["dish:soba"],
+    "rank": 1,
+    "state": "VERIFIED",
+    "reviewer": "Codex",
+    "reviewed": "2026-12-15"
+  }
+]

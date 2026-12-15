@@ -16,6 +16,16 @@ flowchart LR
   Gallery -->|Enter| Viewer[Modal photo viewer]
   Viewer -->|Arrow keys| Viewer
   Viewer -->|Escape restores focus| Gallery
+  Home --> Cuisine[Global cuisine]
+  Cuisine --> CountryCuisine[Country cuisine]
+  Country --> CountryCuisine
+  CountryCuisine --> Menu[Top ten city menu]
+  City --> Menu
+  Menu --> Dish
+  Dish --> City
+  Dish --> Related[Related dishes]
+  Cuisine --> Gallery
+  Credits[Photo credits] --> Gallery
   City --> Dish
   Country --> Dish
   Missing[Missing guide] --> Catalogue

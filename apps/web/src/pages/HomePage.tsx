@@ -1,7 +1,7 @@
 import { useQuery } from '@apollo/client/react';
 import { HomeDocument } from '@/graphql/generated';
 import { QueryFeedback } from '@/graphql/feedback';
-import { cover } from '@/graphql/images';
+import { cover, collection } from '@/graphql/images';
 import { useMemo, useState } from 'react';
 import { ArrowRight, CalendarDays, Compass, Landmark } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -37,8 +37,8 @@ export function HomePage() {
     <>
       <section className="relative isolate min-h-[620px] overflow-hidden text-white sm:min-h-[680px]">
         <ResponsiveImage
-          src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=88"
-          alt="A cinematic mountain and lake landscape"
+          src={collection.find((p) => p.id === 'kinkaku')?.src ?? '/placeholders/destination.svg'}
+          alt="Golden pavilion reflected in a pond in Kyoto"
           fetchPriority="high"
           sizes="100vw"
           className="absolute inset-0 -z-20 size-full object-cover"
@@ -175,8 +175,8 @@ export function HomePage() {
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div className="overflow-hidden rounded-[var(--radius-lg)]">
               <ResponsiveImage
-                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85"
-                alt="Travellers sharing a moment outdoors"
+                src={collection.find((p) => p.id === 'noodles')?.src ?? '/placeholders/culture.svg'}
+                alt="Two cooks preparing noodles"
                 loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="aspect-[4/3] w-full object-cover"
@@ -211,12 +211,13 @@ export function HomePage() {
           </SectionHeading>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {dishes.map((dish) => (
-              <DishCard
-                key={dish.slug}
-                name={dish.name}
-                description={dish.description}
-                image={cover(dish, 'dish')}
-              />
+              <a key={dish.slug} href={'/food/' + dish.slug}>
+                <DishCard
+                  name={dish.name}
+                  description={dish.description}
+                  image={cover(dish, 'dish')}
+                />
+              </a>
             ))}
           </div>
           <Button className="mt-8" variant="outline" onClick={() => navigate('/food')}>

@@ -23,7 +23,10 @@
     "db:studio": "pnpm --filter @globetales/database studio",
     "db:backup": "pnpm --filter @globetales/database backup",
     "db:test": "pnpm --filter @globetales/database test",
-    "codegen": "pnpm --filter @globetales/web codegen"
+    "codegen": "pnpm --filter @globetales/web codegen",
+    "content:validate": "pnpm --filter @globetales/database content:validate",
+    "content:import": "pnpm --filter @globetales/database content:import",
+    "content:coverage": "pnpm --filter @globetales/database content:coverage"
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",
