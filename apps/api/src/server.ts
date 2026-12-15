@@ -1,3 +1,4 @@
+import { exchangeProvider } from './exchange';
 import { GraphQLError } from 'graphql';
 import { readFileSync } from 'node:fs';
 import type { IncomingMessage } from 'node:http';
@@ -15,12 +16,13 @@ const schema = createSchema({
   resolvers,
 });
 export function createApi(db: PrismaClient, settings: Config) {
+  const rates = exchangeProvider(settings);
   const clients = new Map<string, number>();
   let reset = Date.now() + 60000;
   const starts = new WeakMap<Request, number>();
   return createYoga<{ req?: IncomingMessage }>({
     schema,
-    context: () => context(db),
+    context: () => context(db, rates),
     graphqlEndpoint: settings.GRAPHQL_PATH,
     healthCheckEndpoint: '/health',
     graphiql: settings.NODE_ENV !== 'production',

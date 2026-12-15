@@ -18,7 +18,20 @@ enum SearchKind {
   DISH
 }
 
+type ExchangeRate {
+  quote: String!
+  rate: Float!
+  date: String!
+}
+type ExchangeSnapshot {
+  provider: String!
+  fetchedAt: String!
+  stale: Boolean!
+  rates: [ExchangeRate!]!
+}
 type Query {
+  exchangeRates: ExchangeSnapshot
+  budgetCities: [City!]!
   countries(
     continent: String
     query: String
@@ -155,6 +168,9 @@ type DailyBudget {
   accommodationMaxMinor: Int!
   foodMinMinor: Int!
   foodMaxMinor: Int!
+  methodology: String
+  verifiedAt: String
+  validUntil: String
   effectiveFrom: String
   verificationStatus: VerificationStatus!
   source: Source

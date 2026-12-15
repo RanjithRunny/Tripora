@@ -63,49 +63,81 @@
     "city": "india/jaipur",
     "rank": 1,
     "name": "Hawa Mahal",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "Study the patterned rows of small openings in the palace facade.",
+    "source": "india-jaipur",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "city": "india/varanasi",
     "rank": 1,
     "name": "Assi Ghat",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "Start a riverside walk at this southern ghat.",
+    "source": "india-varanasi",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "city": "india/delhi",
     "rank": 1,
     "name": "Red Fort",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "A Mughal stronghold with a long red sandstone perimeter.",
+    "source": "india-delhi",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "city": "india/mumbai",
     "rank": 1,
     "name": "Marine Drive",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "Walk the curving seafront for a wide view across the bay.",
+    "source": "india-mumbai",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "city": "india/agra",
     "rank": 1,
     "name": "Taj Mahal",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "The marble tomb stands at the end of a formal garden.",
+    "source": "india-agra",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "city": "india/kochi",
     "rank": 1,
     "name": "Fort Kochi",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "Explore the coastal neighbourhood on foot, starting by the beach.",
+    "source": "india-kochi",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "city": "india/kolkata",
     "rank": 1,
     "name": "Victoria Memorial",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "See the domed memorial and its surrounding gardens.",
+    "source": "india-kolkata",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "city": "india/chennai",
     "rank": 1,
     "name": "Marina Beach",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "Follow the broad sandy shoreline along the city.",
+    "source": "india-chennai",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "city": "india/hyderabad",
@@ -117,7 +149,11 @@
     "city": "india/udaipur",
     "rank": 1,
     "name": "Lake Pichola",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "description": "Look back towards the palace from the lakeshore.",
+    "source": "india-udaipur",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "city": "china/beijing",
@@ -658,5 +694,115 @@
     "rank": 1,
     "name": "Mount Maunganui",
     "state": "DRAFT"
+  },
+  {
+    "city": "india/delhi",
+    "name": "Qutb Minar",
+    "rank": 2,
+    "description": "Look up the tapering tower at the centre of the Qutb complex.",
+    "source": "india-delhi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "name": "Gateway of India",
+    "rank": 2,
+    "description": "See the ceremonial arch beside the harbour.",
+    "source": "india-mumbai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "name": "Amer Fort",
+    "rank": 2,
+    "description": "Explore the courtyards of this fortified palace at Amber.",
+    "source": "india-jaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "name": "Agra Fort",
+    "rank": 2,
+    "description": "Walk between defensive walls and palace spaces in this Mughal complex.",
+    "source": "india-agra",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "name": "Dashashwamedh Ghat",
+    "rank": 2,
+    "description": "Visit the river steps associated with evening aarti.",
+    "source": "india-varanasi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "name": "City Palace",
+    "rank": 2,
+    "description": "Explore the palace complex overlooking Lake Pichola.",
+    "source": "india-udaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "name": "Lalbagh Botanical Garden",
+    "rank": 1,
+    "description": "Explore the botanical garden and look for its glasshouse.",
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "name": "Cubbon Park",
+    "rank": 2,
+    "description": "Take a shaded walk through this central green space.",
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "name": "Hill Palace Museum",
+    "rank": 2,
+    "description": "Visit the museum for a different perspective on the region's history.",
+    "source": "india-kochi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "name": "Fort St. George",
+    "rank": 2,
+    "description": "Look for traces of the early English settlement at this fort.",
+    "source": "india-chennai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "name": "Howrah Bridge",
+    "rank": 2,
+    "description": "View the steel crossing from the riverbank.",
+    "source": "india-kolkata",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   }
 ]

@@ -94,14 +94,18 @@ async function publish(tx: Prisma.TransactionClient, data: Content, keys: Set<st
     });
   }
   for (const r of data.budgets.filter((r) => live('budgets', r))) {
+    const occupancy = r.lodgingBasis === 'ROOM' ? 1 : 2;
     await tx.dailyBudget.create({
       data: {
         id: 'budget:' + identity(r),
         cityId: 'city:' + r.city,
         currencyCode: r.currencyCode,
         effectiveFrom: new Date(r.effectiveFrom),
-        accommodationMinMinor: r.accommodationMinMinor,
-        accommodationMaxMinor: r.accommodationMaxMinor,
+        methodology: r.methodology,
+        verifiedAt: new Date(r.reviewed!),
+        validUntil: new Date(r.validUntil),
+        accommodationMinMinor: r.accommodationMinMinor * occupancy,
+        accommodationMaxMinor: r.accommodationMaxMinor * occupancy,
         foodMinMinor: r.foodMinMinor,
         foodMaxMinor: r.foodMaxMinor,
         ...provenance(r),

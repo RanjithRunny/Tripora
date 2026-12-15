@@ -246,3 +246,7 @@ The [page hierarchy](diagrams/frontend-components.md), [navigation flow](diagram
 The global `/food` catalogue combines a featured dish, country links, a keyboard-accessible gallery, search and pagination. Country guides at `/food/country/:countrySlug` link to the city menus at `/food/country/:countrySlug/:citySlug`. Numbered food cards preserve menu order. Each dish links to `/food/:dishSlug` with an origin and culture panel, dietary information, recommended destinations and related dishes.
 
 Food cards use one to four columns. Mobile hero panels stack and content wraps. The shared native lightbox supports arrow keys, Escape and focus restoration. Credits are linked in the viewer and the `/photography` index. Approved assets use responsive WebP variants. See [image delivery](diagrams/image-delivery.md).
+
+## Travel budget planner
+
+City cards link to /budget-planner?city=country-slug/city-slug. On mobile the destination, style, party sizes, currencies and editable rates precede a live total and comparison cards. Larger screens keep the summary alongside inputs. Text totals accompany the two-colour breakdown. A manual trip remains available offline. Comparison ranges span only the displayed city presets for each country and exclude custom edits. [Calculation and fallback rules](diagrams/budget-planner.md).

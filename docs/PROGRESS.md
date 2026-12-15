@@ -115,3 +115,19 @@ The initial snapshot has 341 drafts without sources and 18 verified entries cove
 Validation, lint, type checking, 54 workspace tests (including 17 new content tests) and 22 browser tests passed. Repeat import left all 359 entries unchanged. Report hashes matched on regeneration. Prisma detected no migration drift. The production build passed with the existing Vite bundle size warning.
 
 The editorial database is separate from the demo. Fact checking and release approval remain manual. Published revisions and removals require a reviewed migration.
+
+## Phase 07B - India
+
+The [India selection](INDIA_RESEARCH.md) has ten reviewed city profiles, twenty attractions, fifty insights, ten daily estimates, 120 monthly temperature pairs and 100 recommendations using 88 dishes. Nine dish records were reused. This phase adds or updates 430 verified entries and 29 draft photograph sources. No records were published. The original Hyderabad and Charminar drafts remain outside the selection.
+
+The snapshot contains 448 verified entries and 342 drafts. Reviewed imagery is outstanding for all ten cities and the country. Strict completion remains 0/11 countries and 0/110 cities with 100/1,100 recommendations. The first import inserted 431 and updated 28. The second left all 790 unchanged.
+
+Content validation, lint, type checking, 65 workspace tests (11 India checks) and production build passed. Vite still warns about the main bundle size.
+
+## Phase 08 - Travel budget and currency calculator
+
+Replaced the placeholder with an interactive planner for accommodation and meals. Added group and individual ranges, city and country comparisons, currency conversion, source and review dates, expiry and budget methodology. [Planner diagrams](diagrams/budget-planner.md) document calculations, caching and recovery.
+
+Demo comparisons use Kyoto, Tokyo, Edinburgh and London. The editorial import updated the ten Indian budget entries without publishing them. Travel styles are illustrative multipliers. A network-enabled GraphQL smoke test returned 13 quotes and reused the cache. A restricted API process falls back to local amounts.
+
+Formatting, lint, type checking, 87 workspace tests, 26 Chromium checks, content and database validation, schema drift checks and the production build passed. Vite reports a 588 kB main bundle.

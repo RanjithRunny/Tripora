@@ -9,7 +9,7 @@ flowchart LR
   P04 --> P05[Phase 05 Country and City Pages]
   P05 --> P06[Phase 06 Cuisine, Culture and Photography]
   P06 --> P07A[Phase 07A Tourism Content Infrastructure]
-  P07A --> P07[Phase 07 Weather and Budgets]
-  P07 --> P08[Phase 08 Media and Provenance]
+  P07A --> P07B[Phase 07B India]
+  P07B --> P08[Phase 08 Travel Budget and Currency Calculator]
   P08 --> P09[Phase 09 Testing and Release]
 ```

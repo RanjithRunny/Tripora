@@ -43,3 +43,11 @@ Record publisher, URL, access date, review date, reviewer, licence, archive refe
 ## Editorial research
 
 Follow the [research and publication workflow](CONTENT_WORKFLOW.md). Record evidence per claim, check usage rights before acquiring media and keep unsupported material in draft. The nine existing Commons sources document image rights and attribution only.
+
+## India
+
+The [India research notes](INDIA_RESEARCH.md) list ten city references, the climate stations, daily estimate assumptions and local food evidence. The separate photography research queue contains metadata only. Its draft sources do not grant permission to serve images.
+
+## Travel budget scenarios
+
+The [India estimates](INDIA_RESEARCH.md) remain staged. UK and Japan seeds are unverified examples. The default [Frankfurter v2 reference rates](https://frankfurter.dev/) are indicative. Actual card spreads, fees and booking prices can differ. The planner shows the provider hostname, retrieval time and relevant quote dates. Only the server requests the configured quote list. No trip details are sent to the provider.

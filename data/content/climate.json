@@ -1,1 +1,1202 @@
-[]
+[
+  {
+    "city": "india/delhi",
+    "month": 1,
+    "averageLowCelsiusTenths": 75,
+    "averageHighCelsiusTenths": 201,
+    "source": "india-delhi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "month": 2,
+    "averageLowCelsiusTenths": 106,
+    "averageHighCelsiusTenths": 242,
+    "source": "india-delhi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "month": 3,
+    "averageLowCelsiusTenths": 156,
+    "averageHighCelsiusTenths": 299,
+    "source": "india-delhi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "month": 4,
+    "averageLowCelsiusTenths": 213,
+    "averageHighCelsiusTenths": 365,
+    "source": "india-delhi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "month": 5,
+    "averageLowCelsiusTenths": 258,
+    "averageHighCelsiusTenths": 399,
+    "source": "india-delhi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "month": 6,
+    "averageLowCelsiusTenths": 277,
+    "averageHighCelsiusTenths": 390,
+    "source": "india-delhi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "month": 7,
+    "averageLowCelsiusTenths": 275,
+    "averageHighCelsiusTenths": 356,
+    "source": "india-delhi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "month": 8,
+    "averageLowCelsiusTenths": 267,
+    "averageHighCelsiusTenths": 342,
+    "source": "india-delhi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "month": 9,
+    "averageLowCelsiusTenths": 250,
+    "averageHighCelsiusTenths": 341,
+    "source": "india-delhi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "month": 10,
+    "averageLowCelsiusTenths": 195,
+    "averageHighCelsiusTenths": 330,
+    "source": "india-delhi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "month": 11,
+    "averageLowCelsiusTenths": 130,
+    "averageHighCelsiusTenths": 284,
+    "source": "india-delhi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/delhi",
+    "month": 12,
+    "averageLowCelsiusTenths": 84,
+    "averageHighCelsiusTenths": 228,
+    "source": "india-delhi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "month": 1,
+    "averageLowCelsiusTenths": 194,
+    "averageHighCelsiusTenths": 302,
+    "source": "india-mumbai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "month": 2,
+    "averageLowCelsiusTenths": 204,
+    "averageHighCelsiusTenths": 303,
+    "source": "india-mumbai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "month": 3,
+    "averageLowCelsiusTenths": 230,
+    "averageHighCelsiusTenths": 317,
+    "source": "india-mumbai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "month": 4,
+    "averageLowCelsiusTenths": 253,
+    "averageHighCelsiusTenths": 329,
+    "source": "india-mumbai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "month": 5,
+    "averageLowCelsiusTenths": 273,
+    "averageHighCelsiusTenths": 340,
+    "source": "india-mumbai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "month": 6,
+    "averageLowCelsiusTenths": 266,
+    "averageHighCelsiusTenths": 322,
+    "source": "india-mumbai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "month": 7,
+    "averageLowCelsiusTenths": 255,
+    "averageHighCelsiusTenths": 299,
+    "source": "india-mumbai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "month": 8,
+    "averageLowCelsiusTenths": 252,
+    "averageHighCelsiusTenths": 299,
+    "source": "india-mumbai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "month": 9,
+    "averageLowCelsiusTenths": 251,
+    "averageHighCelsiusTenths": 306,
+    "source": "india-mumbai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "month": 10,
+    "averageLowCelsiusTenths": 251,
+    "averageHighCelsiusTenths": 331,
+    "source": "india-mumbai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "month": 11,
+    "averageLowCelsiusTenths": 236,
+    "averageHighCelsiusTenths": 338,
+    "source": "india-mumbai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/mumbai",
+    "month": 12,
+    "averageLowCelsiusTenths": 212,
+    "averageHighCelsiusTenths": 322,
+    "source": "india-mumbai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "month": 1,
+    "averageLowCelsiusTenths": 84,
+    "averageHighCelsiusTenths": 225,
+    "source": "india-jaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "month": 2,
+    "averageLowCelsiusTenths": 120,
+    "averageHighCelsiusTenths": 261,
+    "source": "india-jaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "month": 3,
+    "averageLowCelsiusTenths": 174,
+    "averageHighCelsiusTenths": 320,
+    "source": "india-jaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "month": 4,
+    "averageLowCelsiusTenths": 228,
+    "averageHighCelsiusTenths": 376,
+    "source": "india-jaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "month": 5,
+    "averageLowCelsiusTenths": 271,
+    "averageHighCelsiusTenths": 411,
+    "source": "india-jaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "month": 6,
+    "averageLowCelsiusTenths": 279,
+    "averageHighCelsiusTenths": 397,
+    "source": "india-jaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "month": 7,
+    "averageLowCelsiusTenths": 262,
+    "averageHighCelsiusTenths": 348,
+    "source": "india-jaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "month": 8,
+    "averageLowCelsiusTenths": 249,
+    "averageHighCelsiusTenths": 327,
+    "source": "india-jaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "month": 9,
+    "averageLowCelsiusTenths": 240,
+    "averageHighCelsiusTenths": 342,
+    "source": "india-jaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "month": 10,
+    "averageLowCelsiusTenths": 201,
+    "averageHighCelsiusTenths": 341,
+    "source": "india-jaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "month": 11,
+    "averageLowCelsiusTenths": 144,
+    "averageHighCelsiusTenths": 296,
+    "source": "india-jaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/jaipur",
+    "month": 12,
+    "averageLowCelsiusTenths": 99,
+    "averageHighCelsiusTenths": 251,
+    "source": "india-jaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "month": 1,
+    "averageLowCelsiusTenths": 74,
+    "averageHighCelsiusTenths": 222,
+    "source": "india-agra",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "month": 2,
+    "averageLowCelsiusTenths": 104,
+    "averageHighCelsiusTenths": 262,
+    "source": "india-agra",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "month": 3,
+    "averageLowCelsiusTenths": 142,
+    "averageHighCelsiusTenths": 321,
+    "source": "india-agra",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "month": 4,
+    "averageLowCelsiusTenths": 200,
+    "averageHighCelsiusTenths": 384,
+    "source": "india-agra",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "month": 5,
+    "averageLowCelsiusTenths": 244,
+    "averageHighCelsiusTenths": 419,
+    "source": "india-agra",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "month": 6,
+    "averageLowCelsiusTenths": 255,
+    "averageHighCelsiusTenths": 411,
+    "source": "india-agra",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "month": 7,
+    "averageLowCelsiusTenths": 247,
+    "averageHighCelsiusTenths": 360,
+    "source": "india-agra",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "month": 8,
+    "averageLowCelsiusTenths": 239,
+    "averageHighCelsiusTenths": 331,
+    "source": "india-agra",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "month": 9,
+    "averageLowCelsiusTenths": 235,
+    "averageHighCelsiusTenths": 342,
+    "source": "india-agra",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "month": 10,
+    "averageLowCelsiusTenths": 187,
+    "averageHighCelsiusTenths": 347,
+    "source": "india-agra",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "month": 11,
+    "averageLowCelsiusTenths": 132,
+    "averageHighCelsiusTenths": 292,
+    "source": "india-agra",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/agra",
+    "month": 12,
+    "averageLowCelsiusTenths": 81,
+    "averageHighCelsiusTenths": 237,
+    "source": "india-agra",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "month": 1,
+    "averageLowCelsiusTenths": 90,
+    "averageHighCelsiusTenths": 219,
+    "source": "india-varanasi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "month": 2,
+    "averageLowCelsiusTenths": 124,
+    "averageHighCelsiusTenths": 267,
+    "source": "india-varanasi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "month": 3,
+    "averageLowCelsiusTenths": 167,
+    "averageHighCelsiusTenths": 328,
+    "source": "india-varanasi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "month": 4,
+    "averageLowCelsiusTenths": 221,
+    "averageHighCelsiusTenths": 389,
+    "source": "india-varanasi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "month": 5,
+    "averageLowCelsiusTenths": 259,
+    "averageHighCelsiusTenths": 404,
+    "source": "india-varanasi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "month": 6,
+    "averageLowCelsiusTenths": 278,
+    "averageHighCelsiusTenths": 385,
+    "source": "india-varanasi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "month": 7,
+    "averageLowCelsiusTenths": 266,
+    "averageHighCelsiusTenths": 338,
+    "source": "india-varanasi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "month": 8,
+    "averageLowCelsiusTenths": 262,
+    "averageHighCelsiusTenths": 331,
+    "source": "india-varanasi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "month": 9,
+    "averageLowCelsiusTenths": 253,
+    "averageHighCelsiusTenths": 331,
+    "source": "india-varanasi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "month": 10,
+    "averageLowCelsiusTenths": 209,
+    "averageHighCelsiusTenths": 325,
+    "source": "india-varanasi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "month": 11,
+    "averageLowCelsiusTenths": 145,
+    "averageHighCelsiusTenths": 292,
+    "source": "india-varanasi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/varanasi",
+    "month": 12,
+    "averageLowCelsiusTenths": 101,
+    "averageHighCelsiusTenths": 241,
+    "source": "india-varanasi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "month": 1,
+    "averageLowCelsiusTenths": 76,
+    "averageHighCelsiusTenths": 245,
+    "source": "india-udaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "month": 2,
+    "averageLowCelsiusTenths": 103,
+    "averageHighCelsiusTenths": 279,
+    "source": "india-udaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "month": 3,
+    "averageLowCelsiusTenths": 156,
+    "averageHighCelsiusTenths": 336,
+    "source": "india-udaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "month": 4,
+    "averageLowCelsiusTenths": 211,
+    "averageHighCelsiusTenths": 378,
+    "source": "india-udaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "month": 5,
+    "averageLowCelsiusTenths": 258,
+    "averageHighCelsiusTenths": 402,
+    "source": "india-udaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "month": 6,
+    "averageLowCelsiusTenths": 264,
+    "averageHighCelsiusTenths": 375,
+    "source": "india-udaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "month": 7,
+    "averageLowCelsiusTenths": 249,
+    "averageHighCelsiusTenths": 322,
+    "source": "india-udaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "month": 8,
+    "averageLowCelsiusTenths": 237,
+    "averageHighCelsiusTenths": 305,
+    "source": "india-udaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "month": 9,
+    "averageLowCelsiusTenths": 220,
+    "averageHighCelsiusTenths": 321,
+    "source": "india-udaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "month": 10,
+    "averageLowCelsiusTenths": 178,
+    "averageHighCelsiusTenths": 334,
+    "source": "india-udaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "month": 11,
+    "averageLowCelsiusTenths": 130,
+    "averageHighCelsiusTenths": 298,
+    "source": "india-udaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/udaipur",
+    "month": 12,
+    "averageLowCelsiusTenths": 88,
+    "averageHighCelsiusTenths": 260,
+    "source": "india-udaipur",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "month": 1,
+    "averageLowCelsiusTenths": 161,
+    "averageHighCelsiusTenths": 284,
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "month": 2,
+    "averageLowCelsiusTenths": 176,
+    "averageHighCelsiusTenths": 309,
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "month": 3,
+    "averageLowCelsiusTenths": 202,
+    "averageHighCelsiusTenths": 334,
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "month": 4,
+    "averageLowCelsiusTenths": 221,
+    "averageHighCelsiusTenths": 341,
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "month": 5,
+    "averageLowCelsiusTenths": 218,
+    "averageHighCelsiusTenths": 331,
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "month": 6,
+    "averageLowCelsiusTenths": 206,
+    "averageHighCelsiusTenths": 297,
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "month": 7,
+    "averageLowCelsiusTenths": 201,
+    "averageHighCelsiusTenths": 283,
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "month": 8,
+    "averageLowCelsiusTenths": 200,
+    "averageHighCelsiusTenths": 281,
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "month": 9,
+    "averageLowCelsiusTenths": 200,
+    "averageHighCelsiusTenths": 286,
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "month": 10,
+    "averageLowCelsiusTenths": 198,
+    "averageHighCelsiusTenths": 285,
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "month": 11,
+    "averageLowCelsiusTenths": 183,
+    "averageHighCelsiusTenths": 274,
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/bengaluru",
+    "month": 12,
+    "averageLowCelsiusTenths": 164,
+    "averageHighCelsiusTenths": 269,
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "month": 1,
+    "averageLowCelsiusTenths": 206,
+    "averageHighCelsiusTenths": 337,
+    "source": "india-kochi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "month": 2,
+    "averageLowCelsiusTenths": 218,
+    "averageHighCelsiusTenths": 346,
+    "source": "india-kochi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "month": 3,
+    "averageLowCelsiusTenths": 239,
+    "averageHighCelsiusTenths": 348,
+    "source": "india-kochi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "month": 4,
+    "averageLowCelsiusTenths": 247,
+    "averageHighCelsiusTenths": 344,
+    "source": "india-kochi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "month": 5,
+    "averageLowCelsiusTenths": 245,
+    "averageHighCelsiusTenths": 332,
+    "source": "india-kochi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "month": 6,
+    "averageLowCelsiusTenths": 235,
+    "averageHighCelsiusTenths": 307,
+    "source": "india-kochi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "month": 7,
+    "averageLowCelsiusTenths": 231,
+    "averageHighCelsiusTenths": 300,
+    "source": "india-kochi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "month": 8,
+    "averageLowCelsiusTenths": 233,
+    "averageHighCelsiusTenths": 302,
+    "source": "india-kochi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "month": 9,
+    "averageLowCelsiusTenths": 233,
+    "averageHighCelsiusTenths": 309,
+    "source": "india-kochi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "month": 10,
+    "averageLowCelsiusTenths": 232,
+    "averageHighCelsiusTenths": 318,
+    "source": "india-kochi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "month": 11,
+    "averageLowCelsiusTenths": 229,
+    "averageHighCelsiusTenths": 326,
+    "source": "india-kochi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kochi",
+    "month": 12,
+    "averageLowCelsiusTenths": 218,
+    "averageHighCelsiusTenths": 329,
+    "source": "india-kochi",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "month": 1,
+    "averageLowCelsiusTenths": 212,
+    "averageHighCelsiusTenths": 293,
+    "source": "india-chennai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "month": 2,
+    "averageLowCelsiusTenths": 222,
+    "averageHighCelsiusTenths": 309,
+    "source": "india-chennai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "month": 3,
+    "averageLowCelsiusTenths": 242,
+    "averageHighCelsiusTenths": 329,
+    "source": "india-chennai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "month": 4,
+    "averageLowCelsiusTenths": 266,
+    "averageHighCelsiusTenths": 345,
+    "source": "india-chennai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "month": 5,
+    "averageLowCelsiusTenths": 280,
+    "averageHighCelsiusTenths": 371,
+    "source": "india-chennai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "month": 6,
+    "averageLowCelsiusTenths": 275,
+    "averageHighCelsiusTenths": 370,
+    "source": "india-chennai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "month": 7,
+    "averageLowCelsiusTenths": 264,
+    "averageHighCelsiusTenths": 353,
+    "source": "india-chennai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "month": 8,
+    "averageLowCelsiusTenths": 259,
+    "averageHighCelsiusTenths": 347,
+    "source": "india-chennai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "month": 9,
+    "averageLowCelsiusTenths": 256,
+    "averageHighCelsiusTenths": 342,
+    "source": "india-chennai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "month": 10,
+    "averageLowCelsiusTenths": 246,
+    "averageHighCelsiusTenths": 321,
+    "source": "india-chennai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "month": 11,
+    "averageLowCelsiusTenths": 231,
+    "averageHighCelsiusTenths": 299,
+    "source": "india-chennai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/chennai",
+    "month": 12,
+    "averageLowCelsiusTenths": 219,
+    "averageHighCelsiusTenths": 289,
+    "source": "india-chennai",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "month": 1,
+    "averageLowCelsiusTenths": 143,
+    "averageHighCelsiusTenths": 255,
+    "source": "india-kolkata",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "month": 2,
+    "averageLowCelsiusTenths": 181,
+    "averageHighCelsiusTenths": 294,
+    "source": "india-kolkata",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "month": 3,
+    "averageLowCelsiusTenths": 229,
+    "averageHighCelsiusTenths": 337,
+    "source": "india-kolkata",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "month": 4,
+    "averageLowCelsiusTenths": 257,
+    "averageHighCelsiusTenths": 354,
+    "source": "india-kolkata",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "month": 5,
+    "averageLowCelsiusTenths": 268,
+    "averageHighCelsiusTenths": 355,
+    "source": "india-kolkata",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "month": 6,
+    "averageLowCelsiusTenths": 271,
+    "averageHighCelsiusTenths": 341,
+    "source": "india-kolkata",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "month": 7,
+    "averageLowCelsiusTenths": 267,
+    "averageHighCelsiusTenths": 325,
+    "source": "india-kolkata",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "month": 8,
+    "averageLowCelsiusTenths": 266,
+    "averageHighCelsiusTenths": 323,
+    "source": "india-kolkata",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "month": 9,
+    "averageLowCelsiusTenths": 263,
+    "averageHighCelsiusTenths": 326,
+    "source": "india-kolkata",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "month": 10,
+    "averageLowCelsiusTenths": 244,
+    "averageHighCelsiusTenths": 323,
+    "source": "india-kolkata",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "month": 11,
+    "averageLowCelsiusTenths": 201,
+    "averageHighCelsiusTenths": 302,
+    "source": "india-kolkata",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "city": "india/kolkata",
+    "month": 12,
+    "averageLowCelsiusTenths": 155,
+    "averageHighCelsiusTenths": 267,
+    "source": "india-kolkata",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  }
+]

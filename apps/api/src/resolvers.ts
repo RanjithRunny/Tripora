@@ -1,3 +1,4 @@
+import type { exchangeProvider } from './exchange';
 import { dishProfile } from './cuisine';
 import DataLoader from 'dataloader';
 import type { PrismaClient } from '@globetales/database';
@@ -16,9 +17,16 @@ function group<T>(fetchRows: (ids: string[]) => Promise<T[]>, key: (row: T) => s
   });
 }
 
-export function context(db: PrismaClient) {
+export function context(db: PrismaClient, rates: ReturnType<typeof exchangeProvider>) {
   return {
     service: travelService(db),
+    rates,
+    budgetCities: () =>
+      db.city.findMany({
+        where: { budgets: { some: {} } },
+        orderBy: [{ name: 'asc' }, { id: 'asc' }],
+        take: 150,
+      }),
     sources: group(
       (ids) => db.dataSource.findMany({ where: { id: { in: ids } } }),
       (r) => r.id,
@@ -120,6 +128,8 @@ const images =
     (await c[key].load(row.id)).map((i) => i.media);
 export const resolvers = {
   Query: {
+    exchangeRates: (_: unknown, args: unknown, c: Context) => c.rates(),
+    budgetCities: (_: unknown, args: unknown, c: Context) => c.budgetCities(),
     countries: query('countries'),
     country: query('country'),
     cities: query('cities'),
@@ -156,6 +166,8 @@ export const resolvers = {
   },
   DailyBudget: {
     ...provenance,
+    verifiedAt: (row: { verifiedAt: Date | null }) => row.verifiedAt?.toISOString(),
+    validUntil: (row: { validUntil: Date | null }) => row.validUntil?.toISOString(),
     effectiveFrom: (row: { effectiveFrom: Date | null }) => row.effectiveFrom?.toISOString(),
   },
   SearchResult: provenance,

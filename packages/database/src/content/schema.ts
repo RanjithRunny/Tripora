@@ -89,6 +89,9 @@ export const schema = z.strictObject({
         city,
         currencyCode: currency,
         effectiveFrom: date,
+        methodology: text,
+        validUntil: z.iso.date(),
+        lodgingBasis: z.enum(['ROOM', 'PERSON_SHARING_DOUBLE']),
         accommodationMinMinor: money,
         accommodationMaxMinor: money,
         foodMinMinor: money,
@@ -96,8 +99,11 @@ export const schema = z.strictObject({
       })
       .refine(
         (b) =>
-          b.accommodationMinMinor <= b.accommodationMaxMinor && b.foodMinMinor <= b.foodMaxMinor,
-        'Minimum cannot exceed maximum',
+          b.validUntil >= b.effectiveFrom &&
+          (b.lodgingBasis === 'ROOM' || b.accommodationMaxMinor <= 1073741823) &&
+          b.accommodationMinMinor <= b.accommodationMaxMinor &&
+          b.foodMinMinor <= b.foodMaxMinor,
+        'Invalid budget range, validity or room conversion',
       ),
   ),
   climate: z.array(

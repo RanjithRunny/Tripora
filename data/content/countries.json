@@ -4,7 +4,10 @@
     "name": "India",
     "continent": "Asia",
     "currencyCode": "INR",
-    "state": "DRAFT"
+    "state": "VERIFIED",
+    "source": "india-country",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
   },
   {
     "slug": "china",
