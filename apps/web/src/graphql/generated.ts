@@ -52,6 +52,7 @@ export type City = {
   latitude?: Maybe<Scalars['Float']['output']>;
   longitude?: Maybe<Scalars['Float']['output']>;
   name: Scalars['String']['output'];
+  point?: Maybe<MapPoint>;
   slug: Scalars['String']['output'];
   source?: Maybe<Source>;
   summary: Scalars['String']['output'];
@@ -139,6 +140,44 @@ export type DailyBudget = {
   verifiedAt?: Maybe<Scalars['String']['output']>;
 };
 
+export type Diet = 'HALAL' | 'VEGAN' | 'VEGETARIAN';
+
+export type DiscoveryInput = {
+  continent?: InputMaybe<Scalars['String']['input']>;
+  country?: InputMaybe<Scalars['String']['input']>;
+  currency?: InputMaybe<Scalars['String']['input']>;
+  diet?: InputMaybe<Diet>;
+  kind?: InputMaybe<SearchKind>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  maximum?: InputMaybe<Scalars['Float']['input']>;
+  month?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  query?: InputMaybe<Scalars['String']['input']>;
+  saved?: InputMaybe<Array<Scalars['String']['input']>>;
+  sort?: InputMaybe<DiscoverySort>;
+  style?: InputMaybe<TravelStyle>;
+};
+
+export type DiscoveryItem = {
+  __typename?: 'DiscoveryItem';
+  currency?: Maybe<Scalars['String']['output']>;
+  daily?: Maybe<Scalars['Float']['output']>;
+  kind: SearchKind;
+  location?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  path: Scalars['String']['output'];
+  verificationStatus: VerificationStatus;
+};
+
+export type DiscoveryPage = {
+  __typename?: 'DiscoveryPage';
+  items: Array<DiscoveryItem>;
+  points: Array<MapPoint>;
+  total: Scalars['Int']['output'];
+};
+
+export type DiscoverySort = 'BUDGET' | 'EDITORIAL' | 'NAME';
+
 export type Dish = {
   __typename?: 'Dish';
   cities: Array<City>;
@@ -176,6 +215,15 @@ export type LocalPrice = {
   currencyCode: Scalars['String']['output'];
   reviewedAt: Scalars['String']['output'];
   sourceUrl: Scalars['String']['output'];
+};
+
+export type MapPoint = {
+  __typename?: 'MapPoint';
+  country: Scalars['Boolean']['output'];
+  latitude: Scalars['Float']['output'];
+  longitude: Scalars['Float']['output'];
+  name: Scalars['String']['output'];
+  path: Scalars['String']['output'];
 };
 
 export type MediaAsset = {
@@ -216,6 +264,7 @@ export type Query = {
   climateHistory?: Maybe<ClimateHistory>;
   countries: Array<Country>;
   country?: Maybe<Country>;
+  discovery: DiscoveryPage;
   dish?: Maybe<Dish>;
   dishes: Array<Dish>;
   exchangeRates?: Maybe<ExchangeSnapshot>;
@@ -268,6 +317,10 @@ export type QueryCountryArgs = {
   slug: Scalars['String']['input'];
 };
 
+export type QueryDiscoveryArgs = {
+  input: DiscoveryInput;
+};
+
 export type QueryDishArgs = {
   slug: Scalars['String']['input'];
 };
@@ -295,7 +348,7 @@ export type ReviewedNote = {
   text: Scalars['String']['output'];
 };
 
-export type SearchKind = 'CITY' | 'COUNTRY' | 'DISH';
+export type SearchKind = 'ATTRACTION' | 'CITY' | 'COUNTRY' | 'DISH';
 
 export type SearchResult = {
   __typename?: 'SearchResult';
@@ -328,6 +381,8 @@ export type TravelInsight = {
   title: Scalars['String']['output'];
   verificationStatus: VerificationStatus;
 };
+
+export type TravelStyle = 'Budget' | 'Comfortable' | 'Luxury';
 
 export type VerificationStatus = 'DEMONSTRATION' | 'ESTIMATED' | 'VERIFIED';
 
@@ -567,6 +622,14 @@ export type CityDetailQuery = {
     slug: string;
     verificationStatus: VerificationStatus;
     summary: string;
+    point?: {
+      __typename?: 'MapPoint';
+      name: string;
+      path: string;
+      latitude: number;
+      longitude: number;
+      country: boolean;
+    } | null;
     source?: { __typename?: 'Source'; id: string; title: string } | null;
     country: {
       __typename?: 'Country';
@@ -650,6 +713,77 @@ export type CityDetailQuery = {
       attribution: string;
     }>;
   } | null;
+};
+
+export type PinFragment = {
+  __typename?: 'MapPoint';
+  name: string;
+  path: string;
+  latitude: number;
+  longitude: number;
+  country: boolean;
+};
+
+export type DiscoverQueryVariables = Exact<{
+  input: DiscoveryInput;
+}>;
+
+export type DiscoverQuery = {
+  __typename?: 'Query';
+  discovery: {
+    __typename?: 'DiscoveryPage';
+    total: number;
+    items: Array<{
+      __typename?: 'DiscoveryItem';
+      name: string;
+      path: string;
+      kind: SearchKind;
+      location?: string | null;
+      daily?: number | null;
+      currency?: string | null;
+      verificationStatus: VerificationStatus;
+    }>;
+    points: Array<{
+      __typename?: 'MapPoint';
+      name: string;
+      path: string;
+      latitude: number;
+      longitude: number;
+      country: boolean;
+    }>;
+  };
+};
+
+export type SuggestQueryVariables = Exact<{
+  input: DiscoveryInput;
+}>;
+
+export type SuggestQuery = {
+  __typename?: 'Query';
+  discovery: {
+    __typename?: 'DiscoveryPage';
+    items: Array<{
+      __typename?: 'DiscoveryItem';
+      name: string;
+      path: string;
+      kind: SearchKind;
+      location?: string | null;
+    }>;
+  };
+};
+
+export type FiltersQueryVariables = Exact<{ [key: string]: never }>;
+
+export type FiltersQuery = {
+  __typename?: 'Query';
+  countries: Array<{
+    __typename?: 'Country';
+    id: string;
+    slug: string;
+    name: string;
+    continent: string;
+    currencyCode: string;
+  }>;
 };
 
 export type LookupQueryVariables = Exact<{
@@ -1167,6 +1301,26 @@ export const DestinationCityFragmentDoc = {
     },
   ],
 } as unknown as DocumentNode<DestinationCityFragment, unknown>;
+export const PinFragmentDoc = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Pin' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MapPoint' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'path' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'latitude' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'longitude' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<PinFragment, unknown>;
 export const FoodFragmentDoc = {
   kind: 'Document',
   definitions: [
@@ -1793,6 +1947,14 @@ export const CityDetailDocument = {
               kind: 'SelectionSet',
               selections: [
                 { kind: 'FragmentSpread', name: { kind: 'Name', value: 'DestinationCity' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'point' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Pin' } }],
+                  },
+                },
                 { kind: 'Field', name: { kind: 'Name', value: 'timezone' } },
                 {
                   kind: 'Field',
@@ -1978,6 +2140,21 @@ export const CityDetailDocument = {
     },
     {
       kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Pin' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MapPoint' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'path' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'latitude' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'longitude' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
       name: { kind: 'Name', value: 'PlannerBudget' },
       typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'DailyBudget' } },
       selectionSet: {
@@ -2011,6 +2188,177 @@ export const CityDetailDocument = {
     },
   ],
 } as unknown as DocumentNode<CityDetailQuery, CityDetailQueryVariables>;
+export const DiscoverDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'Discover' },
+      variableDefinitions: [
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'input' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'DiscoveryInput' } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'discovery' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'input' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'input' } },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'total' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'items' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'path' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'kind' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'location' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'daily' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'currency' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+                    ],
+                  },
+                },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'points' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Pin' } }],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Pin' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MapPoint' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'path' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'latitude' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'longitude' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<DiscoverQuery, DiscoverQueryVariables>;
+export const SuggestDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'Suggest' },
+      variableDefinitions: [
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'input' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'DiscoveryInput' } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'discovery' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'input' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'input' } },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'items' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'path' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'kind' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'location' } },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<SuggestQuery, SuggestQueryVariables>;
+export const FiltersDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'Filters' },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'countries' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'limit' },
+                value: { kind: 'IntValue', value: '50' },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'continent' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<FiltersQuery, FiltersQueryVariables>;
 export const LookupDocument = {
   kind: 'Document',
   definitions: [

@@ -12,6 +12,7 @@ flowchart LR
   P07A --> P07B[Phase 07B India]
   P07B --> P08[Phase 08 Travel Budget and Currency Calculator]
   P08 --> P09[Phase 09 Weather, Climate and Best Time to Visit]
+  P09 --> P10[Phase 10 Destination Discovery and Interactive Maps]
 ```
 
 ## Phase 00 — Foundation
@@ -61,3 +62,7 @@ Plan accommodation and meals with [currency conversion and comparisons](diagrams
 ## Phase 09 - Weather, climate and best time to visit
 
 See the [weather integration and cache diagrams](diagrams/weather.md).
+
+## Phase 10 - Destination discovery and interactive maps
+
+[Search, filtering, comparison and maps](diagrams/discovery.md) with account-free favourites.

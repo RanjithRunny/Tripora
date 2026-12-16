@@ -1,3 +1,4 @@
+import { discover, discoveryInput } from './discovery';
 import type { PrismaClient } from '@globetales/database';
 import { createGraphQLError } from 'graphql-yoga';
 import { z } from 'zod';
@@ -36,6 +37,9 @@ function cityFilter({ countrySlug, citySlug }: z.infer<typeof location>) {
 
 export function travelService(db: PrismaClient) {
   return {
+    discovery(input: unknown) {
+      return discover(db, parse(z.object({ input: discoveryInput }), input).input);
+    },
     countries(input: unknown) {
       const a = parse(page.extend({ continent: term.optional() }), input);
       return db.country.findMany({
@@ -118,7 +122,7 @@ export function travelService(db: PrismaClient) {
       const fields = { name: true, slug: true, sourceId: true, verificationStatus: true } as const;
       const name = { contains: a.query };
       const opts = { ...options(a), skip: 0, take: a.offset + a.limit };
-      const [countries, cities, dishes] = await Promise.all([
+      const [countries, cities, dishes, attractions] = await Promise.all([
         db.country.findMany({
           ...opts,
           where: { OR: [{ name }, { continent: name }] },
@@ -130,8 +134,19 @@ export function travelService(db: PrismaClient) {
           select: { ...fields, country: { select: { slug: true } } },
         }),
         db.dish.findMany({ ...opts, where: { name }, select: fields }),
+        db.attraction.findMany({
+          ...opts,
+          where: { name },
+          include: { city: { include: { country: true } } },
+        }),
       ]);
       return [
+        ...attractions.map((a) => ({
+          ...a,
+          kind: 'ATTRACTION',
+          slug: a.city.slug,
+          countrySlug: a.city.country.slug,
+        })),
         ...countries.map((c) => ({ ...c, kind: 'COUNTRY' })),
         ...cities.map((c) => ({ ...c, kind: 'CITY', countrySlug: c.country.slug })),
         ...dishes.map((d) => ({ ...d, kind: 'DISH' })),

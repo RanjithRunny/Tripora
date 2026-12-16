@@ -1,3 +1,6 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { DestinationMap } from '@/components/destination/DestinationMap';
 import { WeatherGuide } from '@/components/destination/WeatherGuide';
 import { useQuery } from '@apollo/client/react';
 import { Link, useParams } from 'react-router-dom';
@@ -71,6 +74,11 @@ export function CityPage() {
   const { countrySlug = '', citySlug = '' } = useParams();
   const result = useQuery(CityDetailDocument, { variables: { countrySlug, citySlug } });
   const city = result.data?.city;
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (city && hash.startsWith('#place-'))
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [city, hash]);
   if (!city || result.error) return <GuideState result={result} kind="City" />;
   const base = '/destinations/' + city.country.slug;
   const photos = pictures(city.images, countrySlug, citySlug);
@@ -121,11 +129,16 @@ export function CityPage() {
             </p>
           </div>
         </Section>
+        {city.point && <DestinationMap preview points={[city.point]} />}
         <Section id="Attractions" title="Top attractions">
           {attractions.length ? (
             <ol className="grid gap-4 md:grid-cols-2">
               {attractions.map((place, i) => (
-                <li key={place.id}>
+                <li
+                  className="scroll-mt-24"
+                  id={'place-' + encodeURIComponent(place.id)}
+                  key={place.id}
+                >
                   <Card className="p-6">
                     <Badge>{review(place.verificationStatus)}</Badge>
                     <h3 className="my-3 font-heading text-2xl">

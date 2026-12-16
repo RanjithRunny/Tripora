@@ -104,6 +104,9 @@ query CountryDetail($slug: String!) {
 query CityDetail($countrySlug: String!, $citySlug: String!) {
   city(countrySlug: $countrySlug, citySlug: $citySlug) {
     ...DestinationCity
+    point {
+      ...Pin
+    }
     timezone
     source {
       id
@@ -160,6 +163,49 @@ query CityDetail($countrySlug: String!, $citySlug: String!) {
       advantage
       verificationStatus
     }
+  }
+}
+fragment Pin on MapPoint {
+  name
+  path
+  latitude
+  longitude
+  country
+}
+query Discover($input: DiscoveryInput!) {
+  discovery(input: $input) {
+    total
+    items {
+      name
+      path
+      kind
+      location
+      daily
+      currency
+      verificationStatus
+    }
+    points {
+      ...Pin
+    }
+  }
+}
+query Suggest($input: DiscoveryInput!) {
+  discovery(input: $input) {
+    items {
+      name
+      path
+      kind
+      location
+    }
+  }
+}
+query Filters {
+  countries(limit: 50) {
+    id
+    slug
+    name
+    continent
+    currencyCode
   }
 }
 query Lookup($query: String!) {

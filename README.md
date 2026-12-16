@@ -90,3 +90,9 @@ Run `pnpm db:generate`, apply local migrations with `pnpm --filter @globetales/d
 ## Weather configuration
 
 Open a city guide and select Weather. Development defaults to WEATHER_MODE=noncommercial. Production and tests default to off. Use WEATHER_MODE=customer and a server-only OPEN_METEO_API_KEY for commercial use. The archive requires a Professional or higher subscription. WEATHER_TIMEOUT_MS defaults to 7500 per attempt. Keep secrets out of Vite variables and version control. A single-process quota guard counts one unit per forecast and 262 per archive attempt. For multiple workers coordinate quotas externally. See [terms and attribution](docs/DATA_SOURCES.md) and [cache behaviour](docs/diagrams/weather.md).
+
+## Destination discovery
+
+Apply the SQLite indexes with `pnpm --filter @globetales/database migrate:deploy` using your configured DATABASE_URL. Use the existing demo seed instructions for a new database. Open [Search GlobeTales](http://localhost:5173/search) or [compare Kyoto and Tokyo](http://localhost:5173/search?country=japan&kind=CITY&compare=/destinations/japan/kyoto,/destinations/japan/tokyo). Share the browser URL to reproduce filters, page and comparison. Saved places are private to the browser profile.
+
+Choose Show world map or Show city map to load Leaflet. Development uses OpenStreetMap standard tiles unless `VITE_OSM_TILES=false`. Production builds require explicit `VITE_OSM_TILES=true` at Vite build time for approved low-volume use. Keep the default off for higher traffic. Review [provider terms](docs/DATA_SOURCES.md) and [discovery diagrams](docs/diagrams/discovery.md). Tests intercept tile requests. Optional E2E_API_PORT and E2E_WEB_PORT isolate Playwright from existing servers.

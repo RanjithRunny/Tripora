@@ -266,3 +266,34 @@ query WeatherExample {
 ```
 
 The UI requests history on demand. Keep cityClimate for separately sourced catalogue readings. [Weather flow](diagrams/weather.md) covers the caches and stale policy.
+
+## Phase 10 discovery
+
+`discovery(input: DiscoveryInput!)` returns total, items and destination points across all matching pages. Default page size is 12 with limit 1-50 and offset 0-10000. Invalid input returns BAD_USER_INPUT. Use kind, query, continent, country slug, month number, style, currency, maximum, diet, saved paths and sort. Maximum and BUDGET sorting require one ISO currency code. NAME and EDITORIAL are also supported. The older search operation includes ATTRACTION with its parent city slug. Use discovery paths for direct attraction anchors.
+
+```graphql
+query Example {
+  discovery(
+    input: { country: "japan", kind: CITY, month: 4, currency: "JPY", sort: BUDGET, limit: 12 }
+  ) {
+    total
+    items {
+      kind
+      name
+      path
+      daily
+      currency
+      verificationStatus
+    }
+    points {
+      name
+      latitude
+      longitude
+      country
+      path
+    }
+  }
+}
+```
+
+See [request and filtering diagrams](diagrams/discovery.md).

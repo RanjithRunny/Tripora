@@ -42,3 +42,7 @@ DailyBudget stores per-room nightly lodging and per-person daily food in integer
 ## Phase 09 weather locations
 
 City latitude, longitude and timezone take priority over the country/city slug lookup in data/sources/weather-locations.json. GeoNames IDs identify each fallback location. The historical module calculates a distinct ERA5 series. Existing MonthlyClimate data retains its original verification status and remains separate. No schema migration is needed.
+
+## Phase 10 SQLite search
+
+Migration 20261216120000_discovery_indexes adds month/city and currency/city/effective date indexes plus name/id ordering indexes for cities, dishes and attractions. Prisma applies relational eligibility and substring predicates. The API merges matching entities, deduplicates, ranks and slices in memory to keep map points independent of pagination. Ordinary indexes do not accelerate arbitrary infix matches. With 110 demo cities and no requirement for stemming or relevance scoring, SQLite FTS would add index synchronisation and different token semantics. Reassess using query plans and latency as coverage grows. See [filtering](diagrams/discovery.md).

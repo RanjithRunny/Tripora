@@ -10,7 +10,8 @@ import { CountryPage } from '@/pages/CountryPage';
 import { CityPage } from '@/pages/CityPage';
 import { FoodPage, CountryCuisinePage, CityCuisinePage, DishPage } from '@/pages/FoodPage';
 import { BudgetPlannerPage } from '@/pages/BudgetPlannerPage';
-import { SearchPage, AboutPage } from '@/pages/UtilityPages';
+import { SearchPage } from './pages/SearchPage';
+import { AboutPage } from '@/pages/UtilityPages';
 
 export default function App() {
   return (
