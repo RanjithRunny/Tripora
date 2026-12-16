@@ -1,6 +1,8 @@
 import { GraphQLError, Kind, type ValidationRule, type SelectionSetNode } from 'graphql';
 
 const lists = new Set([
+  'budgetCities',
+  'rates',
   'countries',
   'cities',
   'dishes',

@@ -53,6 +53,30 @@ beforeAll(async () => {
 });
 afterAll(() => db.$disconnect());
 describe('Yoga with migrated SQLite', () => {
+  it('returns city estimates with validity and source fields', async () => {
+    const response = await send(
+      '{budgetCities{slug country{slug} budgets{currencyCode methodology verifiedAt validUntil source{title}}}}',
+    );
+    expect(await response.json()).toEqual({
+      data: {
+        budgetCities: [
+          {
+            slug: 'town',
+            country: { slug: 'testland' },
+            budgets: [
+              {
+                currencyCode: 'EUR',
+                methodology: null,
+                verifiedAt: null,
+                validUntil: null,
+                source: null,
+              },
+            ],
+          },
+        ],
+      },
+    });
+  });
   it('serves health, CORS and a bounded sorted page', async () => {
     expect((await api.fetch('http://localhost/health')).status).toBe(200);
     const response = await send('{countries(continent:"Europe",limit:1,offset:1,sort:DESC){slug}}');

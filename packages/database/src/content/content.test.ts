@@ -49,6 +49,9 @@ const fixture: Content = {
       ...local,
       currencyCode: 'JPY',
       effectiveFrom: date,
+      lodgingBasis: 'PERSON_SHARING_DOUBLE',
+      methodology: 'Test double occupancy',
+      validUntil: '2025-04-01',
       accommodationMinMinor: 10,
       accommodationMaxMinor: 20,
       foodMinMinor: 1,
@@ -85,6 +88,12 @@ const invalid: Record<string, (data: Content) => void> = {
   duplicate: (d) => d.climate.push(d.climate[0]!),
   rank: (d) => {
     d.recommendations[0]!.rank = 11;
+  },
+  expiredRange: (d) => {
+    d.budgets[0]!.validUntil = '2024-12-31';
+  },
+  doubleOverflow: (d) => {
+    d.budgets[0]!.accommodationMaxMinor = 2147483647;
   },
   price: (d) => {
     d.budgets[0]!.foodMinMinor = 3;
@@ -161,6 +170,10 @@ it('stages, rolls back conflicts and publishes once with intact relationships', 
     expect(await db.countryImage.count()).toBe(1);
     expect(await db.dailyBudget.findFirst()).toMatchObject({
       verificationStatus: 'ESTIMATED',
+      accommodationMinMinor: 20,
+      accommodationMaxMinor: 40,
+      verifiedAt: new Date(date),
+      validUntil: new Date('2025-04-01'),
       sourceId: 'sources:fixture',
     });
     await expect(importContent(db, fixture)).rejects.toThrow('immutable');

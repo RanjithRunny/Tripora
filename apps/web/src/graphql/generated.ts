@@ -101,8 +101,11 @@ export type DailyBudget = {
   foodMaxMinor: Scalars['Int']['output'];
   foodMinMinor: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
+  methodology?: Maybe<Scalars['String']['output']>;
   source?: Maybe<Source>;
+  validUntil?: Maybe<Scalars['String']['output']>;
   verificationStatus: VerificationStatus;
+  verifiedAt?: Maybe<Scalars['String']['output']>;
 };
 
 export type Dish = {
@@ -116,6 +119,21 @@ export type Dish = {
   slug: Scalars['String']['output'];
   source?: Maybe<Source>;
   verificationStatus: VerificationStatus;
+};
+
+export type ExchangeRate = {
+  __typename?: 'ExchangeRate';
+  date: Scalars['String']['output'];
+  quote: Scalars['String']['output'];
+  rate: Scalars['Float']['output'];
+};
+
+export type ExchangeSnapshot = {
+  __typename?: 'ExchangeSnapshot';
+  fetchedAt: Scalars['String']['output'];
+  provider: Scalars['String']['output'];
+  rates: Array<ExchangeRate>;
+  stale: Scalars['Boolean']['output'];
 };
 
 export type LicenceStatus = 'RIGHTS_CLEARED' | 'UNKNOWN' | 'UNLICENSED';
@@ -158,6 +176,7 @@ export type MonthlyClimate = {
 
 export type Query = {
   __typename?: 'Query';
+  budgetCities: Array<City>;
   cities: Array<City>;
   city?: Maybe<City>;
   cityBudget: Array<DailyBudget>;
@@ -166,6 +185,7 @@ export type Query = {
   country?: Maybe<Country>;
   dish?: Maybe<Dish>;
   dishes: Array<Dish>;
+  exchangeRates?: Maybe<ExchangeSnapshot>;
   search: Array<SearchResult>;
 };
 
@@ -535,6 +555,11 @@ export type CityDetailQuery = {
       foodMinMinor: number;
       foodMaxMinor: number;
       verificationStatus: VerificationStatus;
+      effectiveFrom?: string | null;
+      verifiedAt?: string | null;
+      validUntil?: string | null;
+      methodology?: string | null;
+      source?: { __typename?: 'Source'; id: string; title: string; url: string } | null;
     }>;
     climates: Array<{
       __typename?: 'MonthlyClimate';
@@ -815,6 +840,77 @@ export type RelatedCuisineQuery = {
   }>;
 };
 
+export type PlannerBudgetFragment = {
+  __typename?: 'DailyBudget';
+  id: string;
+  currencyCode: string;
+  accommodationMinMinor: number;
+  accommodationMaxMinor: number;
+  foodMinMinor: number;
+  foodMaxMinor: number;
+  verificationStatus: VerificationStatus;
+  effectiveFrom?: string | null;
+  verifiedAt?: string | null;
+  validUntil?: string | null;
+  methodology?: string | null;
+  source?: { __typename?: 'Source'; id: string; title: string; url: string } | null;
+};
+
+export type PlannerCitiesQueryVariables = Exact<{ [key: string]: never }>;
+
+export type PlannerCitiesQuery = {
+  __typename?: 'Query';
+  budgetCities: Array<{
+    __typename?: 'City';
+    id: string;
+    name: string;
+    slug: string;
+    country: {
+      __typename?: 'Country';
+      id: string;
+      name: string;
+      slug: string;
+      currencyCode: string;
+    };
+    budgets: Array<{
+      __typename?: 'DailyBudget';
+      id: string;
+      currencyCode: string;
+      accommodationMinMinor: number;
+      accommodationMaxMinor: number;
+      foodMinMinor: number;
+      foodMaxMinor: number;
+      verificationStatus: VerificationStatus;
+      effectiveFrom?: string | null;
+      verifiedAt?: string | null;
+      validUntil?: string | null;
+      methodology?: string | null;
+      source?: { __typename?: 'Source'; id: string; title: string; url: string } | null;
+    }>;
+  }>;
+  countries: Array<{
+    __typename?: 'Country';
+    id: string;
+    name: string;
+    slug: string;
+    currencyCode: string;
+    cities: Array<{ __typename?: 'City'; id: string; name: string; slug: string }>;
+  }>;
+};
+
+export type PlannerExchangeQueryVariables = Exact<{ [key: string]: never }>;
+
+export type PlannerExchangeQuery = {
+  __typename?: 'Query';
+  exchangeRates?: {
+    __typename?: 'ExchangeSnapshot';
+    provider: string;
+    fetchedAt: string;
+    stale: boolean;
+    rates: Array<{ __typename?: 'ExchangeRate'; quote: string; rate: number; date: string }>;
+  } | null;
+};
+
 export const CoverFragmentDoc = {
   kind: 'Document',
   definitions: [
@@ -1071,6 +1167,44 @@ export const CuisineCardFragmentDoc = {
     },
   ],
 } as unknown as DocumentNode<CuisineCardFragment, unknown>;
+export const PlannerBudgetFragmentDoc = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'PlannerBudget' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'DailyBudget' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'accommodationMinMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'accommodationMaxMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'foodMinMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'foodMaxMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'effectiveFrom' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verifiedAt' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'validUntil' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'methodology' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'source' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'title' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<PlannerBudgetFragment, unknown>;
 export const HomeDocument = {
   kind: 'Document',
   definitions: [
@@ -1632,13 +1766,7 @@ export const CityDetailDocument = {
                   selectionSet: {
                     kind: 'SelectionSet',
                     selections: [
-                      { kind: 'Field', name: { kind: 'Name', value: 'id' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'accommodationMinMinor' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'accommodationMaxMinor' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'foodMinMinor' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'foodMaxMinor' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+                      { kind: 'FragmentSpread', name: { kind: 'Name', value: 'PlannerBudget' } },
                     ],
                   },
                 },
@@ -1737,6 +1865,39 @@ export const CityDetailDocument = {
             selectionSet: {
               kind: 'SelectionSet',
               selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Photo' } }],
+            },
+          },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'PlannerBudget' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'DailyBudget' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'accommodationMinMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'accommodationMaxMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'foodMinMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'foodMaxMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'effectiveFrom' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verifiedAt' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'validUntil' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'methodology' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'source' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'title' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+              ],
             },
           },
         ],
@@ -2560,3 +2721,157 @@ export const RelatedCuisineDocument = {
     },
   ],
 } as unknown as DocumentNode<RelatedCuisineQuery, RelatedCuisineQueryVariables>;
+export const PlannerCitiesDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'PlannerCities' },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'budgetCities' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'country' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
+                    ],
+                  },
+                },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'budgets' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'FragmentSpread', name: { kind: 'Name', value: 'PlannerBudget' } },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'countries' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'limit' },
+                value: { kind: 'IntValue', value: '50' },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'cities' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'PlannerBudget' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'DailyBudget' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'accommodationMinMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'accommodationMaxMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'foodMinMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'foodMaxMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'effectiveFrom' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verifiedAt' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'validUntil' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'methodology' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'source' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'title' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<PlannerCitiesQuery, PlannerCitiesQueryVariables>;
+export const PlannerExchangeDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'PlannerExchange' },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'exchangeRates' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'provider' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'fetchedAt' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'stale' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'rates' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'quote' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'rate' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'date' } },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<PlannerExchangeQuery, PlannerExchangeQueryVariables>;

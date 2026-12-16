@@ -82,3 +82,7 @@ Run `pnpm db:seed` and `pnpm dev`, then visit [Flavours](http://localhost:5173/f
 ## Editorial content
 
 Run `pnpm content:validate` and `pnpm content:coverage` to inspect research gaps. Use `pnpm content:import` for the isolated editorial database. See the [workflow](docs/CONTENT_WORKFLOW.md).
+
+## Budget planner
+
+Run `pnpm db:generate`, apply local migrations with `pnpm --filter @globetales/database migrate:deploy` using your configured demo DATABASE_URL, then run `pnpm db:seed` and `pnpm dev`. Open [Budget planner](http://localhost:5173/budget-planner). [Provider settings](docs/API_DESIGN.md) are optional. City comparisons use demonstration rates in development. For other destinations enter your own room and food ranges.

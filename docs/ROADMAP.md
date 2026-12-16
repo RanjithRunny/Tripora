@@ -10,8 +10,7 @@ flowchart LR
   P05 --> P06[Phase 06 Cuisine, Culture and Photography]
   P06 --> P07A[Phase 07A Tourism Content Infrastructure]
   P07A --> P07B[Phase 07B India]
-  P07B --> P07[Phase 07 Weather and Budgets]
-  P07 --> P08[Phase 08 Media and Provenance]
+  P07B --> P08[Phase 08 Travel Budget and Currency Calculator]
   P08 --> P09[Phase 09 Testing and Release]
 ```
 
@@ -54,3 +53,7 @@ Validate, review and import editorial snapshots. Track evidence gaps in the [cov
 ## Phase 07B - India
 
 Research ten destinations and their menus using the editorial pipeline. See [India research notes](INDIA_RESEARCH.md).
+
+## Phase 08 - Travel budget and currency calculator
+
+Plan accommodation and meals with [currency conversion and comparisons](diagrams/budget-planner.md).

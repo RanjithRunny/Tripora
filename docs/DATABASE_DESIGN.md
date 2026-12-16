@@ -34,3 +34,7 @@ Run `pnpm db:seed` after updating an existing development checkout. The seed imp
 ## Editorial storage
 
 The editorial_records migration adds ContentEntry with a stable collection and natural key, JSON payload, editorial state, SHA-256 digest and update time. The validated snapshot enforces references inside JSON. The separate data/editorial.db receives staged records and normalized published rows in one transaction with database foreign keys. Recommendation citations remain in ContentEntry because CityDish stores only the ranking relationship. Keep demo seeding separate. See [publication and recovery constraints](CONTENT_WORKFLOW.md).
+
+## Daily budget provenance
+
+DailyBudget stores per-room nightly lodging and per-person daily food in integer minor units. The budget_provenance migration adds nullable methodology, verifiedAt and validUntil alongside effectiveFrom, sourceId and verificationStatus. Unknown dates stay null on demonstration data. The editorial snapshot retains original lodging units. Publication doubles a PERSON_SHARING_DOUBLE amount exactly once and leaves ROOM unchanged. Rates, style selections and trip inputs stay out of the database. See [calculation flow](diagrams/budget-planner.md).

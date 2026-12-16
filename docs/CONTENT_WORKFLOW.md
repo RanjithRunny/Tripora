@@ -91,3 +91,7 @@ flowchart TD
   Compare -->|Removal or published edit| Rollback[Roll back transaction]
   Project -->|Conflict| Rollback
 ```
+
+## Budget review
+
+Set lodgingBasis to ROOM or PERSON_SHARING_DOUBLE and include methodology, effectiveFrom and validUntil. The latter is the inclusive editorial review deadline in UTC. Include currency, occupancy and daily meal scope in the evidence. Check validity before publication. The India snapshot uses a 90-day editorial review window starting on the observation date. This is a reminder to revisit evidence and carries no price guarantee. Published accommodation rates use a whole room per night.
