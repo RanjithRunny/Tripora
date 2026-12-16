@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 
 async function capture(page: Page, view: string, guide: string) {
   if (!process.env.CAPTURE_GUIDES) return;

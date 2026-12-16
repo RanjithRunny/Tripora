@@ -131,3 +131,11 @@ Replaced the placeholder with an interactive planner for accommodation and meals
 Demo comparisons use Kyoto, Tokyo, Edinburgh and London. The editorial import updated the ten Indian budget entries without publishing them. Travel styles are illustrative multipliers. A network-enabled GraphQL smoke test returned 13 quotes and reused the cache. A restricted API process falls back to local amounts.
 
 Formatting, lint, type checking, 87 workspace tests, 26 Chromium checks, content and database validation, schema drift checks and the production build passed. Vite reports a 588 kB main bundle.
+
+## Phase 09 - Weather, climate and best time to visit
+
+Implemented city-local current conditions, seven daily forecasts, Celsius and Fahrenheit displays, an on-demand ten-year ERA5 series and seasonal recommendations. The [integration diagrams](diagrams/weather.md) explain provider requests, cache lifetimes and the holiday and climate scoring assumptions. The location table covers 110 demo cities and the additional Bengaluru editorial record. No editorial records were published.
+
+On 16 December 2026, the weather service received HTTP 200 from both live Open-Meteo endpoints for Kyoto. It returned seven forecast days and validated 3,653 daily ERA5 records for 2015–2024 to produce 12 monthly averages. The free service is limited to non-commercial use. Production defaults to off and commercial history requires an eligible plan. National holidays are crowd indicators. No live crowd counts are available.
+
+Validation passed for 98 workspace tests and 30 desktop and mobile browser checks. Type checking, lint and production build passed. Vite continues to warn about the main JavaScript bundle exceeding 500 kB.

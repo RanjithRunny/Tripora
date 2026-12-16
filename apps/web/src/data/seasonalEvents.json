@@ -1,0 +1,57 @@
+{
+  "japan": {
+    "months": [4, 5],
+    "event": "Golden Week",
+    "url": "https://www.japan.travel/en/faq/"
+  },
+  "india": {
+    "months": [1],
+    "event": "Republic Day",
+    "url": "https://www.india.gov.in/explore-india/facts-of-india/republic-day"
+  },
+  "china": {
+    "months": [10],
+    "event": "National Day holiday",
+    "url": "https://english.www.gov.cn/news/202609/22/content_WS6ab22197c6d00ca5f9a0d4fc.html"
+  },
+  "united-kingdom": {
+    "months": [12],
+    "event": "Christmas",
+    "url": "https://www.gov.uk/bank-holidays"
+  },
+  "italy": {
+    "months": [8],
+    "event": "Ferragosto",
+    "url": "https://www.italia.it/it/italia/informazioni-per-viaggiare/orari-e-festivita-in-italia"
+  },
+  "united-states": {
+    "months": [7],
+    "event": "Independence Day",
+    "url": "https://www.usa.gov/holidays"
+  },
+  "switzerland": {
+    "months": [8],
+    "event": "Swiss National Day",
+    "url": "https://help.myswitzerland.com/hc/en-us/articles/213130029-Where-do-celebrations-take-place-on-Swiss-national-day-1-August"
+  },
+  "malaysia": {
+    "months": [8],
+    "event": "Merdeka Day",
+    "url": "https://www.malaysia.travel/index.php/events/merdeka-day-2026"
+  },
+  "united-arab-emirates": {
+    "months": [12],
+    "event": "National Day",
+    "url": "https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays"
+  },
+  "australia": {
+    "months": [1],
+    "event": "Australia Day",
+    "url": "https://www.australia.com/en-us/facts-and-planning/when-to-go/australian-public-holidays.html"
+  },
+  "new-zealand": {
+    "months": [2],
+    "event": "Waitangi Day",
+    "url": "https://www.newzealand.com/int/public-holidays/"
+  }
+}

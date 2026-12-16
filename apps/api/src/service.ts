@@ -60,7 +60,10 @@ export function travelService(db: PrismaClient) {
       });
     },
     city(input: unknown) {
-      return db.city.findFirst({ where: cityFilter(parse(location, input)) });
+      return db.city.findFirst({
+        where: cityFilter(parse(location, input)),
+        include: { country: { select: { slug: true } } },
+      });
     },
     dishes(input: unknown) {
       const a = parse(

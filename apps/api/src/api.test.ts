@@ -53,6 +53,16 @@ beforeAll(async () => {
 });
 afterAll(() => db.$disconnect());
 describe('Yoga with migrated SQLite', () => {
+  it('isolates weather unavailability and validates destination keys', async () => {
+    const response = await send(
+      '{cityWeather(countrySlug:"testland",citySlug:"town"){stale} climateHistory(countrySlug:"testland",citySlug:"town"){period}}',
+    );
+    expect(await response.json()).toEqual({ data: { cityWeather: null, climateHistory: null } });
+    const bad = await send('{cityWeather(countrySlug:"bad!",citySlug:"town"){temperature}}');
+    expect(await bad.json()).toMatchObject({
+      errors: [{ extensions: { code: 'BAD_USER_INPUT' } }],
+    });
+  });
   it('returns city estimates with validity and source fields', async () => {
     const response = await send(
       '{budgetCities{slug country{slug} budgets{currencyCode methodology verifiedAt validUntil source{title}}}}',

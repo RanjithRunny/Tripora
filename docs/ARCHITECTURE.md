@@ -34,3 +34,7 @@ flowchart TB
 SQLite is an initial operational choice. PostgreSQL migration will use Prisma migrations and environment-based provider configuration without changing GraphQL response contracts.
 
 Diagrams are maintained in `docs/diagrams/`.
+
+## Weather and climate
+
+GraphQL Yoga resolves the city through the validated travel service. Each API instance owns independent forecast and historical caches, coalesces concurrent requests and enforces a local free-tier request budget. The web client never receives a provider key. [Integration, sequence and caching diagrams](diagrams/weather.md) describe the provider boundary and month ranking.

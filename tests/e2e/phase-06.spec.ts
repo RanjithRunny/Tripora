@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('discover a country, city menu and dish through GraphQL', async ({ page }) => {
   await page.goto('/food');

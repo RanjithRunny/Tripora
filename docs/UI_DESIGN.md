@@ -250,3 +250,7 @@ Food cards use one to four columns. Mobile hero panels stack and content wraps. 
 ## Travel budget planner
 
 City cards link to /budget-planner?city=country-slug/city-slug. On mobile the destination, style, party sizes, currencies and editable rates precede a live total and comparison cards. Larger screens keep the summary alongside inputs. Text totals accompany the two-colour breakdown. A manual trip remains available offline. Comparison ranges span only the displayed city presets for each country and exclude custom edits. [Calculation and fallback rules](diagrams/budget-planner.md).
+
+## Weather and visit timing
+
+The city navigation includes Weather, Climate and Seasons. The condition card and seven forecast days use city-local time. A single Celsius/Fahrenheit control updates all three sections. The historical charts expose low, high and rainfall as text alongside bars. Requesting the archive also activates the [visit calendar](diagrams/weather.md). Outdated readings have an alert, network failures have retry controls, and provider errors leave the city guide usable.

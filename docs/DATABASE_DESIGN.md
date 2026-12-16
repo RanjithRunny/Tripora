@@ -4,7 +4,7 @@ Phase 03 uses SQLite with Prisma 6. The [schema](../packages/database/prisma/sch
 
 Country and dish slugs are globally unique. City slugs are unique within each country. CityDish stores a unique rank per city. Removing a country cascades through its cities and their dependent rows. Shared dishes and media remain.
 
-Daily budgets use currency minor units. Temperatures use tenths of a degree Celsius. Each city can have one current weather snapshot and multiple forecast issues for the same valid time. Weather rows require a source. Live ingestion is deferred.
+Daily budgets use currency minor units. Temperatures use tenths of a degree Celsius. Each city can have one current weather snapshot and multiple forecast issues for the same valid time. Weather rows require a source. Forecast responses are cached in memory. The WeatherSnapshot and WeatherForecast tables remain reserved for persisted readings.
 
 VerificationStatus defaults to DEMONSTRATION. ESTIMATED and VERIFIED are separate editorial states. MediaAsset tracks licence details independently and defaults to UNKNOWN. Most source links are optional, so publishing requires a separate review of provenance and rights.
 
@@ -38,3 +38,7 @@ The editorial_records migration adds ContentEntry with a stable collection and n
 ## Daily budget provenance
 
 DailyBudget stores per-room nightly lodging and per-person daily food in integer minor units. The budget_provenance migration adds nullable methodology, verifiedAt and validUntil alongside effectiveFrom, sourceId and verificationStatus. Unknown dates stay null on demonstration data. The editorial snapshot retains original lodging units. Publication doubles a PERSON_SHARING_DOUBLE amount exactly once and leaves ROOM unchanged. Rates, style selections and trip inputs stay out of the database. See [calculation flow](diagrams/budget-planner.md).
+
+## Phase 09 weather locations
+
+City latitude, longitude and timezone take priority over the country/city slug lookup in data/sources/weather-locations.json. GeoNames IDs identify each fallback location. The historical module calculates a distinct ERA5 series. Existing MonthlyClimate data retains its original verification status and remains separate. No schema migration is needed.

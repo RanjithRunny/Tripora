@@ -8,6 +8,8 @@ The format is based on Keep a Changelog, and this project follows Conventional C
 
 ### Added
 
+- Phase 09 adds Open-Meteo conditions, local seven-day forecasts, historical ERA5 charts, a holiday-aware visiting calendar and weather cache safeguards.
+
 - Phase 08 adds editable accommodation and food estimates, three planning styles, per-person and group ranges, comparisons, budget provenance and cached currency conversion with local fallback.
 
 - Phase 07B adds ten Indian destination profiles, 100 editorial recommendations, 20 attractions, cultural and practical guidance, climate normals, estimated budgets, a photography research queue and coverage tests.

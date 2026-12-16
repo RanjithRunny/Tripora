@@ -1,3 +1,4 @@
+import type { weatherService } from './weather';
 import type { exchangeProvider } from './exchange';
 import { dishProfile } from './cuisine';
 import DataLoader from 'dataloader';
@@ -17,10 +18,15 @@ function group<T>(fetchRows: (ids: string[]) => Promise<T[]>, key: (row: T) => s
   });
 }
 
-export function context(db: PrismaClient, rates: ReturnType<typeof exchangeProvider>) {
+export function context(
+  db: PrismaClient,
+  rates: ReturnType<typeof exchangeProvider>,
+  weather: ReturnType<typeof weatherService>,
+) {
   return {
     service: travelService(db),
     rates,
+    weather,
     budgetCities: () =>
       db.city.findMany({
         where: { budgets: { some: {} } },
@@ -128,6 +134,10 @@ const images =
     (await c[key].load(row.id)).map((i) => i.media);
 export const resolvers = {
   Query: {
+    cityWeather: async (_: unknown, args: unknown, c: Context) =>
+      c.weather.forecast(await c.service.city(args)),
+    climateHistory: async (_: unknown, args: unknown, c: Context) =>
+      c.weather.history(await c.service.city(args)),
     exchangeRates: (_: unknown, args: unknown, c: Context) => c.rates(),
     budgetCities: (_: unknown, args: unknown, c: Context) => c.budgetCities(),
     countries: query('countries'),

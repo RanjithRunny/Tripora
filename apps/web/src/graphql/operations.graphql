@@ -331,3 +331,39 @@ query PlannerExchange {
     }
   }
 }
+
+query LocalWeather($countrySlug: String!, $citySlug: String!) {
+  cityWeather(countrySlug: $countrySlug, citySlug: $citySlug) {
+    timezone
+    observedAt
+    fetchedAt
+    stale
+    temperature
+    feelsLike
+    condition
+    humidity
+    windSpeed
+    source
+    days {
+      date
+      low
+      high
+      condition
+      sunrise
+      sunset
+    }
+  }
+}
+query ClimateHistory($countrySlug: String!, $citySlug: String!) {
+  climateHistory(countrySlug: $countrySlug, citySlug: $citySlug) {
+    period
+    source
+    fetchedAt
+    months {
+      month
+      high
+      low
+      rainfall
+    }
+  }
+}
