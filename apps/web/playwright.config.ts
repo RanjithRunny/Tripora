@@ -1,11 +1,15 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const apiPort = Number(process.env.E2E_API_PORT || 4000);
+const webPort = Number(process.env.E2E_WEB_PORT || 5173);
+const api = 'http://localhost:' + apiPort;
+const web = 'http://localhost:' + webPort;
 export default defineConfig({
   testDir: '../../tests/e2e',
   fullyParallel: true,
   reporter: 'list',
   use: {
-    baseURL: 'http://localhost:5173',
+    baseURL: web,
     trace: 'retain-on-failure',
   },
   projects: [
@@ -21,14 +25,14 @@ export default defineConfig({
   webServer: [
     {
       command: 'pnpm --filter @globetales/api start',
-      url: 'http://localhost:4000/health',
-      env: { API_URL: 'http://localhost:4000', WEB_URL: 'http://localhost:5173' },
+      url: api + '/health',
+      env: { API_URL: api, WEB_URL: web },
       reuseExistingServer: true,
     },
     {
-      env: { VITE_GRAPHQL_URL: 'http://localhost:4000/graphql' },
-      command: 'pnpm dev --host localhost --port 5173 --strictPort',
-      url: 'http://localhost:5173',
+      env: { VITE_GRAPHQL_URL: api + '/graphql' },
+      command: 'pnpm dev --host localhost --port ' + webPort + ' --strictPort',
+      url: web,
       reuseExistingServer: true,
     },
   ],

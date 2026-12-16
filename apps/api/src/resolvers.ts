@@ -1,3 +1,4 @@
+import { locate } from './weather';
 import type { weatherService } from './weather';
 import type { exchangeProvider } from './exchange';
 import { dishProfile } from './cuisine';
@@ -147,6 +148,7 @@ export const resolvers = {
     dishes: query('dishes'),
     dish: query('dish'),
     search: query('search'),
+    discovery: query('discovery'),
     cityBudget: query('cityBudget'),
     cityClimate: query('cityClimate'),
   },
@@ -156,6 +158,19 @@ export const resolvers = {
     cities: (row: Row, _: unknown, c: Context) => c.cities.load(row.id),
   },
   City: {
+    point: async (row: import('@globetales/database').City, _: unknown, c: Context) => {
+      const country = (await c.countries.load(row.countryId))[0];
+      if (!country) return null;
+      const point = locate({ ...row, country });
+      return (
+        point && {
+          ...point,
+          name: row.name,
+          path: '/destinations/' + country.slug + '/' + row.slug,
+          country: false,
+        }
+      );
+    },
     ...provenance,
     images: images('cityImages'),
     country: async (row: { countryId: string }, _: unknown, c: Context) =>

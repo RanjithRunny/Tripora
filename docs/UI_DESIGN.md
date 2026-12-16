@@ -254,3 +254,7 @@ City cards link to /budget-planner?city=country-slug/city-slug. On mobile the de
 ## Weather and visit timing
 
 The city navigation includes Weather, Climate and Seasons. The condition card and seven forecast days use city-local time. A single Celsius/Fahrenheit control updates all three sections. The historical charts expose low, high and rainfall as text alongside bars. Requesting the archive also activates the [visit calendar](diagrams/weather.md). Outdated readings have an alert, network failures have retry controls, and provider errors leave the city guide usable.
+
+## Phase 10 search and maps
+
+[Discovery flows](diagrams/discovery.md) cover the keyboard combobox, shareable search state, three-city comparison, on-demand maps and equivalent destination links.

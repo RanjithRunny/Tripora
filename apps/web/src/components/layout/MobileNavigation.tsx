@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 export function MobileNavigation({ onNavigate }: { onNavigate: () => void }) {
   const links: Array<{ label: string; href: string }> = [
+    { label: 'Search and map', href: '/search' },
     { label: 'Countries', href: '/destinations' },
     { label: 'Flavours', href: '/food' },
     { label: 'Budget planner', href: '/budget-planner' },

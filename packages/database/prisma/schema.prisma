@@ -70,6 +70,7 @@ model City {
   @@index([countryId])
   @@index([verificationStatus])
   @@index([sourceId])
+  @@index([name, id])
 }
 
 model Dish {
@@ -87,6 +88,7 @@ model Dish {
 
   @@index([verificationStatus])
   @@index([sourceId])
+  @@index([name, id])
 }
 
 model CityDish {
@@ -121,6 +123,7 @@ model Attraction {
   @@unique([cityId, rank])
   @@index([cityId])
   @@index([sourceId])
+  @@index([name, id])
 }
 
 model MediaAsset {
@@ -206,6 +209,7 @@ model DailyBudget {
   @@unique([cityId, currencyCode, effectiveFrom])
   @@index([cityId])
   @@index([verificationStatus])
+  @@index([currencyCode, cityId, effectiveFrom])
 }
 
 model MonthlyClimate {
@@ -243,6 +247,7 @@ model BestVisitMonth {
   @@unique([cityId, month])
   @@unique([cityId, rank])
   @@index([sourceId])
+  @@index([month, cityId])
 }
 
 model TravelInsight {

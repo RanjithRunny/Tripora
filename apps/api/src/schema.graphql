@@ -16,6 +16,7 @@ enum SearchKind {
   COUNTRY
   CITY
   DISH
+  ATTRACTION
 }
 
 type ExchangeRate {
@@ -63,7 +64,59 @@ type ClimateHistory {
   fetchedAt: String!
   months: [ClimateAverage!]!
 }
+enum DiscoverySort {
+  EDITORIAL
+  NAME
+  BUDGET
+}
+enum TravelStyle {
+  Budget
+  Comfortable
+  Luxury
+}
+enum Diet {
+  VEGAN
+  VEGETARIAN
+  HALAL
+}
+input DiscoveryInput {
+  query: String
+  kind: SearchKind
+  country: String
+  continent: String
+  month: Int
+  style: TravelStyle
+  currency: String
+  maximum: Float
+  diet: Diet
+  sort: DiscoverySort
+  saved: [String!]
+  limit: Int
+  offset: Int
+}
+type DiscoveryPage {
+  total: Int!
+  items: [DiscoveryItem!]!
+  points: [MapPoint!]!
+}
+type MapPoint {
+  name: String!
+  path: String!
+  latitude: Float!
+  longitude: Float!
+  country: Boolean!
+}
+type DiscoveryItem {
+  path: String!
+  kind: SearchKind!
+  name: String!
+  location: String
+  daily: Float
+  currency: String
+  verificationStatus: VerificationStatus!
+}
 type Query {
+  discovery(input: DiscoveryInput!): DiscoveryPage!
   cityWeather(countrySlug: String!, citySlug: String!): CityWeather
   climateHistory(countrySlug: String!, citySlug: String!): ClimateHistory
   exchangeRates: ExchangeSnapshot
@@ -124,6 +177,7 @@ type Country {
   source: Source
 }
 type City {
+  point: MapPoint
   id: ID!
   slug: String!
   name: String!
