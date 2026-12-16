@@ -43,3 +43,7 @@ Record publisher, URL, access date, review date, reviewer, licence, archive refe
 ## Editorial research
 
 Follow the [research and publication workflow](CONTENT_WORKFLOW.md). Record evidence per claim, check usage rights before acquiring media and keep unsupported material in draft. The nine existing Commons sources document image rights and attribution only.
+
+## India
+
+The [India research notes](INDIA_RESEARCH.md) list ten city references, the climate stations, daily estimate assumptions and local food evidence. The separate photography research queue contains metadata only. Its draft sources do not grant permission to serve images.
