@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Card } from '@/components/ui/Card';
-import { ResponsiveImage } from '@/components/travel/ResponsiveImage';
+import { DestinationImage } from '@/components/travel/ResponsiveImage';
 
 export function CountryCard({
   name,
@@ -16,10 +16,9 @@ export function CountryCard({
 }) {
   const content = (
     <>
-      <ResponsiveImage
+      <DestinationImage
         src={image}
-        alt=""
-        loading="lazy"
+
         className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
       />
       <div className="flex items-end justify-between p-5">

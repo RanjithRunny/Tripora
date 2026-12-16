@@ -14,7 +14,7 @@ import { Card } from '@/components/ui/Card';
 import { CountryCard } from '@/components/travel/CountryCard';
 import { CityCard } from '@/components/travel/CityCard';
 import { DishCard } from '@/components/travel/DishCard';
-import { ResponsiveImage } from '@/components/travel/ResponsiveImage';
+import { DestinationImage, ResponsiveImage } from '@/components/travel/ResponsiveImage';
 export function HomePage() {
   const result = useQuery(HomeDocument);
   const countries = useMemo(() => result.data?.countries ?? [], [result.data]);
@@ -285,10 +285,8 @@ export function HomePage() {
               .filter((country) => ['japan', 'italy', 'switzerland'].includes(country.slug))
               .map((country) => (
                 <Card key={country.slug} className="overflow-hidden">
-                  <ResponsiveImage
+                  <DestinationImage
                     src={cover(country)}
-                    alt=""
-                    loading="lazy"
                     className="aspect-[16/10] w-full object-cover"
                   />
                   <div className="p-5">

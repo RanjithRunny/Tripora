@@ -139,3 +139,11 @@ Implemented city-local current conditions, seven daily forecasts, Celsius and Fa
 On 16 December 2026, the weather service received HTTP 200 from both live Open-Meteo endpoints for Kyoto. It returned seven forecast days and validated 3,653 daily ERA5 records for 2015–2024 to produce 12 monthly averages. The free service is limited to non-commercial use. Production defaults to off and commercial history requires an eligible plan. National holidays are crowd indicators. No live crowd counts are available.
 
 Validation passed for 98 workspace tests and 30 desktop and mobile browser checks. Type checking, lint and production build passed. Vite continues to warn about the main JavaScript bundle exceeding 500 kB.
+
+## Phase 10 - Destination discovery and interactive maps
+
+Branched from origin/develop at 194767a, including Phase 09. Added four-category search, debounced suggestions, keyboard selection, URL filters and pagination, three-city comparison, local favourites and on-demand Leaflet maps. [Discovery diagrams](diagrams/discovery.md) cover filtering, ranking, comparison and tile access.
+
+Applied all four migrations to a separate SQLite database and seeded and validated demo content. The workspace suite passed 99 tests, with 24 API tests also passing on rerun. All 36 mobile and desktop Chromium checks passed with tile requests intercepted. Lint, type checking and the production build passed. Vite reports a 617.55 kB main bundle. The map loads separately.
+
+Standard OpenStreetMap tiles require production opt-in. Country pins use representative cities. Only four cities have demo rates and only Kyoto and Tokyo have catalogue visit months. No verified dietary records were supplied. The month filter does not fetch live archives. SQLite substring search and in-memory ranking are intended for the current catalogue size.

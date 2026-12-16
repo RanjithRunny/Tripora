@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Expand, X } from 'lucide-react';
 import { ResponsiveImage } from '@/components/travel/ResponsiveImage';
 import { Button } from '@/components/ui/Button';
-import { approved } from '@/graphql/images';
+import { destinationPictures } from '@/graphql/images';
 import { MediaCredit } from '@/components/cuisine/MediaCredit';
 import type { PhotoFragment } from '@/graphql/generated';
 
@@ -12,28 +12,7 @@ export function pictures(
   countrySlug: string,
   citySlug?: string,
 ): Picture[] {
-  const photos = approved(media);
-  if (photos.length) return photos;
-  if (countrySlug === 'japan') {
-    const credit = 'AI-generated illustration';
-    const street = {
-      src: '/guides/kyoto.jpg',
-      alt: 'Lanterns lining a lane below a pagoda at dusk',
-      credit,
-    };
-    const studio = {
-      src: '/guides/pottery.jpg',
-      alt: 'A potter shaping a bowl in a sunlit studio',
-      credit,
-    };
-    const skyline = {
-      src: '/guides/tokyo.jpg',
-      alt: 'An illuminated tower above city rooftops',
-      credit,
-    };
-    return citySlug === 'tokyo' ? [skyline, studio, street] : [street, studio, skyline];
-  }
-  return [];
+  return destinationPictures(media, citySlug ? countrySlug + '/' + citySlug : countrySlug);
 }
 
 export function Gallery({ photos }: { photos: Picture[] }) {

@@ -22,7 +22,7 @@ export function Header() {
             Budget planner
           </Link>
         </nav>
-        <Link className="hidden md:block" to="/destinations">
+        <Link className="hidden md:block" to="/search">
           <Button size="sm">Explore destinations</Button>
         </Link>
         <Button

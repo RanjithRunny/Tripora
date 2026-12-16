@@ -1,4 +1,4 @@
-import { ResponsiveImage } from './ResponsiveImage';
+import { DestinationImage } from './ResponsiveImage';
 import { Card } from '@/components/ui/Card';
 
 export function CityCard({
@@ -12,10 +12,9 @@ export function CityCard({
 }) {
   return (
     <Card className="overflow-hidden">
-      <ResponsiveImage
+      <DestinationImage
         src={image}
-        alt=""
-        loading="lazy"
+
         className="aspect-[5/4] w-full object-cover"
       />
       <div className="p-5">

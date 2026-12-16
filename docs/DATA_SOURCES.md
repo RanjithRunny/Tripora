@@ -24,6 +24,10 @@ Each link below identifies the file description revision used for review. The [m
 | sushi            | TechnoKittyCat  | [Store Bought Sushi Platter with Soy Sauce.jpg](https://commons.wikimedia.org/w/index.php?title=File:Store_Bought_Sushi_Platter_with_Soy_Sauce.jpg&oldid=1300212159) | CC0 1.0 |
 | soba             | 毒島みるく      | [Kakesoba of Tachiguisoba.jpg](https://commons.wikimedia.org/w/index.php?title=File:Kakesoba_of_Tachiguisoba.jpg&oldid=1129141953)                                   | CC0 1.0 |
 
+## Destination illustrations
+
+The [artwork manifest](../apps/web/src/data/destinationArt.json) maps 11 country and 110 country/city keys to illustration subjects. The WebP assets under `apps/web/public/destinations-art` were generated using OpenAI image generation and prepared with Sharp. These are illustrative scenes. Architecture, geography and details may differ from reality. The UI identifies AI artwork separately from the reviewed Commons photographs. It makes no photo licence or factual verification claim for generated artwork. See [media flow](diagrams/media-ingestion.md).
+
 ## Adding or replacing media
 
 1. Review rights and context before download. Keep source JPEGs in the ignored repository folder `.media-originals/<id>.jpg`. Record a new immutable ID for changed content. Inspect the source and compute its SHA-256 independently.
@@ -59,3 +63,9 @@ Reviewed 15 December 2026. [Open-Meteo terms](https://open-meteo.com/en/terms) l
 Use [Open-Meteo forecasts](https://open-meteo.com/en/docs) and [historical ERA5 data](https://open-meteo.com/en/docs/historical-weather-api) with visible provider credit, a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) link and notices of localisation, aggregation and rounding. Retain attribution in downstream displays. The [GeoNames extract](../data/sources/weather-locations.json) selects coordinates and IANA zones from [cities15000 and cities1000](https://download.geonames.org/export/dump/) under [GeoNames attribution terms](https://www.geonames.org/export/). Names were matched within countries, using alternate names and population to disambiguate. Interlaken and Queenstown came from cities1000. Coordinates are approximate city centres.
 
 The [national event register](../apps/web/src/data/seasonalEvents.json) links the public source for each country. Review the holiday calendar each year and confirm exact dates locally. Crowd weighting is a planning assumption. No live attendance feed is connected.
+
+## Phase 10 maps and dietary evidence
+
+The approved light-use layer is [OpenStreetMap standard tiles](https://operations.osmfoundation.org/policies/tiles/). Use only the HTTPS tile.openstreetmap.org endpoint with visible [OpenStreetMap contributors attribution](https://www.openstreetmap.org/copyright), browser identification, normal referrer and cache headers. No prefetching, offline downloads, cache bypass or bulk use. Requests expose the visitor's IP, site origin and visible tile coordinates to the provider. The service has no availability guarantee. Review terms and capacity before opting in at production build time. Locations reuse the GeoNames references documented above.
+
+`data/sources/dietary-reviews.json` starts empty. Only add a dish slug, diet (VEGAN, VEGETARIAN or HALAL), HTTPS source, ISO reviewedAt date and VERIFIED verificationStatus after editorial review. Future dates cannot match. Free text and sample ingredients never qualify. A match describes a reviewed dish, with no guarantee about individual kitchens or allergens. Demo editorial picks, menu associations and pricing scenarios remain illustrative.
