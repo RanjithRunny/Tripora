@@ -33,6 +33,7 @@ export function SearchBar({
   const result = useQuery(SuggestDocument, {
     variables: { input: { ...filters, query, offset: 0, limit: 6 } },
     skip: !enabled,
+    fetchPolicy: 'no-cache',
   });
   const options = enabled ? (result.data?.discovery.items ?? []) : [];
   useEffect(() => {
@@ -54,7 +55,7 @@ export function SearchBar({
     <form
       role="search"
       onSubmit={submit}
-      className="relative flex min-h-12 w-full items-center gap-3 rounded-full border border-primary/15 bg-white px-4 shadow-sm"
+      className="relative focus-within:ring-2 focus-within:ring-primary flex min-h-12 w-full items-center gap-3 rounded-full border border-primary/15 bg-white px-4 shadow-sm"
     >
       <Search aria-hidden="true" className="size-5 shrink-0 text-primary/70" />
       <label className="sr-only" htmlFor="destination-search">

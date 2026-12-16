@@ -147,3 +147,9 @@ Branched from origin/develop at 194767a, including Phase 09. Added four-category
 Applied all four migrations to a separate SQLite database and seeded and validated demo content. The workspace suite passed 99 tests, with 24 API tests also passing on rerun. All 36 mobile and desktop Chromium checks passed with tile requests intercepted. Lint, type checking and the production build passed. Vite reports a 617.55 kB main bundle. The map loads separately.
 
 Standard OpenStreetMap tiles require production opt-in. Country pins use representative cities. Only four cities have demo rates and only Kyoto and Tokyo have catalogue visit months. No verified dietary records were supplied. The month filter does not fetch live archives. SQLite substring search and in-memory ranking are intended for the current catalogue size.
+
+## Phase 11 - Production quality and security
+
+Created feature/phase-11-production-quality from origin/develop at 194767a and merged the Phase 10 and illustration prerequisites. Added API bounds and response policies, updated audited packages, improved navigation and contrast, split routes, and generated static destination introductions, canonical metadata, sitemap and robots rules.
+
+The local workspace passed 107 Vitest and 47 Playwright tests, lint, type checking and the production build. The preview verified 127 static routes. The audit reported no known vulnerabilities after dependency updates. Demo coverage reached 11 countries, 110 cities and 1,100 menu links, while editorial coverage remains at 100 reviewed recommendations and no published records. See the [quality report](QUALITY_REPORT.md) for measurements, screenshots and release blockers and the [production diagrams](diagrams/production-quality.md) for the delivery flow.

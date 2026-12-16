@@ -8,6 +8,8 @@ The format is based on Keep a Changelog, and this project follows Conventional C
 
 ### Added
 
+- Phase 11 adds static guide summaries, sitemap, robots rules, structured data, production headers, API request bounds, route splitting, responsive testing and accessibility checks. Updated audited dependencies and keyboard focus handling.
+
 - Added labelled local illustrations for 11 countries and 110 cities across destination cards, search and guides.
 
 - Phase 10 adds filtered GraphQL discovery across four categories, keyboard suggestions, shareable comparisons, local favourites, SQLite indexes and opt-in Leaflet maps with accessible destination links.

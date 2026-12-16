@@ -23,7 +23,7 @@ export function CountryCard({
       />
       <div className="flex items-end justify-between p-5">
         <div>
-          <p className="text-xs uppercase tracking-[0.18em] text-primary/60">{region}</p>
+          <p className="text-xs uppercase tracking-[0.18em] text-primary/85">{region}</p>
           <h3 className="mt-1 font-heading text-2xl font-bold">{name}</h3>
         </div>
         <ArrowUpRight aria-hidden="true" className="size-5 text-accent" />
@@ -34,7 +34,11 @@ export function CountryCard({
   return (
     <Card className="group overflow-hidden">
       {href ? (
-        <Link className="block focus-visible:outline-none" to={href} aria-label={`Explore ${name}`}>
+        <Link
+          className="block focus-visible:outline-offset-[-4px]"
+          to={href}
+          aria-label={`Explore ${name}`}
+        >
           {content}
         </Link>
       ) : (

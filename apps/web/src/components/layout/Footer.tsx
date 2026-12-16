@@ -14,16 +14,16 @@ export function Footer() {
           className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm sm:grid-cols-3"
           aria-label="Footer"
         >
-          <a className="hover:text-accent" href="#countries">
+          <a className="hover:text-accent" href="/destinations">
             Countries
           </a>
           <a className="hover:text-accent" href="/photography">
             Photography credits
           </a>
-          <a className="hover:text-accent" href="#stories">
+          <a className="hover:text-accent" href="/#stories">
             Stories
           </a>
-          <a className="hover:text-accent" href="#planning">
+          <a className="hover:text-accent" href="/budget-planner">
             Planning
           </a>
         </nav>

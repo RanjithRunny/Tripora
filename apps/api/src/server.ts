@@ -36,6 +36,15 @@ export function createApi(db: PrismaClient, settings: Config) {
         onRequest({ request, serverContext, endResponse, fetchAPI }) {
           starts.set(request, Date.now());
           if (request.method === 'OPTIONS' || new URL(request.url).pathname === '/health') return;
+          const origin = request.headers.get('origin');
+          if (origin && origin !== settings.WEB_URL && origin !== settings.API_URL) {
+            endResponse(new fetchAPI.Response('Origin denied', { status: 403 }));
+            return;
+          }
+          if (Number(request.headers.get('content-length')) > 262144) {
+            endResponse(new fetchAPI.Response('Payload too large', { status: 413 }));
+            return;
+          }
           const now = Date.now();
           if (now >= reset) {
             clients.clear();
@@ -61,7 +70,10 @@ export function createApi(db: PrismaClient, settings: Config) {
           clients.set(ip, count);
         },
         onParams({ params }) {
-          if ((params.query?.length ?? 0) > 16000)
+          if (
+            (params.query?.length ?? 0) > 16000 ||
+            JSON.stringify(params.variables ?? {}).length > 200000
+          )
             throw new GraphQLError('Operation too large', { extensions: { code: 'QUERY_LIMIT' } });
         },
         onValidate({ addValidationRule }: { addValidationRule: (rule: typeof limits) => void }) {
@@ -69,6 +81,14 @@ export function createApi(db: PrismaClient, settings: Config) {
         },
         onResponse({ request, response }) {
           response.headers.set('X-Content-Type-Options', 'nosniff');
+          response.headers.set('X-Frame-Options', 'DENY');
+          response.headers.set('Referrer-Policy', 'no-referrer');
+          response.headers.set('Cache-Control', 'no-store');
+          if (settings.NODE_ENV === 'production')
+            response.headers.set(
+              'Content-Security-Policy',
+              "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+            );
           log('request', {
             method: request.method,
             status: response.status,

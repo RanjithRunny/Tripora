@@ -144,3 +144,11 @@ it('aggregates leap days, averages monthly totals and rejects missing calendar d
   daily.time[0] = '2015-01-02';
   expect(() => climateAverages({ daily })).toThrow();
 });
+
+it('does not repeatedly request a quota-limited archive', async () => {
+  const request = vi.fn(async () => new Response(null, { status: 429 }));
+  const service = weatherService(settings, request);
+  expect(await service.history(city)).toBeNull();
+  expect(await service.history(city)).toBeNull();
+  expect(request).toHaveBeenCalledTimes(1);
+});

@@ -9,7 +9,7 @@ export class GlobalErrorBoundary extends Component<{ children: ReactNode }, { ha
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('GlobeTales application error', error, info);
+    if (import.meta.env.DEV) console.error('GlobeTales application error', error, info);
   }
 
   override render() {

@@ -69,33 +69,20 @@ export function Hero({
   area: string;
   sections: string[];
 }) {
-  const title = [name, parent?.label].filter(Boolean).join(', ') + ' travel guide | GlobeTales';
-  const path = window.location.pathname;
   useEffect(() => {
-    const previous = document.title;
-    const description = document.querySelector('meta[name="description"]');
-    const original = description?.getAttribute('content') ?? '';
-    document.title = title;
-    description?.setAttribute('content', review(status) + ' — ' + summary.slice(0, 155));
     const target = document.getElementById(window.location.hash.slice(1));
     if (target) target.scrollIntoView?.();
     else document.scrollingElement?.scrollTo?.({ top: 0, behavior: 'instant' });
-    return () => {
-      document.title = previous;
-      description?.setAttribute('content', original);
-    };
-  }, [title, summary, status, path]);
+  }, [name]);
   return (
     <>
-      <link rel="canonical" href={window.location.origin + path.replace(/\/$/, '')} />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={review(status) + ' · ' + summary} />
       <header className="relative isolate overflow-hidden bg-primary text-white">
         <ResponsiveImage
           key={image}
           src={image}
           alt=""
           fetchPriority="high"
+          sizes="100vw"
           className="absolute inset-0 -z-20 size-full object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/25 to-black/55" />
@@ -208,7 +195,7 @@ export function Dishes({
             className="flex items-center gap-4 border-b border-primary/10 py-4 hover:underline"
             to={'/food/' + dish.slug}
           >
-            <span className="font-heading text-xl text-primary/70">
+            <span className="font-heading text-xl text-primary/85">
               {String(i + 1).padStart(2, '0')}
             </span>
             <span className="min-w-0 flex-1 font-semibold">

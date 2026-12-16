@@ -25,6 +25,7 @@ const lists = new Set([
 export const limits: ValidationRule = (ctx) => ({
   OperationDefinition(op) {
     let cost = 0;
+    let rootFields = 0;
     let tooDeep = false;
     function check(set: SelectionSetNode, depth: number, weight: number) {
       if (depth > 8) {
@@ -32,6 +33,7 @@ export const limits: ValidationRule = (ctx) => ({
         return;
       }
       for (const node of set.selections) {
+        if (depth === 1 && node.kind === Kind.FIELD && ++rootFields > 16) cost = 501;
         cost += weight;
         if (cost > 500 || tooDeep) return;
         if (node.kind === Kind.FRAGMENT_SPREAD) {

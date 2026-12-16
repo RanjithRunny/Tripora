@@ -35,7 +35,7 @@ export function HomePage() {
 
   return (
     <>
-      <section className="relative isolate min-h-[620px] overflow-hidden text-white sm:min-h-[680px]">
+      <section className="relative isolate min-h-[620px] overflow-hidden bg-primary text-white sm:min-h-[680px]">
         <ResponsiveImage
           src={collection.find((p) => p.id === 'kinkaku')?.src ?? '/placeholders/destination.svg'}
           alt="Golden pavilion reflected in a pond in Kyoto"
@@ -43,13 +43,13 @@ export function HomePage() {
           sizes="100vw"
           className="absolute inset-0 -z-20 size-full object-cover"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102f27]/90 via-[#102f27]/55 to-[#102f27]/15" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102f27]/90 via-[#102f27]/75 to-[#102f27]/40" />
         <Container className="flex min-h-[620px] items-end py-14 sm:min-h-[680px] sm:py-20 lg:items-center lg:py-24">
           <div className="max-w-3xl">
             <Badge className="border-white/20 bg-white/10 text-white backdrop-blur">
               {countries.length || 'Explore'} countries | Demonstration data
             </Badge>
-            <p className="mt-6 text-sm font-semibold uppercase tracking-[0.24em] text-accent">
+            <p className="mt-6 text-sm font-semibold uppercase tracking-[0.24em] text-[#ffe1ad]">
               Every Destination Has a Story
             </p>
             <h1 className="mt-4 max-w-3xl font-heading text-5xl font-bold leading-[0.95] sm:text-6xl lg:text-[76px]">
@@ -76,7 +76,7 @@ export function HomePage() {
         <Container>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#865016]">
                 Featured destinations
               </p>
               <h2 className="font-heading text-3xl font-bold sm:text-4xl">
@@ -104,7 +104,7 @@ export function HomePage() {
       <section id="countries" className="border-y border-primary/10 bg-white py-16 sm:py-20">
         <Container>
           <SectionHeading>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#865016]">
               {countries.length && countries.length < 50
                 ? 'Explore all ' + countries.length + ' countries'
                 : 'Explore countries'}
@@ -130,7 +130,7 @@ export function HomePage() {
               </button>
             ))}
           </div>
-          <p className="mt-3 text-sm text-text/60" aria-live="polite">
+          <p className="mt-3 text-sm text-text/85" aria-live="polite">
             {filteredCountries.length} countries shown
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -150,7 +150,7 @@ export function HomePage() {
       <section id="cities" className="py-16 sm:py-20">
         <Container>
           <SectionHeading>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#865016]">
               Popular tourist cities
             </p>
             <h2 className="font-heading text-3xl font-bold sm:text-4xl">
@@ -202,7 +202,7 @@ export function HomePage() {
       <section id="food" className="py-16 sm:py-20">
         <Container>
           <SectionHeading>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#865016]">
               Discover local flavours
             </p>
             <h2 className="font-heading text-3xl font-bold sm:text-4xl">
@@ -251,7 +251,7 @@ export function HomePage() {
                   <Icon className="size-5 text-primary" />
                 </div>
                 <h3 className="mt-5 font-heading text-xl font-bold">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-text/65">{text}</p>
+                <p className="mt-2 text-sm leading-6 text-text/85">{text}</p>
               </Card>
             ))}
           </div>
@@ -261,7 +261,7 @@ export function HomePage() {
               <h2 className="mt-3 font-heading text-2xl font-bold">
                 Start with a realistic daily budget
               </h2>
-              <p className="mt-2 text-sm text-text/65">
+              <p className="mt-2 text-sm text-text/85">
                 Accommodation and food only. Flights and extras are intentionally excluded.
               </p>
             </div>
@@ -273,7 +273,7 @@ export function HomePage() {
       <section className="py-16 sm:py-20">
         <Container>
           <SectionHeading>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#865016]">
               Best seasonal destinations
             </p>
             <h2 className="font-heading text-3xl font-bold sm:text-4xl">
@@ -292,7 +292,7 @@ export function HomePage() {
                   <div className="p-5">
                     <Badge>Seasonal mock</Badge>
                     <h3 className="mt-3 font-heading text-xl font-bold">{country.name}</h3>
-                    <p className="mt-2 text-sm text-text/65">
+                    <p className="mt-2 text-sm text-text/85">
                       A curated seasonal story will replace this placeholder in a later approved
                       phase.
                     </p>

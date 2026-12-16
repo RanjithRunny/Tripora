@@ -65,6 +65,10 @@ const fixture: Content = {
 it('loads all editorial files without relying on the application database', () => {
   const data = loadContent(fileURLToPath(new URL('../../../../data/content/', import.meta.url)));
   expect(coverage(data).countries).toHaveLength(11);
+  const reviewed = new Set(
+    data.recommendations.filter((r) => r.state !== 'DRAFT').map((r) => r.city + '/' + r.rank),
+  );
+  expect(coverage(data).completed.recommendations.count).toBeLessThanOrEqual(reviewed.size);
 });
 it('counts reviewed recommendations separately from complete cities and reports partial months', () => {
   const data = validateContent(fixture);
@@ -166,6 +170,10 @@ it('stages, rolls back conflicts and publishes once with intact relationships', 
     expect((await importContent(db, data)).published).toBe(11);
     expect((await importContent(db, data)).unchanged).toBe(11);
     expect(await db.cityDish.count()).toBe(1);
+    const menu = await db.cityDish.findFirstOrThrow({ include: { city: true, dish: true } });
+    expect(menu.city.slug).toBe('kyoto');
+    expect(menu.dish.slug).toBe('test');
+    expect(menu.rank).toBe(1);
     expect(await db.cityImage.count()).toBe(1);
     expect(await db.countryImage.count()).toBe(1);
     expect(await db.dailyBudget.findFirst()).toMatchObject({

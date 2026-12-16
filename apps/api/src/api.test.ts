@@ -173,6 +173,9 @@ describe('Yoga with migrated SQLite', () => {
   });
   it('rejects malformed arguments and invalid configuration', async () => {
     expect(() => config({ API_URL: 'bad' })).toThrow('API_URL');
+    expect(() => config({ NODE_ENV: 'production', WEB_URL: 'http://example.org' })).toThrow(
+      'HTTPS',
+    );
     expect(await (await send('{countries(limit:51){name}}')).text()).toContain('BAD_USER_INPUT');
   });
   it('does not allow a different web origin', async () => {
@@ -192,9 +195,36 @@ describe('Yoga with migrated SQLite', () => {
       expect(await (await send(query)).text()).toContain('QUERY_LIMIT');
     }
   });
+  it('protects production responses and bounds POST requests', async () => {
+    const server = createApi(db, { ...settings, NODE_ENV: 'production' });
+    const res = await send('{countries{name}}', server);
+    expect(res.headers.get('content-security-policy')).toContain("frame-ancestors 'none'");
+    expect(res.headers.get('cache-control')).toBe('no-store');
+    expect(res.headers.get('x-content-type-options')).toBe('nosniff');
+    const post = (headers: Record<string, string>) =>
+      server.fetch('http://localhost/graphql', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...headers },
+        body: '{}',
+      });
+    expect((await post({ origin: 'https://untrusted.example' })).status).toBe(403);
+    expect((await post({ 'content-length': '262145' })).status).toBe(413);
+    const query =
+      '{' + Array.from({ length: 17 }, (_, i) => 'p' + i + ':countries{name}').join(' ') + '}';
+    expect(await (await send(query, server)).text()).toContain('QUERY_LIMIT');
+  });
   it('limits requests per window', async () => {
     const server = createApi(db, { ...settings, RATE_LIMIT: 1 });
     await send('{countries{name}}', server);
     expect((await send('{countries{name}}', server)).status).toBe(429);
+  });
+});
+
+it('keeps saved-path and name filters scoped to the matching city', async () => {
+  const result = await send(
+    '{discovery(input:{query:"Tow",kind:CITY,saved:["/destinations/testland/town"]}){total items{path}}}',
+  );
+  expect(await result.json()).toEqual({
+    data: { discovery: { total: 1, items: [{ path: '/destinations/testland/town' }] } },
   });
 });

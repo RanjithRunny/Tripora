@@ -297,3 +297,9 @@ query Example {
 ```
 
 See [request and filtering diagrams](diagrams/discovery.md).
+
+## Production controls
+
+Use the exact HTTPS WEB_URL outside loopback. Serve the internal API behind TLS. Production disables the GraphiQL console and blocks embedded content on API responses. Requests with a supplied origin outside WEB_URL and API_URL receive 403. CORS only advertises WEB_URL. Requests without an origin remain subject to the same IP rate and operation limits. These are public read endpoints.
+
+The default budget is 120 requests per socket address per minute per process. Limits include 256 KiB declared body length, 16,000 query characters, 200,000 serialized variable characters, 16 root fields, depth 8 and cost 500. List children multiply cost by four. Enforce actual bytes, including streamed requests, at the edge. Configure distributed rate limiting there for proxies and multiple instances. See [boundary diagram](diagrams/production-quality.md).

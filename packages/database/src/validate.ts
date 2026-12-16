@@ -29,7 +29,9 @@ async function main() {
   const guides = await prisma.country.findMany({
     select: { cities: { select: { _count: { select: { dishes: true } } } } },
   });
-  if (guides.some((c) => c.cities.length < 10 || c.cities.some((city) => city._count.dishes < 10)))
+  if (
+    guides.some((c) => c.cities.length !== 10 || c.cities.some((city) => city._count.dishes !== 10))
+  )
     throw new Error('Incomplete country or city menu');
   const demonstrations = await prisma.country.count({
     where: {
@@ -41,7 +43,16 @@ async function main() {
   if (demonstrations !== 11) throw new Error('Expected 11 sourced demonstration countries');
   console.log(
     JSON.stringify(
-      { countryCount, japanCities: japan.cities.length, demonstrationCountries: demonstrations },
+      {
+        countryCount,
+        cityCount: await prisma.city.count(),
+        menuLinks: await prisma.cityDish.count(),
+        uniqueDishes: await prisma.dish.count(),
+        cityStatus: await prisma.city.groupBy({ by: ['verificationStatus'], _count: true }),
+        dishStatus: await prisma.dish.groupBy({ by: ['verificationStatus'], _count: true }),
+        japanCities: japan.cities.length,
+        demonstrationCountries: demonstrations,
+      },
       null,
       2,
     ),

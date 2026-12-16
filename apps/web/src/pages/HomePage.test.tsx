@@ -70,3 +70,14 @@ describe('GraphQL discovery', () => {
     expect(screen.queryByText('India')).toBeNull();
   });
 });
+
+it('announces a pending catalogue request', () => {
+  render(
+    <MockedProvider mocks={[{ ...success, delay: Infinity }]}>
+      <MemoryRouter>
+        <HomePage />
+      </MemoryRouter>
+    </MockedProvider>,
+  );
+  expect(screen.getByRole('status')).toHaveTextContent('Loading travel data');
+});

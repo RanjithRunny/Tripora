@@ -89,6 +89,8 @@ export async function discover(db: PrismaClient, a: z.output<typeof discoveryInp
     ],
   };
   const scoped = !!(priced || eligible || a.month);
+  const wantDishes = !a.kind || a.kind === 'DISH';
+  const wantAttractions = !a.kind || a.kind === 'ATTRACTION';
   const rows = await db.city.findMany({
     where: {
       country,
@@ -106,8 +108,19 @@ export async function discover(db: PrismaClient, a: z.output<typeof discoveryInp
     include: {
       country: true,
       budgets: { where: budget, orderBy: [{ effectiveFrom: 'desc' }, { id: 'asc' }], take: 1 },
-      attractions: { where: { name, NOT: { name: 'Demonstration landmark' } } },
-      dishes: { where: { dish: { ...dish, name } }, include: { dish: true } },
+      attractions: {
+        where: { name, NOT: { name: 'Demonstration landmark' } },
+        select: { id: true, name: true, verificationStatus: true, rank: true },
+        ...(!wantAttractions && { take: 0 }),
+      },
+      dishes: {
+        where: { dish: { ...dish, name } },
+        select: {
+          rank: true,
+          dish: { select: { slug: true, name: true, verificationStatus: true } },
+        },
+        ...(!wantDishes && { take: 0 }),
+      },
     },
   });
   const items = new Map<string, Item>(),
@@ -194,19 +207,20 @@ export async function discover(db: PrismaClient, a: z.output<typeof discoveryInp
         verificationStatus: d.dish.verificationStatus,
       });
   }
-  if (!scoped) {
-    for (const c of await db.country.findMany({
-      where: { ...country, OR: [{ name }, { continent: name }] },
-    }))
-      add({
-        path: '/destinations/' + c.slug,
-        name: c.name,
-        kind: 'COUNTRY',
-        rank: 300,
-        location: c.continent,
-        verificationStatus: c.verificationStatus,
-      });
-    if (!a.continent && !a.country)
+  if (!scoped && (!a.kind || a.kind === 'COUNTRY' || wantDishes)) {
+    if (!a.kind || a.kind === 'COUNTRY')
+      for (const c of await db.country.findMany({
+        where: { ...country, OR: [{ name }, { continent: name }] },
+      }))
+        add({
+          path: '/destinations/' + c.slug,
+          name: c.name,
+          kind: 'COUNTRY',
+          rank: 300,
+          location: c.continent,
+          verificationStatus: c.verificationStatus,
+        });
+    if (wantDishes && !a.continent && !a.country)
       for (const d of await db.dish.findMany({ where: { name } }))
         add({
           path: '/food/' + d.slug,

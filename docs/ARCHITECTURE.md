@@ -38,3 +38,7 @@ Diagrams are maintained in `docs/diagrams/`.
 ## Weather and climate
 
 GraphQL Yoga resolves the city through the validated travel service. Each API instance owns independent forecast and historical caches, coalesces concurrent requests and enforces a local free-tier request budget. The web client never receives a provider key. [Integration, sequence and caching diagrams](diagrams/weather.md) describe the provider boundary and month ranking.
+
+## Production delivery
+
+[Delivery and security diagrams](diagrams/production-quality.md) describe the build, browser navigation and API. Vite writes static introductory pages from the destination artwork keys. These contain no user state or live conditions. React replaces each summary with the interactive guide. Rebuild on catalogue changes and verify routes before deployment. Full SSR would require request-scoped Apollo caching, server-side data loading, hydration and isolation of browser APIs such as maps. Reconsider it when complete guide text must be available before JavaScript or when publishing can no longer wait for a build.

@@ -1,6 +1,5 @@
 import { useQuery } from '@apollo/client/react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { useEffect } from 'react';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Button } from '@/components/ui/Button';
@@ -24,16 +23,6 @@ const root = { label: 'Flavours', href: '/food' };
 const countryPath = (slug: string) => '/food/country/' + slug;
 const photoFor = (id: string) =>
   collection.find((p) => p.id === id)?.src ?? '/placeholders/food.svg';
-function useTitle(title: string) {
-  useEffect(() => {
-    const old = document.title;
-    document.title = title + ' | GlobeTales';
-    document.scrollingElement?.scrollTo?.({ top: 0, behavior: 'instant' });
-    return () => {
-      document.title = old;
-    };
-  }, [title]);
-}
 export function FoodPage() {
   const [params, setParams] = useSearchParams();
   const query = params.get('q')?.trim() ?? '';
@@ -44,7 +33,6 @@ export function FoodPage() {
     skip: invalid,
     variables: { offset, ...(query && { query }) },
   });
-  useTitle('Discover local flavours');
   const items = result.data?.dishes ?? [];
   function changePage(next: number) {
     setParams({ q: query, page: String(next) });
@@ -149,7 +137,6 @@ export function CountryCuisinePage() {
   const { countrySlug = '' } = useParams();
   const result = useQuery(CountryCuisineDocument, { variables: { slug: countrySlug } });
   const country = result.data?.country;
-  useTitle((country?.name ?? 'Country') + ' cuisine');
   if (!country || result.error) return <GuideState result={result} kind="Country" />;
   const dishes = result.data?.dishes ?? [];
   const foods = dishes.flatMap((d) => approved(d.images));
@@ -194,7 +181,6 @@ export function CityCuisinePage() {
   const { countrySlug = '', citySlug = '' } = useParams();
   const result = useQuery(CityCuisineDocument, { variables: { countrySlug, citySlug } });
   const city = result.data?.city;
-  useTitle((city?.name ?? 'City') + ' dishes');
   if (!city || result.error) return <GuideState result={result} kind="City" />;
   return (
     <Container className="py-10">
@@ -229,7 +215,6 @@ export function DishPage() {
     variables: { countrySlug: country?.slug ?? '' },
     skip: !country,
   });
-  useTitle(dish?.name ?? 'Dish');
   if (!dish || result.error) return <GuideState result={result} kind="Dish" />;
   const photos = approved(dish.images);
   return (

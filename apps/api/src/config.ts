@@ -33,6 +33,12 @@ export function config(env: NodeJS.ProcessEnv) {
     throw new Error(
       'Invalid configuration for ' + result.error.issues.map((i) => i.path.join('.')).join(', '),
     );
+  if (
+    result.data.NODE_ENV === 'production' &&
+    result.data.WEB_URL.startsWith('http:') &&
+    !['localhost', '127.0.0.1'].includes(new URL(result.data.WEB_URL).hostname)
+  )
+    throw new Error('Production WEB_URL must use HTTPS');
   const mode =
     result.data.WEATHER_MODE ?? (result.data.NODE_ENV === 'development' ? 'noncommercial' : 'off');
   if (mode === 'customer' && !result.data.OPEN_METEO_API_KEY)

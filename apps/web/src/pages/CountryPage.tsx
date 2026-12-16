@@ -113,7 +113,7 @@ export function CountryPage() {
                     className="aspect-[2/1] w-full object-cover transition-transform group-hover:scale-[1.02]"
                   />
                   <div className="flex items-center gap-4 p-5">
-                    <span className="font-heading text-2xl text-primary/60">
+                    <span className="font-heading text-2xl text-primary/85">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div className="flex-1">

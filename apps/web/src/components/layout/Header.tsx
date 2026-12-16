@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { Brand } from '@/components/layout/Brand';
@@ -6,9 +6,18 @@ import { MobileNavigation } from '@/components/layout/MobileNavigation';
 import { Button } from '@/components/ui/Button';
 
 export function Header() {
+  const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-primary/10 bg-background/95 backdrop-blur">
+    <header
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+      className="sticky top-0 z-40 border-b border-primary/10 bg-background/95 backdrop-blur"
+    >
       <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
         <Brand />
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
@@ -22,10 +31,14 @@ export function Header() {
             Budget planner
           </Link>
         </nav>
-        <Link className="hidden md:block" to="/search">
-          <Button size="sm">Explore destinations</Button>
+        <Link
+          className="hidden rounded-full bg-primary px-3 py-3 text-xs font-semibold text-white md:block"
+          to="/search"
+        >
+          Explore destinations
         </Link>
         <Button
+          ref={toggle}
           variant="ghost"
           size="sm"
           className="size-11 px-0 md:hidden"

@@ -81,7 +81,7 @@ export function SearchPage() {
     ...(get('maximum') && { maximum: Number(get('maximum')) }),
     ...(onlySaved && { saved }),
   };
-  const result = useQuery(DiscoverDocument, { variables: { input } });
+  const result = useQuery(DiscoverDocument, { variables: { input }, fetchPolicy: 'no-cache' });
   const filters = useQuery(FiltersDocument);
   const countries = filters.data?.countries ?? [];
   const data = result.data?.discovery;

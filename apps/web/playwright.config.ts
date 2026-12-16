@@ -7,6 +7,7 @@ const web = 'http://localhost:' + webPort;
 export default defineConfig({
   testDir: '../../tests/e2e',
   fullyParallel: true,
+  expect: { timeout: 15000 },
   reporter: 'list',
   use: {
     baseURL: web,
@@ -15,6 +16,7 @@ export default defineConfig({
   projects: [
     {
       name: 'mobile-chrome',
+      testIgnore: '**/phase-11.spec.ts', // This suite sets its own viewport matrix.
       use: { browserName: 'chromium', viewport: { width: 390, height: 844 } },
     },
     {

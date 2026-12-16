@@ -33,3 +33,15 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - name: Verify the demo catalogue and browser flows
+        env:
+          DATABASE_URL: file:../../../data/quality-ci.db
+          WEATHER_MODE: 'off'
+          RATE_LIMIT: '1000'
+        run: |
+          touch data/quality-ci.db
+          pnpm --filter @globetales/database migrate:deploy
+          pnpm db:seed
+          pnpm db:validate
+          pnpm exec playwright install --with-deps chromium
+          pnpm --filter @globetales/web test:e2e --workers=2

@@ -18,7 +18,7 @@ export function CityCard({
         className="aspect-[5/4] w-full object-cover"
       />
       <div className="p-5">
-        <p className="text-xs text-primary/60">{country}</p>
+        <p className="text-xs text-primary/85">{country}</p>
         <h3 className="mt-1 font-heading text-xl font-bold">{name}</h3>
       </div>
     </Card>

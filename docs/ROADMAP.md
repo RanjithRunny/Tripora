@@ -13,6 +13,7 @@ flowchart LR
   P07B --> P08[Phase 08 Travel Budget and Currency Calculator]
   P08 --> P09[Phase 09 Weather, Climate and Best Time to Visit]
   P09 --> P10[Phase 10 Destination Discovery and Interactive Maps]
+  P10 --> P11[Phase 11 Production Quality and Security]
 ```
 
 ## Phase 00 — Foundation
@@ -66,3 +67,7 @@ See the [weather integration and cache diagrams](diagrams/weather.md).
 ## Phase 10 - Destination discovery and interactive maps
 
 [Search, filtering, comparison and maps](diagrams/discovery.md) with account-free favourites.
+
+## Phase 11 - Production quality and security
+
+See the [quality report](QUALITY_REPORT.md) for evidence, remaining risks and deployment work.

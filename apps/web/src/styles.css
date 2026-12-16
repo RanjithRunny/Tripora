@@ -45,7 +45,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-wrap: anywhere;
 }
 button,
 input,
@@ -65,7 +65,8 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid rgb(217 163 95 / 75%);
+  outline: 3px solid #164c40;
+  box-shadow: 0 0 0 3px white;
   outline-offset: 3px;
 }
 

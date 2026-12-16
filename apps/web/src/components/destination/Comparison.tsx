@@ -12,7 +12,11 @@ export function Comparison({ path, remove }: { path: string; remove: () => void 
   const [load, setLoad] = useState(false);
   const variables = { countrySlug, citySlug };
   const result = useQuery(CityDetailDocument, { variables });
-  const climate = useQuery(ClimateHistoryDocument, { variables, skip: !load });
+  const climate = useQuery(ClimateHistoryDocument, {
+    variables,
+    skip: !load,
+    fetchPolicy: 'no-cache',
+  });
   const city = result.data?.city;
   const history = climate.data?.climateHistory;
   const best = city?.bestVisitMonths.map((m) => m.month) ?? [];

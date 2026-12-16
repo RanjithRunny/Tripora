@@ -59,3 +59,13 @@ it.each([
 ])('rejects invalid amounts %j', (bad) => {
   expect(() => calculate({ ...rates, ...bad }, trip)).toThrow();
 });
+
+it('refuses a trip total beyond safe minor-unit precision', () => {
+  const max = Number.MAX_SAFE_INTEGER;
+  expect(() =>
+    calculate(
+      { accommodationMinMinor: max, accommodationMaxMinor: max, foodMinMinor: 1, foodMaxMinor: 1 },
+      { travellers: 1, days: 1, nights: 1, rooms: 1 },
+    ),
+  ).toThrow('too large');
+});
