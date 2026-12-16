@@ -1,3 +1,5 @@
+import { DestinationImage } from '@/components/travel/ResponsiveImage';
+import { illustration } from '@/graphql/images';
 import { useState, useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@apollo/client/react';
@@ -258,57 +260,71 @@ export function SearchPage() {
             </p>
           )}
           <ul className="my-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {data.items.map((i) => (
-              <li
-                className="flex flex-col rounded-2xl border border-primary/15 bg-white p-5 shadow-sm"
-                key={i.path}
-              >
-                <p className="text-xs font-semibold tracking-wider text-primary">
-                  {labels[i.kind]} / {i.verificationStatus}
-                </p>
-                <h2 className="my-2 font-heading text-2xl">
-                  <Link className="hover:underline" to={i.path}>
-                    {i.name}
-                  </Link>
-                </h2>
-                <p>{i.location}</p>
-                {i.daily != null && (
-                  <p>
-                    {i.kind === 'CITY' ? 'From' : 'City stay from'} {i.currency}{' '}
-                    {i.daily.toLocaleString('en')} / day
+            {data.items.map((i) => {
+              const art =
+                i.kind === 'COUNTRY' || i.kind === 'CITY'
+                  ? illustration(i.path.slice('/destinations/'.length))
+                  : undefined;
+              return (
+                <li
+                  className="flex flex-col overflow-hidden rounded-2xl border border-primary/15 bg-white p-5 shadow-sm"
+                  key={i.path}
+                >
+                  {art && (
+                    <div className="-mx-5 -mt-5 mb-4">
+                      <DestinationImage
+                        src={art.src}
+                        className="aspect-[2/1] w-full object-cover"
+                      />
+                    </div>
+                  )}
+                  <p className="text-xs font-semibold tracking-wider text-primary">
+                    {labels[i.kind]} / {i.verificationStatus}
                   </p>
-                )}
-                <div className="mt-auto flex flex-wrap gap-2 pt-4">
-                  <button
-                    className={button}
-                    aria-pressed={saved.includes(i.path)}
-                    aria-label={'Favourite ' + i.name}
-                    onClick={() => toggle(i.path)}
-                  >
-                    {saved.includes(i.path) ? 'Saved' : 'Save'}
-                  </button>
-                  {i.kind === 'CITY' && (
+                  <h2 className="my-2 font-heading text-2xl">
+                    <Link className="hover:underline" to={i.path}>
+                      {i.name}
+                    </Link>
+                  </h2>
+                  <p>{i.location}</p>
+                  {i.daily != null && (
+                    <p>
+                      {i.kind === 'CITY' ? 'From' : 'City stay from'} {i.currency}{' '}
+                      {i.daily.toLocaleString('en')} / day
+                    </p>
+                  )}
+                  <div className="mt-auto flex flex-wrap gap-2 pt-4">
                     <button
                       className={button}
-                      aria-label={'Compare ' + i.name}
-                      aria-pressed={compare.includes(i.path)}
-                      disabled={compare.length >= 3 && !compare.includes(i.path)}
-                      onClick={() =>
-                        update(
-                          'compare',
-                          (compare.includes(i.path)
-                            ? compare.filter((v) => v !== i.path)
-                            : [...compare, i.path]
-                          ).join(','),
-                        )
-                      }
+                      aria-pressed={saved.includes(i.path)}
+                      aria-label={'Favourite ' + i.name}
+                      onClick={() => toggle(i.path)}
                     >
-                      Compare
+                      {saved.includes(i.path) ? 'Saved' : 'Save'}
                     </button>
-                  )}
-                </div>
-              </li>
-            ))}
+                    {i.kind === 'CITY' && (
+                      <button
+                        className={button}
+                        aria-label={'Compare ' + i.name}
+                        aria-pressed={compare.includes(i.path)}
+                        disabled={compare.length >= 3 && !compare.includes(i.path)}
+                        onClick={() =>
+                          update(
+                            'compare',
+                            (compare.includes(i.path)
+                              ? compare.filter((v) => v !== i.path)
+                              : [...compare, i.path]
+                            ).join(','),
+                          )
+                        }
+                      >
+                        Compare
+                      </button>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
           <nav aria-label="Result pages" className="flex flex-wrap items-center gap-3">
             <button

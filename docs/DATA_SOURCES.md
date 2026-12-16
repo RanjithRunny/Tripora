@@ -24,6 +24,10 @@ Each link below identifies the file description revision used for review. The [m
 | sushi            | TechnoKittyCat  | [Store Bought Sushi Platter with Soy Sauce.jpg](https://commons.wikimedia.org/w/index.php?title=File:Store_Bought_Sushi_Platter_with_Soy_Sauce.jpg&oldid=1300212159) | CC0 1.0 |
 | soba             | 毒島みるく      | [Kakesoba of Tachiguisoba.jpg](https://commons.wikimedia.org/w/index.php?title=File:Kakesoba_of_Tachiguisoba.jpg&oldid=1129141953)                                   | CC0 1.0 |
 
+## Destination illustrations
+
+The [artwork manifest](../apps/web/src/data/destinationArt.json) maps 11 country and 110 country/city keys to illustration subjects. The WebP assets under `apps/web/public/destinations-art` were generated using OpenAI image generation and prepared with Sharp. These are illustrative scenes. Architecture, geography and details may differ from reality. The UI identifies AI artwork separately from the reviewed Commons photographs. It makes no photo licence or factual verification claim for generated artwork. See [media flow](diagrams/media-ingestion.md).
+
 ## Adding or replacing media
 
 1. Review rights and context before download. Keep source JPEGs in the ignored repository folder `.media-originals/<id>.jpg`. Record a new immutable ID for changed content. Inspect the source and compute its SHA-256 independently.

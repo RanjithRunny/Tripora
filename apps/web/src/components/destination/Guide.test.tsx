@@ -7,6 +7,28 @@ import { Budget } from '@/pages/CityPage';
 
 afterEach(cleanup);
 describe('destination guides', () => {
+  it('matches city art by country and keeps credited photographs distinct', () => {
+    expect(pictures([], 'india', 'agra')[0]).toMatchObject({
+      src: '/destinations-art/india/agra.webp',
+      credit: 'AI-generated illustration',
+    });
+    expect(pictures([], 'japan', 'agra')).toEqual([]);
+    const photos = pictures(
+      [
+        {
+          id: 'commons-noodles',
+          url: '/media/noodles-1280.webp',
+          altText: 'Noodles',
+          licenceStatus: 'RIGHTS_CLEARED',
+          attribution: 'Ermell',
+          verificationStatus: 'VERIFIED',
+        },
+      ],
+      'china',
+    );
+    expect(photos[0]?.src).toBe('/destinations-art/china.webp');
+    expect(photos[1]?.credit).toContain('Ermell');
+  });
   it('shows a loading status and retries an API failure', () => {
     const refetch = vi.fn().mockResolvedValue({});
     const { rerender } = render(<GuideState result={{ loading: true, refetch }} kind="Country" />);

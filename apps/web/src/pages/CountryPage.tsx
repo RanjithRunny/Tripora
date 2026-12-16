@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowUpRight, Languages, Coins, Landmark } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Card } from '@/components/ui/Card';
-import { ResponsiveImage } from '@/components/travel/ResponsiveImage';
+import { DestinationImage } from '@/components/travel/ResponsiveImage';
 import {
   Dishes,
   GuideState,
@@ -105,17 +105,13 @@ export function CountryPage() {
                   to={'/destinations/' + country.slug + '/' + city.slug}
                   className="group block overflow-hidden rounded-2xl bg-white shadow-card"
                 >
-                  {i < 2 && (
-                    <ResponsiveImage
-                      src={
-                        pictures(city.images, country.slug, city.slug)[0]?.src ??
-                        '/placeholders/destination.svg'
-                      }
-                      loading="lazy"
-                      alt=""
-                      className="aspect-[2/1] w-full object-cover"
-                    />
-                  )}
+                  <DestinationImage
+                    src={
+                      pictures(city.images, country.slug, city.slug)[0]?.src ??
+                      '/placeholders/destination.svg'
+                    }
+                    className="aspect-[2/1] w-full object-cover transition-transform group-hover:scale-[1.02]"
+                  />
                   <div className="flex items-center gap-4 p-5">
                     <span className="font-heading text-2xl text-primary/60">
                       {String(i + 1).padStart(2, '0')}

@@ -8,6 +8,8 @@ The format is based on Keep a Changelog, and this project follows Conventional C
 
 ### Added
 
+- Added labelled local illustrations for 11 countries and 110 cities across destination cards, search and guides.
+
 - Phase 10 adds filtered GraphQL discovery across four categories, keyboard suggestions, shareable comparisons, local favourites, SQLite indexes and opt-in Leaflet maps with accessible destination links.
 
 - Phase 09 adds Open-Meteo conditions, local seven-day forecasts, historical ERA5 charts, a holiday-aware visiting calendar and weather cache safeguards.

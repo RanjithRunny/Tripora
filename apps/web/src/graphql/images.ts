@@ -1,3 +1,4 @@
+import artwork from '../data/destinationArt.json';
 import records from '../../../../data/sources/photographs.json';
 import type { CoverFragment } from './generated';
 
@@ -33,14 +34,31 @@ export function approved(images: CoverFragment[]) {
       : [];
   });
 }
+const illustrations = new Map(Object.entries(artwork));
+export function illustration(key: string) {
+  const subject = illustrations.get(key);
+  if (!subject) return undefined;
+  return {
+    src: '/destinations-art/' + key + '.webp',
+    alt: 'Illustration of ' + subject,
+    credit: 'AI-generated illustration',
+  };
+}
+export function destinationPictures(images: CoverFragment[], key: string) {
+  const photos = approved(images);
+  const art = illustration(key);
+  const places = photos.filter((p) => p.kind === 'destination');
+  const context = photos.filter((p) => p.kind !== 'destination');
+  return [...places, ...(art ? [art] : []), ...context];
+}
 export function cover(
   item: { images: CoverFragment[]; slug: string },
   kind: 'country' | 'dish' | 'city' = 'country',
   countrySlug = '',
 ) {
-  const photo = approved(item.images)[0];
-  if (photo) return photo.src;
-  if (kind === 'dish') return '/placeholders/food.svg';
-  if (countrySlug === 'japan' && item.slug === 'tokyo') return '/guides/tokyo.jpg';
-  return '/placeholders/destination.svg';
+  if (kind === 'dish') return approved(item.images)[0]?.src ?? '/placeholders/food.svg';
+  return (
+    destinationPictures(item.images, kind === 'city' ? countrySlug + '/' + item.slug : item.slug)[0]
+      ?.src ?? '/placeholders/destination.svg'
+  );
 }
