@@ -1,9 +1,9 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 test('plan a Kyoto day trip and compare countries without a rate provider', async ({ page }) => {
   await page.route('**/graphql', async (route) => {
     if (route.request().postData()?.includes('PlannerExchange'))
       await route.fulfill({ json: { data: { exchangeRates: null } } });
-    else await route.continue();
+    else await route.fallback();
   });
   await page.goto('/destinations/japan/kyoto');
   await page.getByRole('link', { name: 'Plan a stay in Kyoto' }).click();
@@ -24,7 +24,7 @@ test('plan a Kyoto day trip and compare countries without a rate provider', asyn
 
 test('converts group totals and handles manual zero-night visits', async ({ page }) => {
   await page.route('**/graphql', async (route) => {
-    if (!route.request().postData()?.includes('PlannerExchange')) return route.continue();
+    if (!route.request().postData()?.includes('PlannerExchange')) return route.fallback();
     await route.fulfill({
       json: {
         data: {

@@ -11,5 +11,5 @@ flowchart LR
   P06 --> P07A[Phase 07A Tourism Content Infrastructure]
   P07A --> P07B[Phase 07B India]
   P07B --> P08[Phase 08 Travel Budget and Currency Calculator]
-  P08 --> P09[Phase 09 Testing and Release]
+  P08 --> P09[Phase 09 Weather, Climate and Best Time to Visit]
 ```

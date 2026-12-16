@@ -1,18 +1,11 @@
+import { WeatherGuide } from '@/components/destination/WeatherGuide';
 import { useQuery } from '@apollo/client/react';
 import { Link, useParams } from 'react-router-dom';
-import { CloudSun, BedDouble, Utensils } from 'lucide-react';
+import { BedDouble, Utensils } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import {
-  Dishes,
-  GuideState,
-  Hero,
-  Related,
-  Section,
-  review,
-  monthName,
-} from '@/components/destination/Guide';
+import { Dishes, GuideState, Hero, Related, Section, review } from '@/components/destination/Guide';
 import { Gallery, pictures } from '@/components/destination/Gallery';
 import { CityDetailDocument, type CityDetailQuery } from '@/graphql/generated';
 
@@ -74,42 +67,6 @@ export function Budget({ budget }: { budget: Guide['budgets'][number] | undefine
     </>
   );
 }
-function Climate({ rows }: { rows: Guide['climates'] }) {
-  const temp = (value?: number | null) => (value == null ? '—' : value / 10 + ' °C');
-  if (!rows.length) return <p>No historical observations available.</p>;
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">
-        <caption className="pb-4 text-left">Monthly averages · A dash means no record.</caption>
-        <thead>
-          <tr>
-            {['Month', 'Low', 'High', 'Rain', 'Review'].map((label) => (
-              <th className="p-2" scope="col" key={label}>
-                {label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.id} className="border-t border-primary/15">
-              <th className="py-4 pl-2" scope="row">
-                {monthName(row.month)}
-              </th>
-              <td className="p-2">{temp(row.averageLowCelsiusTenths)}</td>
-              <td className="p-2">{temp(row.averageHighCelsiusTenths)}</td>
-              <td className="p-2">
-                {row.rainfallMillimetres == null ? '—' : row.rainfallMillimetres + ' mm'}
-              </td>
-              <td className="p-2">{review(row.verificationStatus)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 export function CityPage() {
   const { countrySlug = '', citySlug = '' } = useParams();
   const result = useQuery(CityDetailDocument, { variables: { countrySlug, citySlug } });
@@ -147,6 +104,7 @@ export function CityPage() {
           'Budget',
           'Weather',
           'Climate',
+          'Seasons',
           'Planning',
           'Tips',
           'Explore',
@@ -218,33 +176,12 @@ export function CityPage() {
             Plan a stay in {city.name}
           </Link>
         </Section>
-        <Section id="Weather" title="Best visiting months">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div>
-              {city.bestVisitMonths.length ? (
-                city.bestVisitMonths.map((item) => (
-                  <div key={item.id} className="mb-4">
-                    <h3 className="mb-2 font-heading text-2xl">{monthName(item.month)}</h3>
-                    <Badge>{review(item.verificationStatus)}</Badge>
-                    <p className="mt-2">{item.reason}</p>
-                  </div>
-                ))
-              ) : (
-                <p>No recommended months recorded.</p>
-              )}
-            </div>
-            <Card className="flex items-center gap-5 p-6">
-              <CloudSun size={40} aria-hidden />
-              <div>
-                <h3 className="font-semibold">Current weather</h3>
-                <p>Live conditions are unavailable.</p>
-              </div>
-            </Card>
-          </div>
-        </Section>
-        <Section id="Climate" title="Historical climate">
-          <Climate rows={city.climates} />
-        </Section>
+        <WeatherGuide
+          key={base + '/' + citySlug}
+          countrySlug={countrySlug}
+          citySlug={citySlug}
+          city={city}
+        />
         <Section id="Planning" title="What to weigh up">
           <div className="grid gap-6 md:grid-cols-2">
             {[true, false].map((positive) => {

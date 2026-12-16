@@ -224,3 +224,45 @@ query Planning {
 ```
 
 Set FX_URL to a trusted HTTPS endpoint returning a JSON array of Frankfurter v2 rows with base EUR, three-letter quote, positive numeric rate and ISO date. Use a filtered list of fiat currencies as in .env.example. The default timeout is 7000 ms (FX_TIMEOUT_MS) and cache lifetime is 3600 seconds (FX_TTL_SECONDS). At retrieval the service excludes future quotes and quotes at least seven days old. See [conversion and caching](diagrams/budget-planner.md).
+
+## Phase 09 weather queries
+
+Both queries accept existing country and city slugs. Each returns null for an unknown city, missing location, disabled provider or unavailable response. Malformed slugs produce BAD_USER_INPUT. observedAt is the model timestamp and fetchedAt records retrieval. Both use UTC. Forecast dates, sunrise and sunset use the returned IANA timezone. Temperatures are Celsius, wind speed is km/h, humidity is a percentage and monthly rain uses mm.
+
+```graphql
+query WeatherExample {
+  cityWeather(countrySlug: "japan", citySlug: "kyoto") {
+    timezone
+    temperature
+    feelsLike
+    humidity
+    windSpeed
+    condition
+    stale
+    observedAt
+    fetchedAt
+    source
+    days {
+      date
+      low
+      high
+      condition
+      sunrise
+      sunset
+    }
+  }
+  climateHistory(countrySlug: "japan", citySlug: "kyoto") {
+    source
+    period
+    fetchedAt
+    months {
+      month
+      low
+      high
+      rainfall
+    }
+  }
+}
+```
+
+The UI requests history on demand. Keep cityClimate for separately sourced catalogue readings. [Weather flow](diagrams/weather.md) covers the caches and stale policy.

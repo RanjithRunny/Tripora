@@ -66,6 +66,37 @@ export type CityDish = {
   rank: Scalars['Int']['output'];
 };
 
+export type CityWeather = {
+  __typename?: 'CityWeather';
+  condition: Scalars['String']['output'];
+  days: Array<WeatherDay>;
+  feelsLike: Scalars['Float']['output'];
+  fetchedAt: Scalars['String']['output'];
+  humidity: Scalars['Int']['output'];
+  observedAt: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+  stale: Scalars['Boolean']['output'];
+  temperature: Scalars['Float']['output'];
+  timezone: Scalars['String']['output'];
+  windSpeed: Scalars['Float']['output'];
+};
+
+export type ClimateAverage = {
+  __typename?: 'ClimateAverage';
+  high: Scalars['Float']['output'];
+  low: Scalars['Float']['output'];
+  month: Scalars['Int']['output'];
+  rainfall: Scalars['Float']['output'];
+};
+
+export type ClimateHistory = {
+  __typename?: 'ClimateHistory';
+  fetchedAt: Scalars['String']['output'];
+  months: Array<ClimateAverage>;
+  period: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+};
+
 export type Country = {
   __typename?: 'Country';
   cities: Array<City>;
@@ -181,6 +212,8 @@ export type Query = {
   city?: Maybe<City>;
   cityBudget: Array<DailyBudget>;
   cityClimate: Array<MonthlyClimate>;
+  cityWeather?: Maybe<CityWeather>;
+  climateHistory?: Maybe<ClimateHistory>;
   countries: Array<Country>;
   country?: Maybe<Country>;
   dish?: Maybe<Dish>;
@@ -209,6 +242,16 @@ export type QueryCityBudgetArgs = {
 };
 
 export type QueryCityClimateArgs = {
+  citySlug: Scalars['String']['input'];
+  countrySlug: Scalars['String']['input'];
+};
+
+export type QueryCityWeatherArgs = {
+  citySlug: Scalars['String']['input'];
+  countrySlug: Scalars['String']['input'];
+};
+
+export type QueryClimateHistoryArgs = {
   citySlug: Scalars['String']['input'];
   countrySlug: Scalars['String']['input'];
 };
@@ -287,6 +330,16 @@ export type TravelInsight = {
 };
 
 export type VerificationStatus = 'DEMONSTRATION' | 'ESTIMATED' | 'VERIFIED';
+
+export type WeatherDay = {
+  __typename?: 'WeatherDay';
+  condition: Scalars['String']['output'];
+  date: Scalars['String']['output'];
+  high: Scalars['Float']['output'];
+  low: Scalars['Float']['output'];
+  sunrise: Scalars['String']['output'];
+  sunset: Scalars['String']['output'];
+};
 
 export type CoverFragment = {
   __typename?: 'MediaAsset';
@@ -908,6 +961,59 @@ export type PlannerExchangeQuery = {
     fetchedAt: string;
     stale: boolean;
     rates: Array<{ __typename?: 'ExchangeRate'; quote: string; rate: number; date: string }>;
+  } | null;
+};
+
+export type LocalWeatherQueryVariables = Exact<{
+  countrySlug: Scalars['String']['input'];
+  citySlug: Scalars['String']['input'];
+}>;
+
+export type LocalWeatherQuery = {
+  __typename?: 'Query';
+  cityWeather?: {
+    __typename?: 'CityWeather';
+    timezone: string;
+    observedAt: string;
+    fetchedAt: string;
+    stale: boolean;
+    temperature: number;
+    feelsLike: number;
+    condition: string;
+    humidity: number;
+    windSpeed: number;
+    source: string;
+    days: Array<{
+      __typename?: 'WeatherDay';
+      date: string;
+      low: number;
+      high: number;
+      condition: string;
+      sunrise: string;
+      sunset: string;
+    }>;
+  } | null;
+};
+
+export type ClimateHistoryQueryVariables = Exact<{
+  countrySlug: Scalars['String']['input'];
+  citySlug: Scalars['String']['input'];
+}>;
+
+export type ClimateHistoryQuery = {
+  __typename?: 'Query';
+  climateHistory?: {
+    __typename?: 'ClimateHistory';
+    period: string;
+    source: string;
+    fetchedAt: string;
+    months: Array<{
+      __typename?: 'ClimateAverage';
+      month: number;
+      high: number;
+      low: number;
+      rainfall: number;
+    }>;
   } | null;
 };
 
@@ -2875,3 +2981,152 @@ export const PlannerExchangeDocument = {
     },
   ],
 } as unknown as DocumentNode<PlannerExchangeQuery, PlannerExchangeQueryVariables>;
+export const LocalWeatherDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'LocalWeather' },
+      variableDefinitions: [
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'countrySlug' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } },
+          },
+        },
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'citySlug' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'cityWeather' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'countrySlug' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'countrySlug' } },
+              },
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'citySlug' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'citySlug' } },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'timezone' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'observedAt' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'fetchedAt' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'stale' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'temperature' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'feelsLike' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'condition' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'humidity' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'windSpeed' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'source' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'days' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'date' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'low' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'high' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'condition' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'sunrise' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'sunset' } },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<LocalWeatherQuery, LocalWeatherQueryVariables>;
+export const ClimateHistoryDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'ClimateHistory' },
+      variableDefinitions: [
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'countrySlug' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } },
+          },
+        },
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'citySlug' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'climateHistory' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'countrySlug' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'countrySlug' } },
+              },
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'citySlug' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'citySlug' } },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'period' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'source' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'fetchedAt' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'months' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'month' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'high' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'low' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'rainfall' } },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<ClimateHistoryQuery, ClimateHistoryQueryVariables>;

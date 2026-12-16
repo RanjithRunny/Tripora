@@ -11,7 +11,7 @@ flowchart LR
   P06 --> P07A[Phase 07A Tourism Content Infrastructure]
   P07A --> P07B[Phase 07B India]
   P07B --> P08[Phase 08 Travel Budget and Currency Calculator]
-  P08 --> P09[Phase 09 Testing and Release]
+  P08 --> P09[Phase 09 Weather, Climate and Best Time to Visit]
 ```
 
 ## Phase 00 — Foundation
@@ -57,3 +57,7 @@ Research ten destinations and their menus using the editorial pipeline. See [Ind
 ## Phase 08 - Travel budget and currency calculator
 
 Plan accommodation and meals with [currency conversion and comparisons](diagrams/budget-planner.md).
+
+## Phase 09 - Weather, climate and best time to visit
+
+See the [weather integration and cache diagrams](diagrams/weather.md).

@@ -51,3 +51,11 @@ The [India research notes](INDIA_RESEARCH.md) list ten city references, the clim
 ## Travel budget scenarios
 
 The [India estimates](INDIA_RESEARCH.md) remain staged. UK and Japan seeds are unverified examples. The default [Frankfurter v2 reference rates](https://frankfurter.dev/) are indicative. Actual card spreads, fees and booking prices can differ. The planner shows the provider hostname, retrieval time and relevant quote dates. Only the server requests the configured quote list. No trip details are sent to the provider.
+
+## Weather research and operation
+
+Reviewed 15 December 2026. [Open-Meteo terms](https://open-meteo.com/en/terms) limit the free hosted API to non-commercial use below 600 calls per minute, 5,000 per hour and 10,000 per day. [Pricing and usage](https://open-meteo.com/en/pricing) require a paid licence for commercial operation and Professional or higher for historical weather. Check the current agreement before deployment. The free-service limits apply even when data licensing permits reuse.
+
+Use [Open-Meteo forecasts](https://open-meteo.com/en/docs) and [historical ERA5 data](https://open-meteo.com/en/docs/historical-weather-api) with visible provider credit, a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) link and notices of localisation, aggregation and rounding. Retain attribution in downstream displays. The [GeoNames extract](../data/sources/weather-locations.json) selects coordinates and IANA zones from [cities15000 and cities1000](https://download.geonames.org/export/dump/) under [GeoNames attribution terms](https://www.geonames.org/export/). Names were matched within countries, using alternate names and population to disambiguate. Interlaken and Queenstown came from cities1000. Coordinates are approximate city centres.
+
+The [national event register](../apps/web/src/data/seasonalEvents.json) links the public source for each country. Review the holiday calendar each year and confirm exact dates locally. Crowd weighting is a planning assumption. No live attendance feed is connected.

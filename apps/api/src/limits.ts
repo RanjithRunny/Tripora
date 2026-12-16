@@ -3,6 +3,8 @@ import { GraphQLError, Kind, type ValidationRule, type SelectionSetNode } from '
 const lists = new Set([
   'budgetCities',
   'rates',
+  'days',
+  'months',
   'countries',
   'cities',
   'dishes',

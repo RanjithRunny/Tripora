@@ -29,7 +29,43 @@ type ExchangeSnapshot {
   stale: Boolean!
   rates: [ExchangeRate!]!
 }
+
+type WeatherDay {
+  date: String!
+  low: Float!
+  high: Float!
+  condition: String!
+  sunrise: String!
+  sunset: String!
+}
+type CityWeather {
+  timezone: String!
+  observedAt: String!
+  fetchedAt: String!
+  stale: Boolean!
+  temperature: Float!
+  feelsLike: Float!
+  condition: String!
+  humidity: Int!
+  windSpeed: Float!
+  days: [WeatherDay!]!
+  source: String!
+}
+type ClimateAverage {
+  month: Int!
+  high: Float!
+  low: Float!
+  rainfall: Float!
+}
+type ClimateHistory {
+  period: String!
+  source: String!
+  fetchedAt: String!
+  months: [ClimateAverage!]!
+}
 type Query {
+  cityWeather(countrySlug: String!, citySlug: String!): CityWeather
+  climateHistory(countrySlug: String!, citySlug: String!): ClimateHistory
   exchangeRates: ExchangeSnapshot
   budgetCities: [City!]!
   countries(

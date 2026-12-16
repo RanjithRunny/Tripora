@@ -86,3 +86,7 @@ Run `pnpm content:validate` and `pnpm content:coverage` to inspect research gaps
 ## Budget planner
 
 Run `pnpm db:generate`, apply local migrations with `pnpm --filter @globetales/database migrate:deploy` using your configured demo DATABASE_URL, then run `pnpm db:seed` and `pnpm dev`. Open [Budget planner](http://localhost:5173/budget-planner). [Provider settings](docs/API_DESIGN.md) are optional. City comparisons use demonstration rates in development. For other destinations enter your own room and food ranges.
+
+## Weather configuration
+
+Open a city guide and select Weather. Development defaults to WEATHER_MODE=noncommercial. Production and tests default to off. Use WEATHER_MODE=customer and a server-only OPEN_METEO_API_KEY for commercial use. The archive requires a Professional or higher subscription. WEATHER_TIMEOUT_MS defaults to 7500 per attempt. Keep secrets out of Vite variables and version control. A single-process quota guard counts one unit per forecast and 262 per archive attempt. For multiple workers coordinate quotas externally. See [terms and attribution](docs/DATA_SOURCES.md) and [cache behaviour](docs/diagrams/weather.md).
