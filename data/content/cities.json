@@ -1,0 +1,728 @@
+[
+  {
+    "country": "japan",
+    "slug": "kyoto",
+    "name": "Kyoto",
+    "state": "DRAFT"
+  },
+  {
+    "country": "japan",
+    "slug": "tokyo",
+    "name": "Tokyo",
+    "state": "DRAFT"
+  },
+  {
+    "country": "japan",
+    "slug": "osaka",
+    "name": "Osaka",
+    "state": "DRAFT"
+  },
+  {
+    "country": "japan",
+    "slug": "nara",
+    "name": "Nara",
+    "state": "DRAFT"
+  },
+  {
+    "country": "japan",
+    "slug": "hiroshima",
+    "name": "Hiroshima",
+    "state": "DRAFT"
+  },
+  {
+    "country": "japan",
+    "slug": "sapporo",
+    "name": "Sapporo",
+    "state": "DRAFT"
+  },
+  {
+    "country": "japan",
+    "slug": "kanazawa",
+    "name": "Kanazawa",
+    "state": "DRAFT"
+  },
+  {
+    "country": "japan",
+    "slug": "kobe",
+    "name": "Kobe",
+    "state": "DRAFT"
+  },
+  {
+    "country": "japan",
+    "slug": "yokohama",
+    "name": "Yokohama",
+    "state": "DRAFT"
+  },
+  {
+    "country": "japan",
+    "slug": "fukuoka",
+    "name": "Fukuoka",
+    "state": "DRAFT"
+  },
+  {
+    "country": "india",
+    "slug": "jaipur",
+    "name": "Jaipur",
+    "state": "VERIFIED",
+    "latitude": 26.915,
+    "longitude": 75.82,
+    "summary": "In Rajasthan's capital, compare the street-facing windows of the old city with the hilltop defences of Amber.",
+    "source": "india-jaipur",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "country": "india",
+    "slug": "varanasi",
+    "name": "Varanasi",
+    "state": "VERIFIED",
+    "latitude": 25.31889,
+    "longitude": 83.01278,
+    "summary": "Stone steps connect the old lanes of Varanasi to the Ganges. The ghats are places of worship and everyday activity.",
+    "source": "india-varanasi",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "country": "india",
+    "slug": "delhi",
+    "name": "Delhi",
+    "state": "VERIFIED",
+    "latitude": 28.61,
+    "longitude": 77.23,
+    "summary": "Explore Delhi through two eras of architecture, from the Qutb complex to the Mughal walls of Old Delhi.",
+    "source": "india-delhi",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "country": "india",
+    "slug": "mumbai",
+    "name": "Mumbai",
+    "state": "VERIFIED",
+    "latitude": 19.07611,
+    "longitude": 72.8775,
+    "summary": "Mumbai faces the Arabian Sea. Follow its waterfront from an open sweep of promenade to the arch at the harbour.",
+    "source": "india-mumbai",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "country": "india",
+    "slug": "agra",
+    "name": "Agra",
+    "state": "VERIFIED",
+    "latitude": 27.18,
+    "longitude": 78.02,
+    "summary": "Mughal builders shaped Agra along the Yamuna. A mausoleum and a fortified palace show two different uses of monumental architecture.",
+    "source": "india-agra",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "country": "india",
+    "slug": "kochi",
+    "name": "Kochi",
+    "state": "VERIFIED",
+    "latitude": 9.931194,
+    "longitude": 76.267306,
+    "summary": "Kochi is a port on the Kerala coast. Start at Fort Kochi Beach and contrast the waterfront with the collections at Hill Palace.",
+    "source": "india-kochi",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "country": "india",
+    "slug": "kolkata",
+    "name": "Kolkata",
+    "state": "VERIFIED",
+    "latitude": 22.5675,
+    "longitude": 88.37,
+    "summary": "Kolkata stands on the Hooghly. Its memorials and working river crossings tell different stories about the city.",
+    "source": "india-kolkata",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "country": "india",
+    "slug": "chennai",
+    "name": "Chennai",
+    "state": "VERIFIED",
+    "latitude": 13.0825,
+    "longitude": 80.275,
+    "summary": "Chennai lies on the Bay of Bengal. Pair a beach walk with a look at the fort around which the English settlement grew.",
+    "source": "india-chennai",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "country": "india",
+    "slug": "hyderabad",
+    "name": "Hyderabad",
+    "state": "DRAFT"
+  },
+  {
+    "country": "india",
+    "slug": "udaipur",
+    "name": "Udaipur",
+    "state": "VERIFIED",
+    "latitude": 24.58,
+    "longitude": 73.68,
+    "summary": "Udaipur in Rajasthan grew around lakes and palaces. The edge of Lake Pichola offers a way to read the city's royal history.",
+    "source": "india-udaipur",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "country": "china",
+    "slug": "beijing",
+    "name": "Beijing",
+    "state": "DRAFT"
+  },
+  {
+    "country": "china",
+    "slug": "shanghai",
+    "name": "Shanghai",
+    "state": "DRAFT"
+  },
+  {
+    "country": "china",
+    "slug": "chengdu",
+    "name": "Chengdu",
+    "state": "DRAFT"
+  },
+  {
+    "country": "china",
+    "slug": "xian",
+    "name": "Xian",
+    "state": "DRAFT"
+  },
+  {
+    "country": "china",
+    "slug": "hangzhou",
+    "name": "Hangzhou",
+    "state": "DRAFT"
+  },
+  {
+    "country": "china",
+    "slug": "suzhou",
+    "name": "Suzhou",
+    "state": "DRAFT"
+  },
+  {
+    "country": "china",
+    "slug": "guangzhou",
+    "name": "Guangzhou",
+    "state": "DRAFT"
+  },
+  {
+    "country": "china",
+    "slug": "guilin",
+    "name": "Guilin",
+    "state": "DRAFT"
+  },
+  {
+    "country": "china",
+    "slug": "shenzhen",
+    "name": "Shenzhen",
+    "state": "DRAFT"
+  },
+  {
+    "country": "china",
+    "slug": "nanjing",
+    "name": "Nanjing",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-kingdom",
+    "slug": "london",
+    "name": "London",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-kingdom",
+    "slug": "edinburgh",
+    "name": "Edinburgh",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-kingdom",
+    "slug": "bath",
+    "name": "Bath",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-kingdom",
+    "slug": "york",
+    "name": "York",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-kingdom",
+    "slug": "liverpool",
+    "name": "Liverpool",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-kingdom",
+    "slug": "manchester",
+    "name": "Manchester",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-kingdom",
+    "slug": "oxford",
+    "name": "Oxford",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-kingdom",
+    "slug": "cardiff",
+    "name": "Cardiff",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-kingdom",
+    "slug": "belfast",
+    "name": "Belfast",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-kingdom",
+    "slug": "glasgow",
+    "name": "Glasgow",
+    "state": "DRAFT"
+  },
+  {
+    "country": "italy",
+    "slug": "rome",
+    "name": "Rome",
+    "state": "DRAFT"
+  },
+  {
+    "country": "italy",
+    "slug": "florence",
+    "name": "Florence",
+    "state": "DRAFT"
+  },
+  {
+    "country": "italy",
+    "slug": "venice",
+    "name": "Venice",
+    "state": "DRAFT"
+  },
+  {
+    "country": "italy",
+    "slug": "milan",
+    "name": "Milan",
+    "state": "DRAFT"
+  },
+  {
+    "country": "italy",
+    "slug": "naples",
+    "name": "Naples",
+    "state": "DRAFT"
+  },
+  {
+    "country": "italy",
+    "slug": "turin",
+    "name": "Turin",
+    "state": "DRAFT"
+  },
+  {
+    "country": "italy",
+    "slug": "bologna",
+    "name": "Bologna",
+    "state": "DRAFT"
+  },
+  {
+    "country": "italy",
+    "slug": "verona",
+    "name": "Verona",
+    "state": "DRAFT"
+  },
+  {
+    "country": "italy",
+    "slug": "palermo",
+    "name": "Palermo",
+    "state": "DRAFT"
+  },
+  {
+    "country": "italy",
+    "slug": "genoa",
+    "name": "Genoa",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-states",
+    "slug": "new-york",
+    "name": "New York",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-states",
+    "slug": "san-francisco",
+    "name": "San Francisco",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-states",
+    "slug": "chicago",
+    "name": "Chicago",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-states",
+    "slug": "boston",
+    "name": "Boston",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-states",
+    "slug": "seattle",
+    "name": "Seattle",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-states",
+    "slug": "new-orleans",
+    "name": "New Orleans",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-states",
+    "slug": "miami",
+    "name": "Miami",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-states",
+    "slug": "los-angeles",
+    "name": "Los Angeles",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-states",
+    "slug": "washington",
+    "name": "Washington",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-states",
+    "slug": "philadelphia",
+    "name": "Philadelphia",
+    "state": "DRAFT"
+  },
+  {
+    "country": "switzerland",
+    "slug": "zurich",
+    "name": "Zurich",
+    "state": "DRAFT"
+  },
+  {
+    "country": "switzerland",
+    "slug": "lucerne",
+    "name": "Lucerne",
+    "state": "DRAFT"
+  },
+  {
+    "country": "switzerland",
+    "slug": "bern",
+    "name": "Bern",
+    "state": "DRAFT"
+  },
+  {
+    "country": "switzerland",
+    "slug": "geneva",
+    "name": "Geneva",
+    "state": "DRAFT"
+  },
+  {
+    "country": "switzerland",
+    "slug": "basel",
+    "name": "Basel",
+    "state": "DRAFT"
+  },
+  {
+    "country": "switzerland",
+    "slug": "lausanne",
+    "name": "Lausanne",
+    "state": "DRAFT"
+  },
+  {
+    "country": "switzerland",
+    "slug": "lugano",
+    "name": "Lugano",
+    "state": "DRAFT"
+  },
+  {
+    "country": "switzerland",
+    "slug": "interlaken",
+    "name": "Interlaken",
+    "state": "DRAFT"
+  },
+  {
+    "country": "switzerland",
+    "slug": "montreux",
+    "name": "Montreux",
+    "state": "DRAFT"
+  },
+  {
+    "country": "switzerland",
+    "slug": "st-gallen",
+    "name": "St Gallen",
+    "state": "DRAFT"
+  },
+  {
+    "country": "malaysia",
+    "slug": "kuala-lumpur",
+    "name": "Kuala Lumpur",
+    "state": "DRAFT"
+  },
+  {
+    "country": "malaysia",
+    "slug": "george-town",
+    "name": "George Town",
+    "state": "DRAFT"
+  },
+  {
+    "country": "malaysia",
+    "slug": "melaka",
+    "name": "Melaka",
+    "state": "DRAFT"
+  },
+  {
+    "country": "malaysia",
+    "slug": "ipoh",
+    "name": "Ipoh",
+    "state": "DRAFT"
+  },
+  {
+    "country": "malaysia",
+    "slug": "kuching",
+    "name": "Kuching",
+    "state": "DRAFT"
+  },
+  {
+    "country": "malaysia",
+    "slug": "kota-kinabalu",
+    "name": "Kota Kinabalu",
+    "state": "DRAFT"
+  },
+  {
+    "country": "malaysia",
+    "slug": "johor-bahru",
+    "name": "Johor Bahru",
+    "state": "DRAFT"
+  },
+  {
+    "country": "malaysia",
+    "slug": "shah-alam",
+    "name": "Shah Alam",
+    "state": "DRAFT"
+  },
+  {
+    "country": "malaysia",
+    "slug": "miri",
+    "name": "Miri",
+    "state": "DRAFT"
+  },
+  {
+    "country": "malaysia",
+    "slug": "kuala-terengganu",
+    "name": "Kuala Terengganu",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-arab-emirates",
+    "slug": "dubai",
+    "name": "Dubai",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-arab-emirates",
+    "slug": "abu-dhabi",
+    "name": "Abu Dhabi",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-arab-emirates",
+    "slug": "sharjah",
+    "name": "Sharjah",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-arab-emirates",
+    "slug": "ajman",
+    "name": "Ajman",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-arab-emirates",
+    "slug": "al-ain",
+    "name": "Al Ain",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-arab-emirates",
+    "slug": "fujairah",
+    "name": "Fujairah",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-arab-emirates",
+    "slug": "ras-al-khaimah",
+    "name": "Ras Al Khaimah",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-arab-emirates",
+    "slug": "khor-fakkan",
+    "name": "Khor Fakkan",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-arab-emirates",
+    "slug": "umm-al-quwain",
+    "name": "Umm Al Quwain",
+    "state": "DRAFT"
+  },
+  {
+    "country": "united-arab-emirates",
+    "slug": "kalba",
+    "name": "Kalba",
+    "state": "DRAFT"
+  },
+  {
+    "country": "australia",
+    "slug": "sydney",
+    "name": "Sydney",
+    "state": "DRAFT"
+  },
+  {
+    "country": "australia",
+    "slug": "melbourne",
+    "name": "Melbourne",
+    "state": "DRAFT"
+  },
+  {
+    "country": "australia",
+    "slug": "brisbane",
+    "name": "Brisbane",
+    "state": "DRAFT"
+  },
+  {
+    "country": "australia",
+    "slug": "perth",
+    "name": "Perth",
+    "state": "DRAFT"
+  },
+  {
+    "country": "australia",
+    "slug": "adelaide",
+    "name": "Adelaide",
+    "state": "DRAFT"
+  },
+  {
+    "country": "australia",
+    "slug": "hobart",
+    "name": "Hobart",
+    "state": "DRAFT"
+  },
+  {
+    "country": "australia",
+    "slug": "darwin",
+    "name": "Darwin",
+    "state": "DRAFT"
+  },
+  {
+    "country": "australia",
+    "slug": "canberra",
+    "name": "Canberra",
+    "state": "DRAFT"
+  },
+  {
+    "country": "australia",
+    "slug": "cairns",
+    "name": "Cairns",
+    "state": "DRAFT"
+  },
+  {
+    "country": "australia",
+    "slug": "gold-coast",
+    "name": "Gold Coast",
+    "state": "DRAFT"
+  },
+  {
+    "country": "new-zealand",
+    "slug": "auckland",
+    "name": "Auckland",
+    "state": "DRAFT"
+  },
+  {
+    "country": "new-zealand",
+    "slug": "queenstown",
+    "name": "Queenstown",
+    "state": "DRAFT"
+  },
+  {
+    "country": "new-zealand",
+    "slug": "wellington",
+    "name": "Wellington",
+    "state": "DRAFT"
+  },
+  {
+    "country": "new-zealand",
+    "slug": "christchurch",
+    "name": "Christchurch",
+    "state": "DRAFT"
+  },
+  {
+    "country": "new-zealand",
+    "slug": "rotorua",
+    "name": "Rotorua",
+    "state": "DRAFT"
+  },
+  {
+    "country": "new-zealand",
+    "slug": "dunedin",
+    "name": "Dunedin",
+    "state": "DRAFT"
+  },
+  {
+    "country": "new-zealand",
+    "slug": "napier",
+    "name": "Napier",
+    "state": "DRAFT"
+  },
+  {
+    "country": "new-zealand",
+    "slug": "hamilton",
+    "name": "Hamilton",
+    "state": "DRAFT"
+  },
+  {
+    "country": "new-zealand",
+    "slug": "nelson",
+    "name": "Nelson",
+    "state": "DRAFT"
+  },
+  {
+    "country": "new-zealand",
+    "slug": "tauranga",
+    "name": "Tauranga",
+    "state": "DRAFT"
+  },
+  {
+    "country": "india",
+    "slug": "bengaluru",
+    "name": "Bengaluru",
+    "latitude": 12.97889,
+    "longitude": 77.59167,
+    "summary": "Karnataka's capital, also called Bangalore, combines a technology economy with public gardens and a busy theatre scene.",
+    "source": "india-bengaluru",
+    "state": "VERIFIED",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  }
+]

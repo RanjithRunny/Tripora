@@ -70,6 +70,7 @@ model City {
   @@index([countryId])
   @@index([verificationStatus])
   @@index([sourceId])
+  @@index([name, id])
 }
 
 model Dish {
@@ -87,6 +88,7 @@ model Dish {
 
   @@index([verificationStatus])
   @@index([sourceId])
+  @@index([name, id])
 }
 
 model CityDish {
@@ -121,6 +123,7 @@ model Attraction {
   @@unique([cityId, rank])
   @@index([cityId])
   @@index([sourceId])
+  @@index([name, id])
 }
 
 model MediaAsset {
@@ -196,6 +199,9 @@ model DailyBudget {
   verificationStatus    VerificationStatus @default(DEMONSTRATION)
   sourceId              String?
   source                DataSource?        @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  methodology           String?
+  verifiedAt            DateTime?
+  validUntil            DateTime?
   effectiveFrom         DateTime?
   createdAt             DateTime           @default(now())
   updatedAt             DateTime           @updatedAt
@@ -203,6 +209,7 @@ model DailyBudget {
   @@unique([cityId, currencyCode, effectiveFrom])
   @@index([cityId])
   @@index([verificationStatus])
+  @@index([currencyCode, cityId, effectiveFrom])
 }
 
 model MonthlyClimate {
@@ -240,6 +247,7 @@ model BestVisitMonth {
   @@unique([cityId, month])
   @@unique([cityId, rank])
   @@index([sourceId])
+  @@index([month, cityId])
 }
 
 model TravelInsight {
@@ -315,4 +323,21 @@ model WeatherForecast {
 
   @@id([cityId, validAt, issuedAt])
   @@index([sourceId])
+}
+
+enum EditorialState {
+  DRAFT
+  VERIFIED
+  PUBLISHED
+}
+
+model ContentEntry {
+  key       String         @id
+  kind      String
+  state     EditorialState
+  payload   Json
+  digest    String
+  updatedAt DateTime       @updatedAt
+
+  @@index([kind, state])
 }

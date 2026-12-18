@@ -16,9 +16,111 @@ enum SearchKind {
   COUNTRY
   CITY
   DISH
+  ATTRACTION
 }
 
+type ExchangeRate {
+  quote: String!
+  rate: Float!
+  date: String!
+}
+type ExchangeSnapshot {
+  provider: String!
+  fetchedAt: String!
+  stale: Boolean!
+  rates: [ExchangeRate!]!
+}
+
+type WeatherDay {
+  date: String!
+  low: Float!
+  high: Float!
+  condition: String!
+  sunrise: String!
+  sunset: String!
+}
+type CityWeather {
+  timezone: String!
+  observedAt: String!
+  fetchedAt: String!
+  stale: Boolean!
+  temperature: Float!
+  feelsLike: Float!
+  condition: String!
+  humidity: Int!
+  windSpeed: Float!
+  days: [WeatherDay!]!
+  source: String!
+}
+type ClimateAverage {
+  month: Int!
+  high: Float!
+  low: Float!
+  rainfall: Float!
+}
+type ClimateHistory {
+  period: String!
+  source: String!
+  fetchedAt: String!
+  months: [ClimateAverage!]!
+}
+enum DiscoverySort {
+  EDITORIAL
+  NAME
+  BUDGET
+}
+enum TravelStyle {
+  Budget
+  Comfortable
+  Luxury
+}
+enum Diet {
+  VEGAN
+  VEGETARIAN
+  HALAL
+}
+input DiscoveryInput {
+  query: String
+  kind: SearchKind
+  country: String
+  continent: String
+  month: Int
+  style: TravelStyle
+  currency: String
+  maximum: Float
+  diet: Diet
+  sort: DiscoverySort
+  saved: [String!]
+  limit: Int
+  offset: Int
+}
+type DiscoveryPage {
+  total: Int!
+  items: [DiscoveryItem!]!
+  points: [MapPoint!]!
+}
+type MapPoint {
+  name: String!
+  path: String!
+  latitude: Float!
+  longitude: Float!
+  country: Boolean!
+}
+type DiscoveryItem {
+  path: String!
+  kind: SearchKind!
+  name: String!
+  location: String
+  daily: Float
+  currency: String
+  verificationStatus: VerificationStatus!
+}
 type Query {
+  discovery(input: DiscoveryInput!): DiscoveryPage!
+  cityWeather(countrySlug: String!, citySlug: String!): CityWeather
+  climateHistory(countrySlug: String!, citySlug: String!): ClimateHistory
+  exchangeRates: ExchangeSnapshot
+  budgetCities: [City!]!
   countries(
     continent: String
     query: String
@@ -75,6 +177,7 @@ type Country {
   source: Source
 }
 type City {
+  point: MapPoint
   id: ID!
   slug: String!
   name: String!
@@ -155,6 +258,9 @@ type DailyBudget {
   accommodationMaxMinor: Int!
   foodMinMinor: Int!
   foodMaxMinor: Int!
+  methodology: String
+  verifiedAt: String
+  validUntil: String
   effectiveFrom: String
   verificationStatus: VerificationStatus!
   source: Source

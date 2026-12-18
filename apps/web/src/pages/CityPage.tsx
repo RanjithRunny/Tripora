@@ -1,24 +1,26 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { DestinationMap } from '@/components/destination/DestinationMap';
+import { WeatherGuide } from '@/components/destination/WeatherGuide';
 import { useQuery } from '@apollo/client/react';
 import { Link, useParams } from 'react-router-dom';
-import { CloudSun, BedDouble, Utensils } from 'lucide-react';
+import { BedDouble, Utensils } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import {
-  Dishes,
-  GuideState,
-  Hero,
-  Related,
-  Section,
-  review,
-  monthName,
-} from '@/components/destination/Guide';
+import { Dishes, GuideState, Hero, Related, Section, review } from '@/components/destination/Guide';
 import { Gallery, pictures } from '@/components/destination/Gallery';
 import { CityDetailDocument, type CityDetailQuery } from '@/graphql/generated';
 
 type Guide = NonNullable<CityDetailQuery['city']>;
 export function Budget({ budget }: { budget: Guide['budgets'][number] | undefined }) {
   if (!budget) return <p>Accommodation and food estimates are not available yet.</p>;
+  const today = new Date().toISOString().slice(0, 10);
+  if (
+    (budget.validUntil && budget.validUntil.slice(0, 10) < today) ||
+    (budget.effectiveFrom && budget.effectiveFrom.slice(0, 10) > today)
+  )
+    return <p>No current estimate. Enter your own room and meal rates in the planner.</p>;
   const currency = budget.currencyCode;
   if (!/^[A-Z]{3}$/.test(currency)) return <p>Currency unavailable.</p>;
   const formatter = new Intl.NumberFormat('en-GB', {
@@ -36,11 +38,11 @@ export function Budget({ budget }: { budget: Guide['budgets'][number] | undefine
           [
             [
               BedDouble,
-              'Accommodation',
+              'Accommodation per room per night',
               budget.accommodationMinMinor,
               budget.accommodationMaxMinor,
             ],
-            [Utensils, 'Food', budget.foodMinMinor, budget.foodMaxMinor],
+            [Utensils, 'Food per person per day', budget.foodMinMinor, budget.foodMaxMinor],
           ] as const
         ).map(([Icon, label, min, max]) => (
           <Card key={label} className="p-6">
@@ -53,52 +55,30 @@ export function Budget({ budget }: { budget: Guide['budgets'][number] | undefine
         ))}
       </div>
       <p className="text-sm">
-        Accommodation and food only. Flights, transport, admission, visas, insurance and shopping
-        are excluded.
+        {budget.methodology} {budget.verifiedAt && 'Reviewed ' + budget.verifiedAt.slice(0, 10)}{' '}
+        {budget.validUntil && 'Valid through ' + budget.validUntil.slice(0, 10)}{' '}
+        {budget.source?.url.startsWith('https://') && (
+          <a className="underline" href={budget.source.url}>
+            {budget.source.title}
+          </a>
+        )}
+      </p>
+      <p className="text-sm">
+        Planning figures only. Booking prices can vary. Flights, transport, admission, visas,
+        insurance and shopping are excluded.
       </p>
     </>
   );
 }
-function Climate({ rows }: { rows: Guide['climates'] }) {
-  const temp = (value?: number | null) => (value == null ? '—' : value / 10 + ' °C');
-  if (!rows.length) return <p>No historical observations available.</p>;
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">
-        <caption className="pb-4 text-left">Monthly averages · A dash means no record.</caption>
-        <thead>
-          <tr>
-            {['Month', 'Low', 'High', 'Rain', 'Review'].map((label) => (
-              <th className="p-2" scope="col" key={label}>
-                {label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.id} className="border-t border-primary/15">
-              <th className="py-4 pl-2" scope="row">
-                {monthName(row.month)}
-              </th>
-              <td className="p-2">{temp(row.averageLowCelsiusTenths)}</td>
-              <td className="p-2">{temp(row.averageHighCelsiusTenths)}</td>
-              <td className="p-2">
-                {row.rainfallMillimetres == null ? '—' : row.rainfallMillimetres + ' mm'}
-              </td>
-              <td className="p-2">{review(row.verificationStatus)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 export function CityPage() {
   const { countrySlug = '', citySlug = '' } = useParams();
   const result = useQuery(CityDetailDocument, { variables: { countrySlug, citySlug } });
   const city = result.data?.city;
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (city && hash.startsWith('#place-'))
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [city, hash]);
   if (!city || result.error) return <GuideState result={result} kind="City" />;
   const base = '/destinations/' + city.country.slug;
   const photos = pictures(city.images, countrySlug, citySlug);
@@ -132,6 +112,7 @@ export function CityPage() {
           'Budget',
           'Weather',
           'Climate',
+          'Seasons',
           'Planning',
           'Tips',
           'Explore',
@@ -148,11 +129,16 @@ export function CityPage() {
             </p>
           </div>
         </Section>
+        {city.point && <DestinationMap preview points={[city.point]} />}
         <Section id="Attractions" title="Top attractions">
           {attractions.length ? (
             <ol className="grid gap-4 md:grid-cols-2">
               {attractions.map((place, i) => (
-                <li key={place.id}>
+                <li
+                  className="scroll-mt-24"
+                  id={'place-' + encodeURIComponent(place.id)}
+                  key={place.id}
+                >
                   <Card className="p-6">
                     <Badge>{review(place.verificationStatus)}</Badge>
                     <h3 className="my-3 font-heading text-2xl">
@@ -196,34 +182,19 @@ export function CityPage() {
         </Section>
         <Section id="Budget" title="Daily budget">
           <Budget budget={city.budgets[0]} />
+          <Link
+            className="mt-4 inline-block font-semibold underline"
+            to={'/budget-planner?city=' + countrySlug + '/' + citySlug}
+          >
+            Plan a stay in {city.name}
+          </Link>
         </Section>
-        <Section id="Weather" title="Best visiting months">
-          <div className="grid gap-6 md:grid-cols-2">
-            <div>
-              {city.bestVisitMonths.length ? (
-                city.bestVisitMonths.map((item) => (
-                  <div key={item.id} className="mb-4">
-                    <h3 className="mb-2 font-heading text-2xl">{monthName(item.month)}</h3>
-                    <Badge>{review(item.verificationStatus)}</Badge>
-                    <p className="mt-2">{item.reason}</p>
-                  </div>
-                ))
-              ) : (
-                <p>No recommended months recorded.</p>
-              )}
-            </div>
-            <Card className="flex items-center gap-5 p-6">
-              <CloudSun size={40} aria-hidden />
-              <div>
-                <h3 className="font-semibold">Current weather</h3>
-                <p>Live conditions are unavailable.</p>
-              </div>
-            </Card>
-          </div>
-        </Section>
-        <Section id="Climate" title="Historical climate">
-          <Climate rows={city.climates} />
-        </Section>
+        <WeatherGuide
+          key={base + '/' + citySlug}
+          countrySlug={countrySlug}
+          citySlug={citySlug}
+          city={city}
+        />
         <Section id="Planning" title="What to weigh up">
           <div className="grid gap-6 md:grid-cols-2">
             {[true, false].map((positive) => {

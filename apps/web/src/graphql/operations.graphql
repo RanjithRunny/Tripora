@@ -104,6 +104,9 @@ query CountryDetail($slug: String!) {
 query CityDetail($countrySlug: String!, $citySlug: String!) {
   city(countrySlug: $countrySlug, citySlug: $citySlug) {
     ...DestinationCity
+    point {
+      ...Pin
+    }
     timezone
     source {
       id
@@ -136,13 +139,7 @@ query CityDetail($countrySlug: String!, $citySlug: String!) {
       verificationStatus
     }
     budgets {
-      id
-      currencyCode
-      accommodationMinMinor
-      accommodationMaxMinor
-      foodMinMinor
-      foodMaxMinor
-      verificationStatus
+      ...PlannerBudget
     }
     climates {
       id
@@ -166,6 +163,49 @@ query CityDetail($countrySlug: String!, $citySlug: String!) {
       advantage
       verificationStatus
     }
+  }
+}
+fragment Pin on MapPoint {
+  name
+  path
+  latitude
+  longitude
+  country
+}
+query Discover($input: DiscoveryInput!) {
+  discovery(input: $input) {
+    total
+    items {
+      name
+      path
+      kind
+      location
+      daily
+      currency
+      verificationStatus
+    }
+    points {
+      ...Pin
+    }
+  }
+}
+query Suggest($input: DiscoveryInput!) {
+  discovery(input: $input) {
+    items {
+      name
+      path
+      kind
+      location
+    }
+  }
+}
+query Filters {
+  countries(limit: 50) {
+    id
+    slug
+    name
+    continent
+    currencyCode
   }
 }
 query Lookup($query: String!) {
@@ -277,5 +317,99 @@ query DishDetail($slug: String!) {
 query RelatedCuisine($countrySlug: String!) {
   dishes(countrySlug: $countrySlug, limit: 12) {
     ...CuisineCard
+  }
+}
+
+fragment PlannerBudget on DailyBudget {
+  id
+  currencyCode
+  accommodationMinMinor
+  accommodationMaxMinor
+  foodMinMinor
+  foodMaxMinor
+  verificationStatus
+  effectiveFrom
+  verifiedAt
+  validUntil
+  methodology
+  source {
+    id
+    title
+    url
+  }
+}
+query PlannerCities {
+  budgetCities {
+    id
+    name
+    slug
+    country {
+      id
+      name
+      slug
+      currencyCode
+    }
+    budgets {
+      ...PlannerBudget
+    }
+  }
+  countries(limit: 50) {
+    id
+    name
+    slug
+    currencyCode
+    cities {
+      id
+      name
+      slug
+    }
+  }
+}
+query PlannerExchange {
+  exchangeRates {
+    provider
+    fetchedAt
+    stale
+    rates {
+      quote
+      rate
+      date
+    }
+  }
+}
+
+query LocalWeather($countrySlug: String!, $citySlug: String!) {
+  cityWeather(countrySlug: $countrySlug, citySlug: $citySlug) {
+    timezone
+    observedAt
+    fetchedAt
+    stale
+    temperature
+    feelsLike
+    condition
+    humidity
+    windSpeed
+    source
+    days {
+      date
+      low
+      high
+      condition
+      sunrise
+      sunset
+    }
+  }
+}
+query ClimateHistory($countrySlug: String!, $citySlug: String!) {
+  climateHistory(countrySlug: $countrySlug, citySlug: $citySlug) {
+    period
+    source
+    fetchedAt
+    months {
+      month
+      high
+      low
+      rainfall
+    }
   }
 }

@@ -1,0 +1,252 @@
+[
+  {
+    "city": "india/delhi",
+    "kind": "destination",
+    "source": "india-photo-delhi-destination",
+    "author": "Darakshanehaluddin",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "city": "india/delhi",
+    "kind": "culture",
+    "source": "india-photo-delhi-culture",
+    "author": "Deeporaj",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "city": "india/delhi",
+    "kind": "food",
+    "dish": "chole-bhature",
+    "source": "india-photo-chole-bhature",
+    "author": "Kanikatwl",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "city": "india/mumbai",
+    "kind": "destination",
+    "source": "india-photo-mumbai-destination",
+    "author": "Duraisamy manivel",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "city": "india/mumbai",
+    "kind": "culture",
+    "source": "india-photo-mumbai-culture",
+    "author": "AmanAgrahari01",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "city": "india/mumbai",
+    "kind": "food",
+    "dish": "pav-bhaji",
+    "source": "india-photo-pav-bhaji",
+    "author": "Khushi Shah 280",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "city": "india/jaipur",
+    "kind": "destination",
+    "source": "india-photo-jaipur-destination",
+    "author": "Chaudhary.vibs",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "city": "india/jaipur",
+    "kind": "culture",
+    "source": "india-photo-jaipur-culture",
+    "author": "Siddharth 36",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "city": "india/jaipur",
+    "kind": "food",
+    "dish": "lassi",
+    "source": "india-photo-lassi",
+    "author": "Miansari66",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "city": "india/agra",
+    "kind": "destination",
+    "source": "india-photo-agra-destination",
+    "author": "Suresh rangi",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "city": "india/agra",
+    "kind": "culture",
+    "source": "india-photo-agra-culture",
+    "author": "AnoushkaMathur",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "city": "india/agra",
+    "kind": "food",
+    "dish": "jalebi",
+    "source": "india-photo-jalebi",
+    "author": "Yogendra Singh",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "city": "india/varanasi",
+    "kind": "destination",
+    "source": "india-photo-varanasi-destination",
+    "author": "ObliviousOne1",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "city": "india/varanasi",
+    "kind": "culture",
+    "source": "india-photo-varanasi-culture",
+    "author": "BENNY GROSS.1",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "city": "india/varanasi",
+    "kind": "food",
+    "dish": "lassi",
+    "source": "india-photo-lassi",
+    "author": "Miansari66",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "city": "india/udaipur",
+    "kind": "destination",
+    "source": "india-photo-udaipur-destination",
+    "author": "Shirazibustan",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "city": "india/udaipur",
+    "kind": "culture",
+    "source": "india-photo-udaipur-culture",
+    "author": "Pallav.journo",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "city": "india/udaipur",
+    "kind": "food",
+    "dish": "poha",
+    "source": "india-photo-poha",
+    "author": "Sanjay Acharya, aka Sanjay ach",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "city": "india/bengaluru",
+    "kind": "destination",
+    "source": "india-photo-bengaluru-destination",
+    "author": "Mallikarjunasj",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "city": "india/bengaluru",
+    "kind": "culture",
+    "source": "india-photo-bengaluru-culture",
+    "author": "sai sreekanth mulagaleti",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+    "city": "india/bengaluru",
+    "kind": "food",
+    "dish": "masala-dosa",
+    "source": "india-photo-masala-dosa",
+    "author": "Jaime Escribá",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "city": "india/kochi",
+    "kind": "destination",
+    "source": "india-photo-kochi-destination",
+    "author": "रोहित साव27",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "city": "india/kochi",
+    "kind": "culture",
+    "source": "india-photo-kochi-culture",
+    "author": "Vibinsunny",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "city": "india/kochi",
+    "kind": "food",
+    "dish": "appam-with-stew",
+    "source": "india-photo-appam-with-stew",
+    "author": "Sivahari",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "city": "india/chennai",
+    "kind": "destination",
+    "source": "india-photo-chennai-destination",
+    "author": "Srishti Sethi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "city": "india/chennai",
+    "kind": "culture",
+    "source": "india-photo-chennai-culture",
+    "author": "SAHAYA RAJAN S",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "city": "india/chennai",
+    "kind": "food",
+    "dish": "idli",
+    "source": "india-photo-idli",
+    "author": "Viveka Ravichandran V",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "city": "india/kolkata",
+    "kind": "destination",
+    "source": "india-photo-kolkata-destination",
+    "author": "SUDEEP PRAMANIK",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "city": "india/kolkata",
+    "kind": "culture",
+    "source": "india-photo-kolkata-culture",
+    "author": "रोहित साव27",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "city": "india/kolkata",
+    "kind": "food",
+    "dish": "kathi-roll",
+    "source": "india-photo-kathi-roll",
+    "author": "kspoddar",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  }
+]

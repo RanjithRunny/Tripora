@@ -1,6 +1,12 @@
 import { GraphQLError, Kind, type ValidationRule, type SelectionSetNode } from 'graphql';
 
 const lists = new Set([
+  'budgetCities',
+  'rates',
+  'items',
+  'points',
+  'days',
+  'months',
   'countries',
   'cities',
   'dishes',

@@ -52,6 +52,7 @@ export type City = {
   latitude?: Maybe<Scalars['Float']['output']>;
   longitude?: Maybe<Scalars['Float']['output']>;
   name: Scalars['String']['output'];
+  point?: Maybe<MapPoint>;
   slug: Scalars['String']['output'];
   source?: Maybe<Source>;
   summary: Scalars['String']['output'];
@@ -64,6 +65,37 @@ export type CityDish = {
   dish: Dish;
   isFeatured: Scalars['Boolean']['output'];
   rank: Scalars['Int']['output'];
+};
+
+export type CityWeather = {
+  __typename?: 'CityWeather';
+  condition: Scalars['String']['output'];
+  days: Array<WeatherDay>;
+  feelsLike: Scalars['Float']['output'];
+  fetchedAt: Scalars['String']['output'];
+  humidity: Scalars['Int']['output'];
+  observedAt: Scalars['String']['output'];
+  source: Scalars['String']['output'];
+  stale: Scalars['Boolean']['output'];
+  temperature: Scalars['Float']['output'];
+  timezone: Scalars['String']['output'];
+  windSpeed: Scalars['Float']['output'];
+};
+
+export type ClimateAverage = {
+  __typename?: 'ClimateAverage';
+  high: Scalars['Float']['output'];
+  low: Scalars['Float']['output'];
+  month: Scalars['Int']['output'];
+  rainfall: Scalars['Float']['output'];
+};
+
+export type ClimateHistory = {
+  __typename?: 'ClimateHistory';
+  fetchedAt: Scalars['String']['output'];
+  months: Array<ClimateAverage>;
+  period: Scalars['String']['output'];
+  source: Scalars['String']['output'];
 };
 
 export type Country = {
@@ -101,9 +133,50 @@ export type DailyBudget = {
   foodMaxMinor: Scalars['Int']['output'];
   foodMinMinor: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
+  methodology?: Maybe<Scalars['String']['output']>;
   source?: Maybe<Source>;
+  validUntil?: Maybe<Scalars['String']['output']>;
+  verificationStatus: VerificationStatus;
+  verifiedAt?: Maybe<Scalars['String']['output']>;
+};
+
+export type Diet = 'HALAL' | 'VEGAN' | 'VEGETARIAN';
+
+export type DiscoveryInput = {
+  continent?: InputMaybe<Scalars['String']['input']>;
+  country?: InputMaybe<Scalars['String']['input']>;
+  currency?: InputMaybe<Scalars['String']['input']>;
+  diet?: InputMaybe<Diet>;
+  kind?: InputMaybe<SearchKind>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  maximum?: InputMaybe<Scalars['Float']['input']>;
+  month?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  query?: InputMaybe<Scalars['String']['input']>;
+  saved?: InputMaybe<Array<Scalars['String']['input']>>;
+  sort?: InputMaybe<DiscoverySort>;
+  style?: InputMaybe<TravelStyle>;
+};
+
+export type DiscoveryItem = {
+  __typename?: 'DiscoveryItem';
+  currency?: Maybe<Scalars['String']['output']>;
+  daily?: Maybe<Scalars['Float']['output']>;
+  kind: SearchKind;
+  location?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  path: Scalars['String']['output'];
   verificationStatus: VerificationStatus;
 };
+
+export type DiscoveryPage = {
+  __typename?: 'DiscoveryPage';
+  items: Array<DiscoveryItem>;
+  points: Array<MapPoint>;
+  total: Scalars['Int']['output'];
+};
+
+export type DiscoverySort = 'BUDGET' | 'EDITORIAL' | 'NAME';
 
 export type Dish = {
   __typename?: 'Dish';
@@ -118,6 +191,21 @@ export type Dish = {
   verificationStatus: VerificationStatus;
 };
 
+export type ExchangeRate = {
+  __typename?: 'ExchangeRate';
+  date: Scalars['String']['output'];
+  quote: Scalars['String']['output'];
+  rate: Scalars['Float']['output'];
+};
+
+export type ExchangeSnapshot = {
+  __typename?: 'ExchangeSnapshot';
+  fetchedAt: Scalars['String']['output'];
+  provider: Scalars['String']['output'];
+  rates: Array<ExchangeRate>;
+  stale: Scalars['Boolean']['output'];
+};
+
 export type LicenceStatus = 'RIGHTS_CLEARED' | 'UNKNOWN' | 'UNLICENSED';
 
 export type LocalPrice = {
@@ -127,6 +215,15 @@ export type LocalPrice = {
   currencyCode: Scalars['String']['output'];
   reviewedAt: Scalars['String']['output'];
   sourceUrl: Scalars['String']['output'];
+};
+
+export type MapPoint = {
+  __typename?: 'MapPoint';
+  country: Scalars['Boolean']['output'];
+  latitude: Scalars['Float']['output'];
+  longitude: Scalars['Float']['output'];
+  name: Scalars['String']['output'];
+  path: Scalars['String']['output'];
 };
 
 export type MediaAsset = {
@@ -158,14 +255,19 @@ export type MonthlyClimate = {
 
 export type Query = {
   __typename?: 'Query';
+  budgetCities: Array<City>;
   cities: Array<City>;
   city?: Maybe<City>;
   cityBudget: Array<DailyBudget>;
   cityClimate: Array<MonthlyClimate>;
+  cityWeather?: Maybe<CityWeather>;
+  climateHistory?: Maybe<ClimateHistory>;
   countries: Array<Country>;
   country?: Maybe<Country>;
+  discovery: DiscoveryPage;
   dish?: Maybe<Dish>;
   dishes: Array<Dish>;
+  exchangeRates?: Maybe<ExchangeSnapshot>;
   search: Array<SearchResult>;
 };
 
@@ -193,6 +295,16 @@ export type QueryCityClimateArgs = {
   countrySlug: Scalars['String']['input'];
 };
 
+export type QueryCityWeatherArgs = {
+  citySlug: Scalars['String']['input'];
+  countrySlug: Scalars['String']['input'];
+};
+
+export type QueryClimateHistoryArgs = {
+  citySlug: Scalars['String']['input'];
+  countrySlug: Scalars['String']['input'];
+};
+
 export type QueryCountriesArgs = {
   continent?: InputMaybe<Scalars['String']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -203,6 +315,10 @@ export type QueryCountriesArgs = {
 
 export type QueryCountryArgs = {
   slug: Scalars['String']['input'];
+};
+
+export type QueryDiscoveryArgs = {
+  input: DiscoveryInput;
 };
 
 export type QueryDishArgs = {
@@ -232,7 +348,7 @@ export type ReviewedNote = {
   text: Scalars['String']['output'];
 };
 
-export type SearchKind = 'CITY' | 'COUNTRY' | 'DISH';
+export type SearchKind = 'ATTRACTION' | 'CITY' | 'COUNTRY' | 'DISH';
 
 export type SearchResult = {
   __typename?: 'SearchResult';
@@ -266,7 +382,19 @@ export type TravelInsight = {
   verificationStatus: VerificationStatus;
 };
 
+export type TravelStyle = 'Budget' | 'Comfortable' | 'Luxury';
+
 export type VerificationStatus = 'DEMONSTRATION' | 'ESTIMATED' | 'VERIFIED';
+
+export type WeatherDay = {
+  __typename?: 'WeatherDay';
+  condition: Scalars['String']['output'];
+  date: Scalars['String']['output'];
+  high: Scalars['Float']['output'];
+  low: Scalars['Float']['output'];
+  sunrise: Scalars['String']['output'];
+  sunset: Scalars['String']['output'];
+};
 
 export type CoverFragment = {
   __typename?: 'MediaAsset';
@@ -494,6 +622,14 @@ export type CityDetailQuery = {
     slug: string;
     verificationStatus: VerificationStatus;
     summary: string;
+    point?: {
+      __typename?: 'MapPoint';
+      name: string;
+      path: string;
+      latitude: number;
+      longitude: number;
+      country: boolean;
+    } | null;
     source?: { __typename?: 'Source'; id: string; title: string } | null;
     country: {
       __typename?: 'Country';
@@ -535,6 +671,11 @@ export type CityDetailQuery = {
       foodMinMinor: number;
       foodMaxMinor: number;
       verificationStatus: VerificationStatus;
+      effectiveFrom?: string | null;
+      verifiedAt?: string | null;
+      validUntil?: string | null;
+      methodology?: string | null;
+      source?: { __typename?: 'Source'; id: string; title: string; url: string } | null;
     }>;
     climates: Array<{
       __typename?: 'MonthlyClimate';
@@ -572,6 +713,77 @@ export type CityDetailQuery = {
       attribution: string;
     }>;
   } | null;
+};
+
+export type PinFragment = {
+  __typename?: 'MapPoint';
+  name: string;
+  path: string;
+  latitude: number;
+  longitude: number;
+  country: boolean;
+};
+
+export type DiscoverQueryVariables = Exact<{
+  input: DiscoveryInput;
+}>;
+
+export type DiscoverQuery = {
+  __typename?: 'Query';
+  discovery: {
+    __typename?: 'DiscoveryPage';
+    total: number;
+    items: Array<{
+      __typename?: 'DiscoveryItem';
+      name: string;
+      path: string;
+      kind: SearchKind;
+      location?: string | null;
+      daily?: number | null;
+      currency?: string | null;
+      verificationStatus: VerificationStatus;
+    }>;
+    points: Array<{
+      __typename?: 'MapPoint';
+      name: string;
+      path: string;
+      latitude: number;
+      longitude: number;
+      country: boolean;
+    }>;
+  };
+};
+
+export type SuggestQueryVariables = Exact<{
+  input: DiscoveryInput;
+}>;
+
+export type SuggestQuery = {
+  __typename?: 'Query';
+  discovery: {
+    __typename?: 'DiscoveryPage';
+    items: Array<{
+      __typename?: 'DiscoveryItem';
+      name: string;
+      path: string;
+      kind: SearchKind;
+      location?: string | null;
+    }>;
+  };
+};
+
+export type FiltersQueryVariables = Exact<{ [key: string]: never }>;
+
+export type FiltersQuery = {
+  __typename?: 'Query';
+  countries: Array<{
+    __typename?: 'Country';
+    id: string;
+    slug: string;
+    name: string;
+    continent: string;
+    currencyCode: string;
+  }>;
 };
 
 export type LookupQueryVariables = Exact<{
@@ -815,6 +1027,130 @@ export type RelatedCuisineQuery = {
   }>;
 };
 
+export type PlannerBudgetFragment = {
+  __typename?: 'DailyBudget';
+  id: string;
+  currencyCode: string;
+  accommodationMinMinor: number;
+  accommodationMaxMinor: number;
+  foodMinMinor: number;
+  foodMaxMinor: number;
+  verificationStatus: VerificationStatus;
+  effectiveFrom?: string | null;
+  verifiedAt?: string | null;
+  validUntil?: string | null;
+  methodology?: string | null;
+  source?: { __typename?: 'Source'; id: string; title: string; url: string } | null;
+};
+
+export type PlannerCitiesQueryVariables = Exact<{ [key: string]: never }>;
+
+export type PlannerCitiesQuery = {
+  __typename?: 'Query';
+  budgetCities: Array<{
+    __typename?: 'City';
+    id: string;
+    name: string;
+    slug: string;
+    country: {
+      __typename?: 'Country';
+      id: string;
+      name: string;
+      slug: string;
+      currencyCode: string;
+    };
+    budgets: Array<{
+      __typename?: 'DailyBudget';
+      id: string;
+      currencyCode: string;
+      accommodationMinMinor: number;
+      accommodationMaxMinor: number;
+      foodMinMinor: number;
+      foodMaxMinor: number;
+      verificationStatus: VerificationStatus;
+      effectiveFrom?: string | null;
+      verifiedAt?: string | null;
+      validUntil?: string | null;
+      methodology?: string | null;
+      source?: { __typename?: 'Source'; id: string; title: string; url: string } | null;
+    }>;
+  }>;
+  countries: Array<{
+    __typename?: 'Country';
+    id: string;
+    name: string;
+    slug: string;
+    currencyCode: string;
+    cities: Array<{ __typename?: 'City'; id: string; name: string; slug: string }>;
+  }>;
+};
+
+export type PlannerExchangeQueryVariables = Exact<{ [key: string]: never }>;
+
+export type PlannerExchangeQuery = {
+  __typename?: 'Query';
+  exchangeRates?: {
+    __typename?: 'ExchangeSnapshot';
+    provider: string;
+    fetchedAt: string;
+    stale: boolean;
+    rates: Array<{ __typename?: 'ExchangeRate'; quote: string; rate: number; date: string }>;
+  } | null;
+};
+
+export type LocalWeatherQueryVariables = Exact<{
+  countrySlug: Scalars['String']['input'];
+  citySlug: Scalars['String']['input'];
+}>;
+
+export type LocalWeatherQuery = {
+  __typename?: 'Query';
+  cityWeather?: {
+    __typename?: 'CityWeather';
+    timezone: string;
+    observedAt: string;
+    fetchedAt: string;
+    stale: boolean;
+    temperature: number;
+    feelsLike: number;
+    condition: string;
+    humidity: number;
+    windSpeed: number;
+    source: string;
+    days: Array<{
+      __typename?: 'WeatherDay';
+      date: string;
+      low: number;
+      high: number;
+      condition: string;
+      sunrise: string;
+      sunset: string;
+    }>;
+  } | null;
+};
+
+export type ClimateHistoryQueryVariables = Exact<{
+  countrySlug: Scalars['String']['input'];
+  citySlug: Scalars['String']['input'];
+}>;
+
+export type ClimateHistoryQuery = {
+  __typename?: 'Query';
+  climateHistory?: {
+    __typename?: 'ClimateHistory';
+    period: string;
+    source: string;
+    fetchedAt: string;
+    months: Array<{
+      __typename?: 'ClimateAverage';
+      month: number;
+      high: number;
+      low: number;
+      rainfall: number;
+    }>;
+  } | null;
+};
+
 export const CoverFragmentDoc = {
   kind: 'Document',
   definitions: [
@@ -965,6 +1301,26 @@ export const DestinationCityFragmentDoc = {
     },
   ],
 } as unknown as DocumentNode<DestinationCityFragment, unknown>;
+export const PinFragmentDoc = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Pin' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MapPoint' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'path' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'latitude' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'longitude' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<PinFragment, unknown>;
 export const FoodFragmentDoc = {
   kind: 'Document',
   definitions: [
@@ -1071,6 +1427,44 @@ export const CuisineCardFragmentDoc = {
     },
   ],
 } as unknown as DocumentNode<CuisineCardFragment, unknown>;
+export const PlannerBudgetFragmentDoc = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'PlannerBudget' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'DailyBudget' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'accommodationMinMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'accommodationMaxMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'foodMinMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'foodMaxMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'effectiveFrom' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verifiedAt' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'validUntil' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'methodology' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'source' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'title' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<PlannerBudgetFragment, unknown>;
 export const HomeDocument = {
   kind: 'Document',
   definitions: [
@@ -1553,6 +1947,14 @@ export const CityDetailDocument = {
               kind: 'SelectionSet',
               selections: [
                 { kind: 'FragmentSpread', name: { kind: 'Name', value: 'DestinationCity' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'point' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Pin' } }],
+                  },
+                },
                 { kind: 'Field', name: { kind: 'Name', value: 'timezone' } },
                 {
                   kind: 'Field',
@@ -1632,13 +2034,7 @@ export const CityDetailDocument = {
                   selectionSet: {
                     kind: 'SelectionSet',
                     selections: [
-                      { kind: 'Field', name: { kind: 'Name', value: 'id' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'accommodationMinMinor' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'accommodationMaxMinor' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'foodMinMinor' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'foodMaxMinor' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+                      { kind: 'FragmentSpread', name: { kind: 'Name', value: 'PlannerBudget' } },
                     ],
                   },
                 },
@@ -1742,8 +2138,227 @@ export const CityDetailDocument = {
         ],
       },
     },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Pin' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MapPoint' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'path' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'latitude' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'longitude' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'PlannerBudget' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'DailyBudget' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'accommodationMinMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'accommodationMaxMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'foodMinMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'foodMaxMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'effectiveFrom' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verifiedAt' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'validUntil' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'methodology' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'source' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'title' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+              ],
+            },
+          },
+        ],
+      },
+    },
   ],
 } as unknown as DocumentNode<CityDetailQuery, CityDetailQueryVariables>;
+export const DiscoverDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'Discover' },
+      variableDefinitions: [
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'input' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'DiscoveryInput' } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'discovery' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'input' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'input' } },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'total' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'items' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'path' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'kind' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'location' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'daily' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'currency' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+                    ],
+                  },
+                },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'points' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [{ kind: 'FragmentSpread', name: { kind: 'Name', value: 'Pin' } }],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'Pin' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'MapPoint' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'path' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'latitude' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'longitude' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'country' } },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<DiscoverQuery, DiscoverQueryVariables>;
+export const SuggestDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'Suggest' },
+      variableDefinitions: [
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'input' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'DiscoveryInput' } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'discovery' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'input' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'input' } },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'items' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'path' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'kind' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'location' } },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<SuggestQuery, SuggestQueryVariables>;
+export const FiltersDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'Filters' },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'countries' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'limit' },
+                value: { kind: 'IntValue', value: '50' },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'continent' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<FiltersQuery, FiltersQueryVariables>;
 export const LookupDocument = {
   kind: 'Document',
   definitions: [
@@ -2560,3 +3175,306 @@ export const RelatedCuisineDocument = {
     },
   ],
 } as unknown as DocumentNode<RelatedCuisineQuery, RelatedCuisineQueryVariables>;
+export const PlannerCitiesDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'PlannerCities' },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'budgetCities' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'country' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
+                    ],
+                  },
+                },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'budgets' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'FragmentSpread', name: { kind: 'Name', value: 'PlannerBudget' } },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'countries' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'limit' },
+                value: { kind: 'IntValue', value: '50' },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'cities' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'name' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'slug' } },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    {
+      kind: 'FragmentDefinition',
+      name: { kind: 'Name', value: 'PlannerBudget' },
+      typeCondition: { kind: 'NamedType', name: { kind: 'Name', value: 'DailyBudget' } },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'currencyCode' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'accommodationMinMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'accommodationMaxMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'foodMinMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'foodMaxMinor' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verificationStatus' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'effectiveFrom' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'verifiedAt' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'validUntil' } },
+          { kind: 'Field', name: { kind: 'Name', value: 'methodology' } },
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'source' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'title' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<PlannerCitiesQuery, PlannerCitiesQueryVariables>;
+export const PlannerExchangeDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'PlannerExchange' },
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'exchangeRates' },
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'provider' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'fetchedAt' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'stale' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'rates' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'quote' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'rate' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'date' } },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<PlannerExchangeQuery, PlannerExchangeQueryVariables>;
+export const LocalWeatherDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'LocalWeather' },
+      variableDefinitions: [
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'countrySlug' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } },
+          },
+        },
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'citySlug' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'cityWeather' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'countrySlug' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'countrySlug' } },
+              },
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'citySlug' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'citySlug' } },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'timezone' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'observedAt' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'fetchedAt' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'stale' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'temperature' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'feelsLike' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'condition' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'humidity' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'windSpeed' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'source' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'days' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'date' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'low' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'high' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'condition' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'sunrise' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'sunset' } },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<LocalWeatherQuery, LocalWeatherQueryVariables>;
+export const ClimateHistoryDocument = {
+  kind: 'Document',
+  definitions: [
+    {
+      kind: 'OperationDefinition',
+      operation: 'query',
+      name: { kind: 'Name', value: 'ClimateHistory' },
+      variableDefinitions: [
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'countrySlug' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } },
+          },
+        },
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'citySlug' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: 'SelectionSet',
+        selections: [
+          {
+            kind: 'Field',
+            name: { kind: 'Name', value: 'climateHistory' },
+            arguments: [
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'countrySlug' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'countrySlug' } },
+              },
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'citySlug' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'citySlug' } },
+              },
+            ],
+            selectionSet: {
+              kind: 'SelectionSet',
+              selections: [
+                { kind: 'Field', name: { kind: 'Name', value: 'period' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'source' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'fetchedAt' } },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'months' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'month' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'high' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'low' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'rainfall' } },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<ClimateHistoryQuery, ClimateHistoryQueryVariables>;

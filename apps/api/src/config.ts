@@ -15,6 +15,16 @@ const schema = z.object({
     .string()
     .regex(/^file:.+$/)
     .default('file:../../../data/globetales.db'),
+  WEATHER_MODE: z.enum(['off', 'noncommercial', 'customer']).optional(),
+  OPEN_METEO_API_KEY: z.string().trim().min(1).optional(),
+  WEATHER_TIMEOUT_MS: z.coerce.number().int().min(100).max(30000).default(7500),
+  FX_URL: z
+    .url({ protocol: /^https$/ })
+    .default(
+      'https://api.frankfurter.dev/v2/rates?base=EUR&quotes=USD,GBP,JPY,INR,AED,AUD,CAD,CHF,CNY,KWD,MYR,NZD,SGD',
+    ),
+  FX_TIMEOUT_MS: z.coerce.number().int().min(100).max(15000).default(7000),
+  FX_TTL_SECONDS: z.coerce.number().int().min(60).max(86400).default(3600),
   RATE_LIMIT: z.coerce.number().int().positive().max(10000).default(120),
 });
 export function config(env: NodeJS.ProcessEnv) {
@@ -23,6 +33,10 @@ export function config(env: NodeJS.ProcessEnv) {
     throw new Error(
       'Invalid configuration for ' + result.error.issues.map((i) => i.path.join('.')).join(', '),
     );
-  return result.data;
+  const mode =
+    result.data.WEATHER_MODE ?? (result.data.NODE_ENV === 'development' ? 'noncommercial' : 'off');
+  if (mode === 'customer' && !result.data.OPEN_METEO_API_KEY)
+    throw new Error('Missing OPEN_METEO_API_KEY');
+  return { ...result.data, WEATHER_MODE: mode };
 }
 export type Config = ReturnType<typeof config>;

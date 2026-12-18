@@ -1,0 +1,181 @@
+import { kinds, cityKey, identity, type Content, type Item } from './schema';
+import { assets } from './validate';
+
+export const targetCountries = [
+  'india',
+  'china',
+  'united-kingdom',
+  'japan',
+  'italy',
+  'united-states',
+  'switzerland',
+  'malaysia',
+  'united-arab-emirates',
+  'australia',
+  'new-zealand',
+];
+
+const reviewed = (row: Item) => row.state !== 'DRAFT';
+export function coverage(data: Content) {
+  const records = kinds.flatMap((k) =>
+    data[k].map((row) => ({ kind: k, key: k + ':' + identity(row), row })),
+  );
+  const counts = (items: Item[]) => ({
+    draft: items.filter((r) => r.state === 'DRAFT').length,
+    verified: items.filter((r) => r.state === 'VERIFIED').length,
+    published: items.filter((r) => r.state === 'PUBLISHED').length,
+  });
+  const states = Object.fromEntries(kinds.map((k) => [k, counts(data[k])]));
+  const missingSources = records
+    .filter(({ row }) => !('url' in row) && !row.source)
+    .map((r) => r.key);
+  const photos = data.media.filter(reviewed);
+  const hasPhoto = (target: string, types: string[]) =>
+    photos.some(
+      (photo) => photo.targets.includes(target) && types.includes(assets.get(photo.slug)!.kind),
+    );
+  const missingDishPhotos = data.dishes
+    .filter((d) => !hasPhoto('dish:' + d.slug, ['food']))
+    .map((d) => d.slug);
+  const countries = targetCountries.map((slug) => {
+    const country = data.countries.find((c) => c.slug === slug);
+    const cities = data.cities
+      .filter((c) => c.country === slug)
+      .map((city) => {
+        const key = cityKey(city);
+        const menu = data.recommendations.filter((r) => r.city === key && reviewed(r));
+        const months = data.climate
+          .filter((c) => c.city === key && reviewed(c))
+          .map((c) => c.month);
+        const insights = data.insights.filter((i) => i.city === key && reviewed(i));
+        const missingMonths = Array.from({ length: 12 }, (_, i) => i + 1).filter(
+          (m) => !months.includes(m),
+        );
+        const checks = {
+          overview: reviewed(city),
+          attractions: data.attractions.some((a) => a.city === key && reviewed(a)),
+          destinationPhoto: hasPhoto('city:' + key, ['destination']),
+          culturePhoto: hasPhoto('city:' + key, ['people', 'culture']),
+          foodPhotos: menu.length > 0 && menu.every((r) => !missingDishPhotos.includes(r.dish)),
+          budget: data.budgets.some((b) => b.city === key && reviewed(b)),
+          climate: !missingMonths.length,
+          recommendations: menu.length === 10,
+          advantage: insights.some((i) => i.category !== 'tip' && i.advantage),
+          disadvantage: insights.some((i) => i.category !== 'tip' && !i.advantage),
+          tip: insights.some((i) => i.category === 'tip'),
+        };
+        const missing = Object.entries(checks)
+          .filter(([, v]) => !v)
+          .map(([k]) => k);
+        return {
+          key,
+          complete: !missing.length,
+          recommendations: menu.length,
+          missingMonths,
+          missing,
+        };
+      });
+    const completeCities = Math.min(10, cities.filter((c) => c.complete).length);
+    const photo = hasPhoto('country:' + slug, ['destination']);
+    return {
+      slug,
+      state: country?.state ?? 'MISSING',
+      missingPhoto: !photo,
+      missingCitySlots: Math.max(0, 10 - cities.length),
+      completeCities,
+      complete: !!country && reviewed(country) && photo && completeCities === 10,
+      cities,
+    };
+  });
+  const cities = countries.flatMap((c) => c.cities);
+  const missing = (field: string) =>
+    cities.filter((c) => c.missing.includes(field)).map((c) => c.key);
+  return {
+    completed: {
+      countries: { count: countries.filter((c) => c.complete).length, target: 11 },
+      cities: { count: countries.reduce((n, c) => n + c.completeCities, 0), target: 110 },
+      recommendations: {
+        count: countries.reduce(
+          (n, c) =>
+            n +
+            c.cities
+              .map((c) => c.recommendations)
+              .sort((a, b) => b - a)
+              .slice(0, 10)
+              .reduce((sum, value) => sum + value, 0),
+          0,
+        ),
+        target: 1100,
+      },
+    },
+    totals: counts(records.map((r) => r.row)),
+    states,
+    missing: {
+      countries: countries.filter((c) => c.state === 'MISSING').map((c) => c.slug),
+      attractions: missing('attractions'),
+      countryPhotos: countries.filter((c) => c.missingPhoto).map((c) => c.slug),
+      destinationPhotos: missing('destinationPhoto'),
+      culturePhotos: missing('culturePhoto'),
+      dishPhotos: missingDishPhotos,
+      budgets: missing('budget'),
+      climate: missing('climate'),
+      sources: missingSources,
+    },
+    countries,
+  };
+}
+
+export function markdown(report: ReturnType<typeof coverage>) {
+  const lines = [
+    '# Tourism content coverage',
+    '',
+    'Generated by `pnpm content:coverage` from the validated editorial files. See the [completion rules](CONTENT_WORKFLOW.md) and [record-level gaps](content-coverage.json).',
+    '',
+    '| Completed | Reviewed | Target |',
+    '| --- | ---: | ---: |',
+  ];
+  for (const [name, row] of Object.entries(report.completed))
+    lines.push('| ' + name + ' | ' + row.count + ' | ' + row.target + ' |');
+  lines.push(
+    '',
+    '## Editorial states',
+    '',
+    '| Collection | Draft | Verified | Published |',
+    '| --- | ---: | ---: | ---: |',
+  );
+  for (const [name, row] of Object.entries({ ...report.states, total: report.totals }))
+    lines.push(
+      '| ' + name + ' | ' + row.draft + ' | ' + row.verified + ' | ' + row.published + ' |',
+    );
+  lines.push(
+    '',
+    '## Missing coverage',
+    '',
+    'Counts refer to existing records. Climate requires all twelve months. Photo gaps distinguish country, city destination, culture and dish images.',
+    '',
+    '| Gap | Missing |',
+    '| --- | ---: |',
+  );
+  for (const [name, rows] of Object.entries(report.missing))
+    lines.push('| ' + name + ' | ' + rows.length + ' |');
+  lines.push(
+    '',
+    '## Target countries',
+    '',
+    '| Country | State | Completed cities | Unfilled city slots |',
+    '| --- | --- | ---: | ---: |',
+  );
+  for (const row of report.countries)
+    lines.push(
+      '| ' +
+        row.slug +
+        ' | ' +
+        row.state +
+        ' | ' +
+        row.completeCities +
+        ' | ' +
+        row.missingCitySlots +
+        ' |',
+    );
+  return lines.join('\n') + '\n';
+}

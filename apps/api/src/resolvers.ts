@@ -1,3 +1,6 @@
+import { locate } from './weather';
+import type { weatherService } from './weather';
+import type { exchangeProvider } from './exchange';
 import { dishProfile } from './cuisine';
 import DataLoader from 'dataloader';
 import type { PrismaClient } from '@globetales/database';
@@ -16,9 +19,21 @@ function group<T>(fetchRows: (ids: string[]) => Promise<T[]>, key: (row: T) => s
   });
 }
 
-export function context(db: PrismaClient) {
+export function context(
+  db: PrismaClient,
+  rates: ReturnType<typeof exchangeProvider>,
+  weather: ReturnType<typeof weatherService>,
+) {
   return {
     service: travelService(db),
+    rates,
+    weather,
+    budgetCities: () =>
+      db.city.findMany({
+        where: { budgets: { some: {} } },
+        orderBy: [{ name: 'asc' }, { id: 'asc' }],
+        take: 150,
+      }),
     sources: group(
       (ids) => db.dataSource.findMany({ where: { id: { in: ids } } }),
       (r) => r.id,
@@ -120,6 +135,12 @@ const images =
     (await c[key].load(row.id)).map((i) => i.media);
 export const resolvers = {
   Query: {
+    cityWeather: async (_: unknown, args: unknown, c: Context) =>
+      c.weather.forecast(await c.service.city(args)),
+    climateHistory: async (_: unknown, args: unknown, c: Context) =>
+      c.weather.history(await c.service.city(args)),
+    exchangeRates: (_: unknown, args: unknown, c: Context) => c.rates(),
+    budgetCities: (_: unknown, args: unknown, c: Context) => c.budgetCities(),
     countries: query('countries'),
     country: query('country'),
     cities: query('cities'),
@@ -127,6 +148,7 @@ export const resolvers = {
     dishes: query('dishes'),
     dish: query('dish'),
     search: query('search'),
+    discovery: query('discovery'),
     cityBudget: query('cityBudget'),
     cityClimate: query('cityClimate'),
   },
@@ -136,6 +158,19 @@ export const resolvers = {
     cities: (row: Row, _: unknown, c: Context) => c.cities.load(row.id),
   },
   City: {
+    point: async (row: import('@globetales/database').City, _: unknown, c: Context) => {
+      const country = (await c.countries.load(row.countryId))[0];
+      if (!country) return null;
+      const point = locate({ ...row, country });
+      return (
+        point && {
+          ...point,
+          name: row.name,
+          path: '/destinations/' + country.slug + '/' + row.slug,
+          country: false,
+        }
+      );
+    },
     ...provenance,
     images: images('cityImages'),
     country: async (row: { countryId: string }, _: unknown, c: Context) =>
@@ -156,6 +191,8 @@ export const resolvers = {
   },
   DailyBudget: {
     ...provenance,
+    verifiedAt: (row: { verifiedAt: Date | null }) => row.verifiedAt?.toISOString(),
+    validUntil: (row: { validUntil: Date | null }) => row.validUntil?.toISOString(),
     effectiveFrom: (row: { effectiveFrom: Date | null }) => row.effectiveFrom?.toISOString(),
   },
   SearchResult: provenance,

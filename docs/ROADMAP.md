@@ -8,9 +8,11 @@ flowchart LR
   P03 --> P04[Phase 04 GraphQL API]
   P04 --> P05[Phase 05 Country and City Pages]
   P05 --> P06[Phase 06 Cuisine, Culture and Photography]
-  P06 --> P07[Phase 07 Weather and Budgets]
-  P07 --> P08[Phase 08 Media and Provenance]
-  P08 --> P09[Phase 09 Testing and Release]
+  P06 --> P07A[Phase 07A Tourism Content Infrastructure]
+  P07A --> P07B[Phase 07B India]
+  P07B --> P08[Phase 08 Travel Budget and Currency Calculator]
+  P08 --> P09[Phase 09 Weather, Climate and Best Time to Visit]
+  P09 --> P10[Phase 10 Destination Discovery and Interactive Maps]
 ```
 
 ## Phase 00 — Foundation
@@ -44,3 +46,23 @@ Implemented food discovery and the [reviewed media collection](DATA_SOURCES.md).
 ## Later phases
 
 Each later phase requires explicit approval.
+
+## Phase 07A - Tourism content infrastructure
+
+Validate, review and import editorial snapshots. Track evidence gaps in the [coverage report](CONTENT_COVERAGE.md).
+
+## Phase 07B - India
+
+Research ten destinations and their menus using the editorial pipeline. See [India research notes](INDIA_RESEARCH.md).
+
+## Phase 08 - Travel budget and currency calculator
+
+Plan accommodation and meals with [currency conversion and comparisons](diagrams/budget-planner.md).
+
+## Phase 09 - Weather, climate and best time to visit
+
+See the [weather integration and cache diagrams](diagrams/weather.md).
+
+## Phase 10 - Destination discovery and interactive maps
+
+[Search, filtering, comparison and maps](diagrams/discovery.md) with account-free favourites.

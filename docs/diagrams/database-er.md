@@ -2,10 +2,29 @@
 
 ```mermaid
 erDiagram
+  ContentEntry {
+    String key PK
+    String kind
+    EditorialState state
+    Json payload
+    String digest
+    DateTime updatedAt
+  }
   Country ||--o{ City : contains
   City ||--o{ CityDish : ranks
   Dish ||--o{ CityDish : appears_in
   City ||--o{ Attraction : recommends
+  DailyBudget {
+    String currencyCode
+    Int accommodationMinMinor
+    Int accommodationMaxMinor
+    Int foodMinMinor
+    Int foodMaxMinor
+    String methodology
+    DateTime effectiveFrom
+    DateTime verifiedAt
+    DateTime validUntil
+  }
   City ||--o{ DailyBudget : estimates
   City ||--o{ MonthlyClimate : records
   City ||--o{ BestVisitMonth : ranks

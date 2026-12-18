@@ -27,6 +27,8 @@ beforeAll(async () => {
           slug: 'town',
           name: 'Town',
           summary: 'Fixture',
+          attractions: { create: { name: 'Museum', description: 'Fixture', rank: 1 } },
+          bestVisitMonths: { create: { month: 4, rank: 1 } },
           dishes: {
             create: {
               rank: 1,
@@ -53,6 +55,65 @@ beforeAll(async () => {
 });
 afterAll(() => db.$disconnect());
 describe('Yoga with migrated SQLite', () => {
+  it('filters SQLite discovery, groups nearby results and validates pagination', async () => {
+    const query = async (input: string) =>
+      (
+        await send('{discovery(input:{' + input + '}){total items{kind name daily currency path}}}')
+      ).json();
+    expect(await query('query:"Muse"')).toMatchObject({
+      data: { discovery: { total: 1, items: [{ kind: 'ATTRACTION', name: 'Museum' }] } },
+    });
+    expect(
+      await query(
+        'country:"testland" continent:"Europe" month:4 currency:"EUR" maximum:0.08 style:Luxury kind:CITY sort:BUDGET',
+      ),
+    ).toMatchObject({
+      data: { discovery: { total: 1, items: [{ name: 'Town', daily: 0.08, currency: 'EUR' }] } },
+    });
+    for (const filter of ['month:5', 'currency:"EUR" maximum:0.03', 'diet:VEGAN', 'saved:[]'])
+      expect(await query(filter)).toMatchObject({ data: { discovery: { total: 0 } } });
+    expect(await query('limit:1 offset:1 sort:NAME')).toMatchObject({
+      data: { discovery: { total: 5, items: [{ name: 'Museum' }] } },
+    });
+    for (const bad of ['limit:51', 'offset:-1', 'month:13', 'maximum:3', 'query:"%"'])
+      expect(await query(bad)).toMatchObject({
+        errors: [{ extensions: { code: 'BAD_USER_INPUT' } }],
+      });
+  });
+  it('isolates weather unavailability and validates destination keys', async () => {
+    const response = await send(
+      '{cityWeather(countrySlug:"testland",citySlug:"town"){stale} climateHistory(countrySlug:"testland",citySlug:"town"){period}}',
+    );
+    expect(await response.json()).toEqual({ data: { cityWeather: null, climateHistory: null } });
+    const bad = await send('{cityWeather(countrySlug:"bad!",citySlug:"town"){temperature}}');
+    expect(await bad.json()).toMatchObject({
+      errors: [{ extensions: { code: 'BAD_USER_INPUT' } }],
+    });
+  });
+  it('returns city estimates with validity and source fields', async () => {
+    const response = await send(
+      '{budgetCities{slug country{slug} budgets{currencyCode methodology verifiedAt validUntil source{title}}}}',
+    );
+    expect(await response.json()).toEqual({
+      data: {
+        budgetCities: [
+          {
+            slug: 'town',
+            country: { slug: 'testland' },
+            budgets: [
+              {
+                currencyCode: 'EUR',
+                methodology: null,
+                verifiedAt: null,
+                validUntil: null,
+                source: null,
+              },
+            ],
+          },
+        ],
+      },
+    });
+  });
   it('serves health, CORS and a bounded sorted page', async () => {
     expect((await api.fetch('http://localhost/health')).status).toBe(200);
     const response = await send('{countries(continent:"Europe",limit:1,offset:1,sort:DESC){slug}}');
@@ -82,9 +143,9 @@ describe('Yoga with migrated SQLite', () => {
         cities: [{ country: { name: 'Testland' }, dishes: [{ rank: 1, dish: { name: 'Soup' } }] }],
         city: {
           summary: 'Fixture',
-          attractions: [],
+          attractions: [{ name: 'Museum' }],
           insights: [],
-          bestVisitMonths: [],
+          bestVisitMonths: [{ month: 4 }],
           images: [],
         },
         dishes: [{ slug: 'soup' }],

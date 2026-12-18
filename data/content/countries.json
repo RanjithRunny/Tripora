@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "india",
+    "name": "India",
+    "continent": "Asia",
+    "currencyCode": "INR",
+    "state": "VERIFIED",
+    "source": "india-country",
+    "reviewed": "2026-12-15",
+    "reviewer": "Codex"
+  },
+  {
+    "slug": "china",
+    "name": "China",
+    "continent": "Asia",
+    "currencyCode": "CNY",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "united-kingdom",
+    "name": "United Kingdom",
+    "continent": "Europe",
+    "currencyCode": "GBP",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "japan",
+    "name": "Japan",
+    "continent": "Asia",
+    "currencyCode": "JPY",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "italy",
+    "name": "Italy",
+    "continent": "Europe",
+    "currencyCode": "EUR",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "united-states",
+    "name": "United States",
+    "continent": "North America",
+    "currencyCode": "USD",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "switzerland",
+    "name": "Switzerland",
+    "continent": "Europe",
+    "currencyCode": "CHF",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "malaysia",
+    "name": "Malaysia",
+    "continent": "Asia",
+    "currencyCode": "MYR",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "united-arab-emirates",
+    "name": "United Arab Emirates",
+    "continent": "Asia",
+    "currencyCode": "AED",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "australia",
+    "name": "Australia",
+    "continent": "Oceania",
+    "currencyCode": "AUD",
+    "state": "DRAFT"
+  },
+  {
+    "slug": "new-zealand",
+    "name": "New Zealand",
+    "continent": "Oceania",
+    "currencyCode": "NZD",
+    "state": "DRAFT"
+  }
+]

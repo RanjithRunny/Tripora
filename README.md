@@ -78,3 +78,21 @@ After [database setup](docs/DATABASE_DESIGN.md), run `pnpm codegen` and `pnpm de
 ## Phase 06 cuisine and photography
 
 Run `pnpm db:seed` and `pnpm dev`, then visit [Flavours](http://localhost:5173/food) and [Photography credits](http://localhost:5173/photography). Read the [review and ingestion guide](docs/DATA_SOURCES.md) before adding media.
+
+## Editorial content
+
+Run `pnpm content:validate` and `pnpm content:coverage` to inspect research gaps. Use `pnpm content:import` for the isolated editorial database. See the [workflow](docs/CONTENT_WORKFLOW.md).
+
+## Budget planner
+
+Run `pnpm db:generate`, apply local migrations with `pnpm --filter @globetales/database migrate:deploy` using your configured demo DATABASE_URL, then run `pnpm db:seed` and `pnpm dev`. Open [Budget planner](http://localhost:5173/budget-planner). [Provider settings](docs/API_DESIGN.md) are optional. City comparisons use demonstration rates in development. For other destinations enter your own room and food ranges.
+
+## Weather configuration
+
+Open a city guide and select Weather. Development defaults to WEATHER_MODE=noncommercial. Production and tests default to off. Use WEATHER_MODE=customer and a server-only OPEN_METEO_API_KEY for commercial use. The archive requires a Professional or higher subscription. WEATHER_TIMEOUT_MS defaults to 7500 per attempt. Keep secrets out of Vite variables and version control. A single-process quota guard counts one unit per forecast and 262 per archive attempt. For multiple workers coordinate quotas externally. See [terms and attribution](docs/DATA_SOURCES.md) and [cache behaviour](docs/diagrams/weather.md).
+
+## Destination discovery
+
+Apply the SQLite indexes with `pnpm --filter @globetales/database migrate:deploy` using your configured DATABASE_URL. Use the existing demo seed instructions for a new database. Open [Search GlobeTales](http://localhost:5173/search) or [compare Kyoto and Tokyo](http://localhost:5173/search?country=japan&kind=CITY&compare=/destinations/japan/kyoto,/destinations/japan/tokyo). Share the browser URL to reproduce filters, page and comparison. Saved places are private to the browser profile.
+
+Choose Show world map or Show city map to load Leaflet. Development uses OpenStreetMap standard tiles unless `VITE_OSM_TILES=false`. Production builds require explicit `VITE_OSM_TILES=true` at Vite build time for approved low-volume use. Keep the default off for higher traffic. Review [provider terms](docs/DATA_SOURCES.md) and [discovery diagrams](docs/diagrams/discovery.md). Tests intercept tile requests. Optional E2E_API_PORT and E2E_WEB_PORT isolate Playwright from existing servers.

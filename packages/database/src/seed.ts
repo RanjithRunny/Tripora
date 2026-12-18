@@ -96,23 +96,47 @@ async function main(prisma: import('@prisma/client').Prisma.TransactionClient) {
 
   await seedDestinations(prisma, source.id);
   await seedMedia(prisma);
+  const samples = await prisma.city.findMany({
+    where: {
+      sourceId: source.id,
+      verificationStatus: 'DEMONSTRATION',
+      OR: [
+        { country: { slug: 'japan' }, slug: { in: ['kyoto', 'tokyo'] } },
+        { country: { slug: 'united-kingdom' }, slug: { in: ['london', 'edinburgh'] } },
+      ],
+    },
+  });
+  const examples: Record<string, [string, number, number, number, number]> = {
+    kyoto: ['JPY', 7000, 18000, 2000, 4500],
+    tokyo: ['JPY', 9000, 22000, 2500, 5000],
+    london: ['GBP', 9500, 19500, 2500, 5000],
+    edinburgh: ['GBP', 7500, 14500, 1800, 4200],
+  };
+  for (const city of samples) {
+    const [currencyCode, accommodationMinMinor, accommodationMaxMinor, foodMinMinor, foodMaxMinor] =
+      examples[city.slug]!;
+    const id = 'demo-' + city.slug + '-budget';
+    const sample = {
+      currencyCode,
+      accommodationMinMinor,
+      accommodationMaxMinor,
+      foodMinMinor,
+      foodMaxMinor,
+      methodology:
+        'Illustrative inputs per room per night and per traveller per day. No market survey.',
+    };
+    await prisma.dailyBudget.upsert({
+      where: { id },
+      update: {},
+      create: { id, cityId: city.id, sourceId: source.id, ...sample },
+    });
+    await prisma.dailyBudget.updateMany({
+      where: { id, cityId: city.id, verificationStatus: 'DEMONSTRATION', sourceId: source.id },
+      data: sample,
+    });
+  }
   for (const city of [kyoto, tokyo]) {
     if (city.verificationStatus !== 'DEMONSTRATION' || city.sourceId !== source.id) continue;
-    await prisma.dailyBudget.upsert({
-      where: { id: `demo-${city.slug}-budget` },
-      update: {},
-      create: {
-        id: `demo-${city.slug}-budget`,
-        cityId: city.id,
-        currencyCode: 'JPY',
-        accommodationMinMinor: 700000,
-        accommodationMaxMinor: 1800000,
-        foodMinMinor: 40000,
-        foodMaxMinor: 120000,
-        verificationStatus: VerificationStatus.DEMONSTRATION,
-        sourceId: source.id,
-      },
-    });
 
     for (const month of [3, 4, 5]) {
       await prisma.monthlyClimate.upsert({

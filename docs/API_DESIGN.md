@@ -180,3 +180,120 @@ query CuisineExample {
 ```
 
 The global catalogue loads twelve results with one record of lookahead. Country filters use countrySlug. City menus follow the ordered CityDish relation. Related dishes share the first recommended country. See [city to dish](diagrams/city-dish.md).
+
+## Phase 08 planning
+
+The planner loads budgetCities separately from exchangeRates so a provider failure leaves local calculations available. budgetCities returns up to 150 cities with budget records, ordered by name then ID. The client uses the newest current local estimate per city. The existing cityBudget and City.budgets queries also expose the new fields. Demo rows have no verified dates. All dates use UTC. The exchangeRates response is nullable.
+
+```graphql
+query Planning {
+  budgetCities {
+    name
+    country {
+      name
+      currencyCode
+    }
+    budgets {
+      currencyCode
+      accommodationMinMinor
+      accommodationMaxMinor
+      foodMinMinor
+      foodMaxMinor
+      verificationStatus
+      methodology
+      effectiveFrom
+      verifiedAt
+      validUntil
+      source {
+        title
+        url
+      }
+    }
+  }
+  exchangeRates {
+    provider
+    fetchedAt
+    stale
+    rates {
+      quote
+      rate
+      date
+    }
+  }
+}
+```
+
+Set FX_URL to a trusted HTTPS endpoint returning a JSON array of Frankfurter v2 rows with base EUR, three-letter quote, positive numeric rate and ISO date. Use a filtered list of fiat currencies as in .env.example. The default timeout is 7000 ms (FX_TIMEOUT_MS) and cache lifetime is 3600 seconds (FX_TTL_SECONDS). At retrieval the service excludes future quotes and quotes at least seven days old. See [conversion and caching](diagrams/budget-planner.md).
+
+## Phase 09 weather queries
+
+Both queries accept existing country and city slugs. Each returns null for an unknown city, missing location, disabled provider or unavailable response. Malformed slugs produce BAD_USER_INPUT. observedAt is the model timestamp and fetchedAt records retrieval. Both use UTC. Forecast dates, sunrise and sunset use the returned IANA timezone. Temperatures are Celsius, wind speed is km/h, humidity is a percentage and monthly rain uses mm.
+
+```graphql
+query WeatherExample {
+  cityWeather(countrySlug: "japan", citySlug: "kyoto") {
+    timezone
+    temperature
+    feelsLike
+    humidity
+    windSpeed
+    condition
+    stale
+    observedAt
+    fetchedAt
+    source
+    days {
+      date
+      low
+      high
+      condition
+      sunrise
+      sunset
+    }
+  }
+  climateHistory(countrySlug: "japan", citySlug: "kyoto") {
+    source
+    period
+    fetchedAt
+    months {
+      month
+      low
+      high
+      rainfall
+    }
+  }
+}
+```
+
+The UI requests history on demand. Keep cityClimate for separately sourced catalogue readings. [Weather flow](diagrams/weather.md) covers the caches and stale policy.
+
+## Phase 10 discovery
+
+`discovery(input: DiscoveryInput!)` returns total, items and destination points across all matching pages. Default page size is 12 with limit 1-50 and offset 0-10000. Invalid input returns BAD_USER_INPUT. Use kind, query, continent, country slug, month number, style, currency, maximum, diet, saved paths and sort. Maximum and BUDGET sorting require one ISO currency code. NAME and EDITORIAL are also supported. The older search operation includes ATTRACTION with its parent city slug. Use discovery paths for direct attraction anchors.
+
+```graphql
+query Example {
+  discovery(
+    input: { country: "japan", kind: CITY, month: 4, currency: "JPY", sort: BUDGET, limit: 12 }
+  ) {
+    total
+    items {
+      kind
+      name
+      path
+      daily
+      currency
+      verificationStatus
+    }
+    points {
+      name
+      latitude
+      longitude
+      country
+      path
+    }
+  }
+}
+```
+
+See [request and filtering diagrams](diagrams/discovery.md).

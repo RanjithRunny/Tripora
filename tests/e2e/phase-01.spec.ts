@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('renders the Phase 01 design system showcase', async ({ page }) => {
   await page.goto('/design-system');
